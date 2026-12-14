@@ -51,7 +51,34 @@ opsgym generates such tasks from a seed:
 ## Results
 
 <!-- results:start -->
-_Baselines are being generated; see [`docs/baselines.md`](docs/baselines.md)._
+Mean reward over 30 test seeds per cell (`random / greedy`). The exact optimum
+scores 1.00 everywhere: CP-SAT or exact DP **proved optimality on all 630
+instances**. Infeasible answers score 0. Produced by
+[`benchmarks/benchmark.py`](benchmarks/benchmark.py); raw rows in
+[`baselines_v0.csv`](benchmarks/results/baselines_v0.csv); confidence intervals, gaps
+and paired comparisons in [`docs/baselines.md`](docs/baselines.md).
+
+| family | easy: random / greedy | medium: random / greedy | hard: random / greedy |
+|---|---|---|---|
+| `jobshop` | 0.62 / 0.93 | 0.46 / 0.89 | 0.33 / 0.86 |
+| `cvrp` | 0.72 / 0.87 | 0.54 / 0.80 | 0.46 / 0.74 |
+| `knapsack` | 0.71 / 0.98 | 0.82 / 0.97 | 0.80 / 0.96 |
+| `rostering` | 0.63 / 0.88 | 0.34 / 0.78 | 0.27 / 0.61 |
+| `order_batching` | 0.82 / 0.87 | 0.78 / 0.87 | 0.71 / 0.89 |
+| `jobshop_repair` | 0.65 / 0.99 | 0.49 / 0.91 | 0.23 / 0.79 |
+| `roster_repair` | 0.96 / 0.97 | 0.56 / 0.57 | 0.20 / 0.23 |
+
+- **Room above simple heuristics.** The greedy heuristic leaves 0.11–0.26 reward
+  (11–26% gaps) on medium and hard `jobshop`, `cvrp` and `order_batching`, 0.21 on
+  hard `jobshop_repair`, 0.39 on hard `rostering`, and 0.77 on hard `roster_repair`.
+- **Feasibility is the hard part in rostering and repair.** Greedy rostering gets
+  stuck on 9 of 30 hard instances. Direct-substitution repair fails on 13 of 30
+  medium and 23 of 30 hard `roster_repair` instances. Those difficulties
+  deliberately include absences that no single substitute can cover.
+- **Some cells are near-saturated by greedy**, and we flag them: `knapsack` (gap
+  1.6–3.5%), `jobshop_repair` easy (0.7%) and `roster_repair` easy (optimal whenever
+  feasible). Use them as curriculum stages, not as headline evaluations.
+- No language model has been evaluated yet.
 <!-- results:end -->
 
 ## Quickstart
