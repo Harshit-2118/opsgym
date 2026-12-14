@@ -26,9 +26,9 @@
 ## The problem
 
 Reinforcement learning on reasoning and agentic models needs tasks whose answers a
-program can check. Many procedurally generated reasoning tasks have one right answer, so the
-reward is all or nothing. Operations problems such as scheduling, routing,
-packing, rostering and batching have a better property. **Any answer can be checked
+program can check. For many procedurally generated reasoning tasks, that check is a
+match against a single correct answer. Operations problems such as scheduling,
+routing, packing, rostering and batching allow a finer check. **Any answer can be checked
 exactly for feasibility, its objective can be computed exactly, and an exact solver
 can certify the optimum.** The reward can therefore say *how close to optimal* a
 feasible answer is, without a judge model.
