@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use opsgym in your research, please cite the software as below."
+type: software
+title: "opsgym: procedural operations tasks with exact, solver-checked verifiers"
+abstract: >-
+  opsgym generates seeded operations-research tasks (job-shop scheduling,
+  capacitated vehicle routing, knapsack, shift rostering, warehouse order
+  batching) and perturb-and-repair variants, each with an exact verifier that
+  checks feasibility, computes the objective and reports the optimality gap
+  against an exact solver. It provides a Python API, Gymnasium text
+  environments, a reasoning-gym-compatible dataset, a verifiers taskset, and
+  baselines with confidence intervals.
+authors:
+  - name: "Skelf Labs"
+repository-code: "https://github.com/skelf-labs/opsgym"
+url: "https://github.com/skelf-labs/opsgym"
+license: Apache-2.0
+version: 0.1.0
+keywords:
+  - reinforcement learning
+  - reasoning
+  - operations research
+  - gymnasium
+  - benchmark
+  - llm agents

@@ -1,0 +1,178 @@
+# Environment contract
+
+This page specifies the opsgym Gymnasium environments and the other agent
+interfaces, as implemented in [`src/opsgym/envs.py`](../src/opsgym/envs.py),
+[`src/opsgym/integrations/reasoning_gym.py`](../src/opsgym/integrations/reasoning_gym.py)
+and [`src/opsgym_verifiers/`](../src/opsgym_verifiers). The tasks and the reward
+are specified in [`tasks.md`](tasks.md).
+
+- [Environment IDs](#environment-ids)
+- [Spaces](#spaces)
+- [Single-step episodes](#single-step-episodes)
+- [Interactive episodes](#interactive-episodes)
+- [Reward](#reward)
+- [Seeding and determinism](#seeding-and-determinism)
+- [`info` keys](#info-keys)
+- [Other interfaces](#other-interfaces)
+- [Isolation and safety](#isolation-and-safety)
+- [Known limitations](#known-limitations)
+
+## Environment IDs
+
+`import opsgym` registers 42 IDs, one per (family, difficulty, mode):
+
+```
+OpsGym/<Family>-<Difficulty>-v0               single step
+OpsGym/<Family>-<Difficulty>-Interactive-v0   multi step (check, then submit)
+```
+
+| `<Family>` | family | what it tests |
+|---|---|---|
+| `JobShop` | `jobshop` | sequencing under precedence and machine capacity |
+| `CVRP` | `cvrp` | routing and capacity-feasible partitioning |
+| `Knapsack` | `knapsack` | subset selection under one or two capacities |
+| `Rostering` | `rostering` | assignment under coverage and labour rules |
+| `OrderBatching` | `order_batching` | grouping orders under a closed-form travel model |
+| `JobShopRepair` | `jobshop_repair` | diagnosing a broken schedule and restoring feasibility |
+| `RosterRepair` | `roster_repair` | minimal-change repair of a broken roster, including swap chains |
+
+`<Difficulty>` is `Easy`, `Medium` or `Hard`, the family's presets in
+[`tasks.md`](tasks.md). Measured baseline gaps per ID are in
+[`baselines.md`](baselines.md). Use those, not the labels, to judge difficulty.
+
+Constructor arguments (all overridable through `gym.make`):
+
+| argument | default | meaning |
+|---|---|---|
+| `split` | `"train"` | seed range tasks are drawn from: `train`, `dev` or `test` |
+| `reward_mode` | `"linear"` | `linear`, `binary` or `feasibility` ([`tasks.md#reward`](tasks.md#reward)) |
+| `time_limit` | `30.0` | wall-clock limit (s) for the reference solve on a feasible answer |
+| `render_mode` | `None` | `"ansi"` returns the last observation from `render()` |
+| `max_steps` | `8` | interactive only: actions before truncation |
+
+## Spaces
+
+Both spaces are `gymnasium.spaces.Text(max_length=32768, min_length=0,
+charset=string.printable)`.
+
+- **Observation:** the task prompt on `reset`, and verifier feedback after a `step`.
+  All observations are ASCII printable. Prompts are 700 to 2,600 characters
+  (measured over seeds 0–19 of every family and difficulty).
+- **Action:** the model's answer text. It may contain reasoning; the answer object
+  is extracted as described in [`tasks.md#answer-extraction`](tasks.md#answer-extraction).
+
+There is no action mask, because the action is free text. The structured instance
+is in `info["instance"]` for agents or tools that want it.
+
+## Single-step episodes
+
+- `reset(seed=None, options=None)` draws a task and returns `(prompt, info)`.
+- `step(answer)` scores the answer with `opsgym.verify` and returns
+  `(feedback, reward, terminated=True, truncated=False, info)`.
+- The feedback states feasibility, the first 20 violations, and, if feasible, the
+  objective, the reference objective, the gap and the reward.
+- Calling `step` again before `reset` raises `RuntimeError`.
+
+## Interactive episodes
+
+The initial observation is the prompt followed by the protocol: every action must
+contain one JSON object `{"tool": "check" | "submit", "answer": {...}}`.
+
+| action | reward | episode | observation |
+|---|---|---|---|
+| `check` | 0 | continues | `Feasible: yes/no`, the violations, and the objective if feasible. The reference and gap are **not** revealed. |
+| `submit` | the verifier's reward | `terminated=True` | the same feedback as the single-step env |
+| unreadable | 0 | continues | a parse error message |
+
+After `max_steps` actions without a `submit`, the episode ends with
+`truncated=True` and reward 0. A `check` is the same exact verifier the final
+reward uses. The interactive env therefore measures how well an agent uses
+verifier feedback, which the single-step env cannot.
+
+## Reward
+
+The reward is computed by the verifier, never by a model. It is exactly
+[`tasks.md#reward`](tasks.md#reward): 0 for unparseable or infeasible answers, and
+`max(0, 1 − gap)` for feasible ones (default `linear` mode). Rewards are in
+`[0, 1]`. Only the final (`submit`) step of an interactive episode is non-zero.
+Episodes are short, so no discounting is applied or needed.
+
+## Seeding and determinism
+
+- `reset(seed=s)` seeds the env's `np_random`. The task seed is then drawn uniformly
+  from the configured split's range. The same `seed` gives the same task.
+  `options={"task_seed": k}` selects task `k` directly, whatever the split.
+- The task for `(family, difficulty, task_seed)` is identical across Python 3.10–3.13
+  and platforms (pure-Python generators; golden hashes are checked in CI).
+- The reward for a given answer is deterministic whenever the reference is proven
+  optimal, which held on every benchmark seed. Wall-clock time limits on the
+  reference solve are the only source of non-determinism: on a heavily loaded
+  machine, an unproven reference could differ.
+- What does not replay: solve times, and which optimal solution CP-SAT returns
+  across OR-Tools versions. Neither affects rewards.
+
+## `info` keys
+
+| key | when | value |
+|---|---|---|
+| `task_id` | always | e.g. `opsgym/cvrp-v0/medium/20517` |
+| `family`, `difficulty`, `task_seed` | `reset` | the task coordinates |
+| `instance` | `reset` | the structured instance (JSON-serialisable) |
+| `score` | single-step `step`, interactive `submit` | `Score.to_dict()`: parsed, feasible, objective, reference_objective, reference_proven_optimal, gap, reward, optimal, violations, metrics |
+| `step`, `tool` | interactive `step` | the step count and the parsed tool name (or `None`) |
+| `check` | interactive `check` | feasible, objective, violations |
+
+## Other interfaces
+
+**Python API** ([`api.py`](../src/opsgym/api.py)): `generate(family, seed,
+difficulty) -> Task`, `verify(task, answer) -> Score`.
+
+**reasoning-gym** ([`integrations/reasoning_gym.py`](../src/opsgym/integrations/reasoning_gym.py)):
+`OpsGymDataset(OpsGymConfig(...))` follows reasoning-gym's `ProceduralDataset`
+protocol. It is sized and indexable, yields `{"question", "answer", "metadata"}`,
+and provides `score_answer(answer, entry) -> float`. Item `idx` is the task with seed
+`config.seed + idx`, and `answer` is the reference solution as JSON. With
+reasoning-gym installed, the dataset subclasses its `ProceduralDataset`, and
+`register()` adds `opsgym_<family>` to its registry, so that
+`reasoning_gym.create_dataset("opsgym_cvrp", difficulty="hard", seed=0, size=100)`
+works. Tested against reasoning-gym 0.1.25.
+
+**verifiers** ([`src/opsgym_verifiers/`](../src/opsgym_verifiers)): a
+`verifiers.v1` taskset with taskset id `opsgym-verifiers` (extra `verifiers`,
+Python 3.11+). Config: `family` (or `all`), `difficulty`, `split`, `num_tasks`,
+`offset`, `time_limit`, `task.reward_mode`. The `@vf.reward` method returns the
+opsgym reward for `trace.last_reply`, and an `@vf.metric` records feasible, optimal,
+parsed and gap. `validate()` (the gold check) scores the stored reference solution.
+Tested against verifiers 0.5.1. Its tests construct real `Trace` objects and score
+them through the library's `Task.score`, and they run
+`vf-validate opsgym-verifiers --runtime.type subprocess`, which performs the gold
+check and the no-op check on each task. In verifiers 0.5 an environment is loaded
+from its taskset id; there is no separate `load_environment` function to export.
+
+**Export** ([`export.py`](../src/opsgym/export.py)): `opsgym export --split test
+--n 100 --out test.jsonl` (or `--format hf` for `datasets.save_to_disk`). Rows have
+fixed columns for every family, and `row_to_task(row)` plus `opsgym.verify` score
+answers without re-solving.
+
+All agent interfaces other than the Python API and Gymnasium are **experimental**:
+they are tested against the real libraries, but no model has been trained or
+evaluated through them yet.
+
+## Isolation and safety
+
+The environments execute nothing from the agent. An answer is parsed as JSON by the
+Python standard library and checked by pure-Python code. The solvers only see
+generated instances. Parsing work and feedback size are bounded
+([`SECURITY.md`](../SECURITY.md)). No network access is needed or used.
+
+## Known limitations
+
+- Single-agent, short-horizon tasks: one decision (single step) or up to
+  `max_steps` attempts at one decision (interactive). These are not simulations
+  with state that evolves over time.
+- Instances are small, so that exact optima can be proven in seconds; they are
+  far below industrial scale.
+- Heuristic baselines are simple, standard constructions, not tuned
+  metaheuristics. On several cells the greedy is already optimal or near-optimal
+  (see [`baselines.md`](baselines.md)).
+- No model baselines yet. Model results will be added only from committed runs.

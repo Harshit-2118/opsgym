@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test,hf,reasoning-gym]"
+      - name: Tests (generators, verifiers, env checker on every ID, export, reasoning-gym)
+        run: python -m pytest -q
+      - name: README quickstart
+        run: python examples/python/quickstart.py
+      - name: Benchmark smoke (reproduces the committed baseline rows for seeds 0-1)
+        run: python benchmarks/benchmark.py --seeds 2 --jobs 2 --check-committed
+
+  verifiers:
+    name: verifiers taskset (Python 3.13)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test,verifiers]"
+      - name: verifiers integration tests (library scoring path and vf-validate)
+        run: python -m pytest -q tests/test_verifiers_integration.py
