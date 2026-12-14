@@ -124,6 +124,23 @@ def summarise(rows: List[Dict[str, object]], meta: Dict[str, str]) -> str:
                 gm, gci = mean_ci([float(r["gap"]) for r in feas])
                 rm, rci = mean_ci([float(r["reward"]) for r in g])
                 out.append(f"| {fam} | {diff} | {pol} | {len(feas)}/{n} | {fmt(gm, gci, pct=True)} | {fmt(rm, rci)} |")
+    out += ["", "## Paired comparisons and headroom", "",
+            "Per seed, same task. `greedy - random`: reward difference. `headroom`: optimum reward (1) minus "
+            "the best non-learned baseline's reward, i.e. what a learner could still gain over greedy or random.", "",
+            "| family | difficulty | greedy - random (reward) | headroom over best baseline (reward) | best baseline |",
+            "|---|---|---|---|---|"]
+    for fam in FAMILIES:
+        for diff in DIFFICULTIES:
+            g = {int(r["seed"]): float(r["reward"]) for r in groups.get((fam, diff, "greedy"), [])}
+            rnd = {int(r["seed"]): float(r["reward"]) for r in groups.get((fam, diff, "random"), [])}
+            seeds = sorted(set(g) & set(rnd))
+            if not seeds:
+                continue
+            dm, dci = mean_ci([g[s] - rnd[s] for s in seeds])
+            best = "greedy" if statistics.fmean(g[s] for s in seeds) >= statistics.fmean(rnd[s] for s in seeds) else "random"
+            pick = g if best == "greedy" else rnd
+            hm, hci = mean_ci([1.0 - pick[s] for s in seeds])
+            out.append(f"| {fam} | {diff} | {fmt(dm, dci)} | {fmt(hm, hci)} | {best} |")
     out += ["", "## Reference solves", "", "| family | difficulty | proven optimal | median s | max s |",
             "|---|---|---|---|---|"]
     for fam in FAMILIES:
