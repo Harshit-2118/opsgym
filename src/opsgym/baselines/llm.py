@@ -10,8 +10,10 @@ and reported by kind:
 ``outcome``    meaning
 =============  ==============================================================
 ``feasible``   a well-formed answer that satisfies every rule
-``infeasible`` a well-formed answer (the required key is present) that breaks a rule
-``bad_format`` a JSON object was found, but none has the family's required key
+``infeasible`` a well-formed answer that breaks a rule (capacity, precedence, coverage, ...)
+``bad_format`` JSON was found, but no object has the family's required key, or the
+               key's value has the wrong type or shape (e.g. one string where the
+               format asks for a list with one string per employee)
 ``no_json``    no JSON object could be extracted from the reply
 ``error``      the request failed (transport or HTTP error) after retries
 =============  ==============================================================
@@ -35,7 +37,7 @@ Example, with a local llama.cpp server (see docs/baselines.md for the exact run)
 Outputs go to ``benchmarks/results/llm/<label>.{csv,jsonl,md,meta.json}``: one
 scored row per task, the raw replies, a summary, and the run's metadata. An
 interrupted run resumes where it stopped (rows with ``outcome == "error"`` are
-retried).
+retried). ``--rescore`` re-scores the stored replies without calling the model.
 """
 
 from __future__ import annotations
@@ -47,6 +49,7 @@ import json
 import math
 import os
 import platform
+import re
 import statistics
 import subprocess
 import sys
@@ -172,6 +175,16 @@ def chat_completion(
 
 
 # --------------------------------------------------------------------------- scoring
+def is_shape_error(violations: Sequence[str], keys: Sequence[str]) -> bool:
+    """True when the checker rejected the answer's type or shape before checking any
+    rule: its only violation is one of the families' ``"<key>"... must be ...`` or
+    ``"<key>"[i] contains ...`` messages."""
+    if len(violations) != 1:
+        return False
+    pat = r'^"(?:' + "|".join(re.escape(k) for k in keys) + r')"(?:\[\d+\])? (?:must|contains) '
+    return re.match(pat, violations[0]) is not None
+
+
 def classify(task: Task, text: Optional[str], error: Optional[str] = None) -> Tuple[str, Optional[opsgym.Score]]:
     """``(outcome, score)`` for one reply. ``score`` is ``None`` only on ``error``.
     The reward is always the verifier's: 0 unless the outcome is ``feasible``."""
@@ -182,7 +195,7 @@ def classify(task: Task, text: Optional[str], error: Optional[str] = None) -> Tu
     score = opsgym.verify(task, text)
     if not score.parsed or obj is None:
         return "no_json", score
-    if not all(k in obj for k in fam.answer_keys()):
+    if not all(k in obj for k in fam.answer_keys()) or is_shape_error(score.violations, fam.answer_keys()):
         return "bad_format", score
     return ("feasible" if score.feasible else "infeasible"), score
 
@@ -402,6 +415,31 @@ def run(
     return rows
 
 
+def rescore(out_dir: Path, label: str, time_limit: float = 60.0) -> List[Dict[str, Any]]:
+    """Re-score every stored reply in ``<label>.jsonl`` with the current verifier and
+    classification, keeping the recorded token counts, finish reasons and timings.
+    No model is called. Rewrites ``<label>.csv`` and returns its rows."""
+    csv_path, jsonl_path = out_dir / f"{label}.csv", out_dir / f"{label}.jsonl"
+    old = {_cell_key(r["family"], r["difficulty"], r["seed"]): r for r in _read_csv(csv_path)}
+    rows = []
+    for line in jsonl_path.read_text().splitlines():
+        rec = json.loads(line)
+        key = _cell_key(rec["family"], rec["difficulty"], rec["seed"])
+        prev = old[key]
+        task = opsgym.generate(rec["family"], int(rec["seed"]), rec["difficulty"])
+        task.solve(time_limit)
+        reply = {"text": rec["reply"], "finish_reason": rec["finish_reason"], "error": rec["error"],
+                 "prompt_tokens": prev["prompt_tokens"] or None, "completion_tokens": prev["completion_tokens"] or None}
+        row = score_row(task, reply, model=prev["model"], template=rec["template"])
+        row["seconds"] = prev["seconds"]
+        rows.append(row)
+    with csv_path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    return rows
+
+
 def _env(*names: str) -> Optional[str]:
     for n in names:
         v = os.environ.get(n)
@@ -432,6 +470,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--note", action="append", default=[], metavar="KEY=VALUE",
                    help="extra metadata for the summary, e.g. --note 'runtime=llama.cpp b13171'")
     p.add_argument("--summary-only", action="store_true", help="rebuild the summary from the CSV, run nothing")
+    p.add_argument("--rescore", action="store_true",
+                   help="re-score the stored replies (JSONL) and rebuild the CSV and summary; calls no model")
     a = p.parse_args(argv)
 
     label = a.label or a.model
@@ -443,8 +483,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         get_family(f)
     out_dir = Path(a.out_dir)
     meta_path = out_dir / f"{label}.meta.json"
-    if a.summary_only:
-        rows: List[Dict[str, Any]] = _read_csv(out_dir / f"{label}.csv")
+    if a.summary_only or a.rescore:
+        rows: List[Dict[str, Any]] = (rescore(out_dir, label, a.time_limit) if a.rescore
+                                      else _read_csv(out_dir / f"{label}.csv"))
         meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
     else:
         if not a.base_url or not a.model:

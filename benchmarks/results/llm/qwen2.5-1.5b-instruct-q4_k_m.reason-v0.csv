@@ -1,0 +1,11 @@
+family,difficulty,seed,model,template,outcome,parsed,feasible,optimal,objective,reference_objective,reference_proven_optimal,gap,reward,finish_reason,truncated,prompt_tokens,completion_tokens,first_violation,seconds
+knapsack,easy,0,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,84,1,,0.000000,stop,0,259,505,total weight 98 exceeds capacity 39,122.23
+knapsack,easy,1,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,103,1,,0.000000,stop,0,259,35,total weight 98 exceeds capacity 39,7.97
+knapsack,easy,2,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,89,1,,0.000000,stop,0,258,35,total weight 91 exceeds capacity 36,7.75
+knapsack,easy,3,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,no_json,0,0,0,,85,1,,0.000000,length,1,257,1024,no JSON object found in the answer,239.75
+knapsack,easy,4,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,100,1,,0.000000,stop,0,260,35,total weight 88 exceeds capacity 35,10.28
+knapsack,easy,5,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,87,1,,0.000000,stop,0,257,35,total weight 69 exceeds capacity 27,9.47
+knapsack,easy,6,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,91,1,,0.000000,stop,0,261,582,total weight 97 exceeds capacity 38,153.03
+knapsack,easy,7,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,80,1,,0.000000,stop,0,261,35,total weight 82 exceeds capacity 32,9.92
+knapsack,easy,8,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,94,1,,0.000000,stop,0,259,35,total weight 92 exceeds capacity 36,10.90
+knapsack,easy,9,qwen2.5-1.5b-instruct-q4_k_m.reason-v0,reason-v0,infeasible,1,0,0,,88,1,,0.000000,stop,0,260,35,total weight 94 exceeds capacity 37,7.97

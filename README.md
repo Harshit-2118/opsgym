@@ -78,7 +78,11 @@ and paired comparisons in [`docs/baselines.md`](docs/baselines.md).
 - **Some cells are near-saturated by greedy**, and we flag them: `knapsack` (gap
   1.6–3.5%), `jobshop_repair` easy (0.7%) and `roster_repair` easy (optimal whenever
   feasible). Use them as curriculum stages, not as headline evaluations.
-- No language model has been evaluated yet.
+- **A small local language model scores below random.** Qwen2.5-1.5B-Instruct
+  (4-bit, CPU, answering without reasoning) gives 2 feasible answers out of 210 easy
+  tasks and is below the random baseline in every family. This is a floor for 1–2B
+  models, not a statement about larger ones
+  ([details](docs/baselines.md#language-model-baselines)).
 <!-- results:end -->
 
 ## Quickstart
@@ -176,6 +180,7 @@ One core (`generate`, `verify`) with thin adapters:
 | Gymnasium | `OpsGym/<Family>-<Difficulty>-v0` (one step: prompt → answer → reward) and `...-Interactive-v0` (`check` for verifier feedback, then `submit`); text spaces; `check_env` passes on all 42 IDs in CI | stable for v0 |
 | reasoning-gym | `opsgym.integrations.reasoning_gym`: a `ProceduralDataset` with `score_answer`; `register()` adds `opsgym_<family>` to reasoning-gym's registry | experimental; tested against reasoning-gym 0.1.25 |
 | verifiers | the `opsgym-verifiers` taskset (`verifiers.v1`, Python 3.11+): `vf-validate opsgym-verifiers --taskset.family cvrp --runtime.type subprocess` | experimental; tested against verifiers 0.5.1 |
+| LLM baseline | `python -m opsgym.baselines.llm`: prompts any OpenAI-compatible chat endpoint at temperature 0 with a fixed template, scores replies with `opsgym.verify`, and records every reply ([results](docs/baselines.md#language-model-baselines)) | experimental |
 | datasets | `opsgym export` writes JSONL or a Hugging Face `datasets` dataset with fixed columns; splits by seed range (test 0–9,999, dev 10,000–19,999, train 20,000+) | stable for v0 |
 
 The environment contract (spaces, episodes, seeding, `info` keys) is in
@@ -184,9 +189,10 @@ The environment contract (spaces, episodes, seeding, `info` keys) is in
 
 ## Status
 
-This is a research release (v0, not on PyPI). The baselines are non-learned
-(random, greedy, exact solver). No language model has been trained or evaluated
-on these tasks yet, and model results will be added only from committed runs. The
+This is a research release (v0, not on PyPI). The main baselines are non-learned
+(random, greedy, exact solver). The only language-model result so far is a floor:
+one 1.5B open model on the easy tasks. No model has been trained on these tasks yet,
+and model results are added only from committed runs. The
 instances are deliberately small, so that every reference optimum can be proven
 in seconds.
 

@@ -2,12 +2,14 @@
 
 Non-learned reference results for every opsgym family and difficulty: a random
 baseline, a greedy heuristic, and the exact solver optimum. They are measured on the
-first 30 seeds of the test split. Every number on this page comes from
+first 30 seeds of the test split. Every non-learned number on this page comes from
 [`benchmarks/results/baselines_v0.csv`](../benchmarks/results/baselines_v0.csv)
 (one row per family, difficulty, seed and policy), produced by
 [`benchmarks/benchmark.py`](../benchmarks/benchmark.py). The generated summary is
 [`baselines_v0.md`](../benchmarks/results/baselines_v0.md). The tasks, baselines
-and reward are specified in [`tasks.md`](tasks.md).
+and reward are specified in [`tasks.md`](tasks.md). The
+[language-model baselines](#language-model-baselines) come from their own committed
+run, in [`benchmarks/results/llm/`](../benchmarks/results/llm).
 
 ## Summary
 
@@ -75,10 +77,11 @@ What the numbers say:
   follows the rules at all. They are not evidence of reasoning ability on their own.
 - **The no-op repair is infeasible on all 180 repair instances**. This confirms that
   every injected disruption breaks the plan it is applied to.
-- **No language model has been evaluated yet.** An optional run with a small local
-  open model was skipped because the shared benchmark machine was heavily loaded
-  (load average around 60 on 24 cores). Model results will be added from committed
-  runs only.
+- **One small language model has been evaluated, on the easy tasks only.** A
+  1.5B-parameter open model, run locally on CPU without reasoning, scores below the
+  random baseline in every family
+  ([language-model baselines](#language-model-baselines)). It is a floor, not a
+  statement about capable models.
 
 ## Paired comparisons and headroom
 
@@ -111,6 +114,123 @@ improvement, because the optimum is certified.
 | roster_repair | easy | 0.002 ± 0.003 | 0.033 ± 0.068 | greedy |
 | roster_repair | medium | 0.005 ± 0.006 | 0.434 ± 0.188 | greedy |
 | roster_repair | hard | 0.038 ± 0.068 | 0.767 ± 0.161 | greedy |
+
+## Language-model baselines
+
+**This is a floor, not a measurement of capable models.** The model is a
+1.5B-parameter open-weights model, quantised to 4 bits, run locally on a CPU, and
+asked to answer without reasoning. Its results say nothing about larger or frontier
+models. They show what the verifiers do with a weak model's answers, and they give
+any later model a number to beat.
+
+| | |
+|---|---|
+| model | Qwen2.5-1.5B-Instruct: `qwen2.5-1.5b-instruct-q4_k_m.gguf` (Q4_K_M) from the Hugging Face repo `Qwen/Qwen2.5-1.5B-Instruct-GGUF`, sha256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e` |
+| runtime | llama.cpp `llama-server`, build b13171 (commit `88405c1af`), the official `ubuntu-x64` CPU release binaries; 4 threads, one request at a time, no GPU |
+| harness | [`opsgym.baselines.llm`](../src/opsgym/baselines/llm.py), which works with any OpenAI-compatible chat endpoint |
+| prompt | template `direct-v0` (sha256 prefix `55485fee68c1`): the system message "You solve operations-research problems exactly as specified. Follow the answer format exactly.", then the task's own prompt, unchanged, followed by "Do not explain. Reply with only the final JSON object in a \`\`\`json code block." |
+| decoding | temperature 0, top_p 1, seed 0, at most 256 new tokens (no reply reached the limit) |
+| tasks | **easy** difficulty, all 7 families, test seeds 0–29: 210 tasks, the same tasks as the easy rows above |
+| scoring | `opsgym.verify` with the linear reward, against the same proven optima |
+
+**What was not run, and why.** Medium and hard were not run, and neither was a
+reasoning (chain-of-thought) prompt on the full set. On the shared machine (load
+average 40–90 on 24 cores), the server's per-request median throughput was 15 prompt
+tokens/s and 3.6 generated tokens/s. The 210 easy tasks took 2.0 hours. Hard prompts
+are 1.3–1.9 times longer than easy ones, and their answers are longer, so all 630
+tasks would have taken well over the 2.5-hour budget for the run. A reasoning reply of
+several hundred tokens takes minutes per task. A 10-task reasoning diagnostic is
+reported below.
+
+Raw rows: [`qwen2.5-1.5b-instruct-q4_k_m.csv`](../benchmarks/results/llm/qwen2.5-1.5b-instruct-q4_k_m.csv)
+(one row per task). Every reply, verbatim:
+[`.jsonl`](../benchmarks/results/llm/qwen2.5-1.5b-instruct-q4_k_m.jsonl). Generated
+summary: [`.md`](../benchmarks/results/llm/qwen2.5-1.5b-instruct-q4_k_m.md).
+Run metadata: [`.meta.json`](../benchmarks/results/llm/qwen2.5-1.5b-instruct-q4_k_m.meta.json).
+
+Outcomes are counted per task. `feasible` means the answer satisfies every rule.
+`infeasible` means it is well formed but breaks a rule. `bad format` means the JSON
+lacks the required key, or the key's value has the wrong type or shape. `no JSON`
+means no JSON object was found. All non-feasible outcomes score 0. Rewards are
+mean ± 95% CI over the 30 seeds. `LLM - random` is the paired per-seed difference
+against the committed random baseline.
+
+| family (easy) | feasible | infeasible | bad format | no JSON | LLM reward | random reward | greedy reward | LLM - random |
+|---|---|---|---|---|---|---|---|---|
+| jobshop | 0/30 | 30 | 0 | 0 | 0.000 ± 0.000 | 0.620 ± 0.105 | 0.933 ± 0.027 | -0.620 ± 0.105 |
+| cvrp | 0/30 | 30 | 0 | 0 | 0.000 ± 0.000 | 0.721 ± 0.068 | 0.871 ± 0.046 | -0.721 ± 0.068 |
+| knapsack | 0/30 | 30 | 0 | 0 | 0.000 ± 0.000 | 0.709 ± 0.067 | 0.984 ± 0.011 | -0.709 ± 0.067 |
+| rostering | 0/30 | 0 | 30 | 0 | 0.000 ± 0.000 | 0.629 ± 0.102 | 0.884 ± 0.093 | -0.629 ± 0.102 |
+| order_batching | 2/30 | 28 | 0 | 0 | 0.051 ± 0.073 | 0.817 ± 0.056 | 0.869 ± 0.042 | -0.767 ± 0.092 |
+| jobshop_repair | 0/30 | 30 | 0 | 0 | 0.000 ± 0.000 | 0.648 ± 0.089 | 0.993 ± 0.007 | -0.648 ± 0.089 |
+| roster_repair | 0/30 | 0 | 30 | 0 | 0.000 ± 0.000 | 0.965 ± 0.068 | 0.967 ± 0.068 | -0.965 ± 0.068 |
+
+What the numbers say:
+
+- **2 of 210 answers are feasible.** Both are in `order_batching`, with gaps of 9.4%
+  and 38.6% to the optimum, and none is optimal. The gap over feasible answers
+  (24.0 ± 185.5%, n = 2) is too uncertain to mean anything.
+- **The model is worse than the random baseline in every family.** In all seven
+  cells the paired difference is negative, and its 95% CI excludes zero.
+- **Format was not the main problem.** Every reply contained a parseable JSON object
+  with the required key, and none was truncated. All 60 `bad format` answers come from
+  the two rostering families:
+  - 43 give one string (for example `"E-E-E-E"`) where the format asks for a list
+    with one string per employee. The format line's example shows a single row.
+  - 16 give a list of 5 strings for 4 employees.
+  - 1 has a row of the wrong length.
+- **The answers barely depend on the instance.** The raw replies show the patterns:
+  - `knapsack`: 28 of 30 replies are the identical `{"items": [0, 1, 2, 3, 4, 5, 6, 7]}`,
+    which takes all 8 items. All 30 replies exceed the weight capacity.
+  - `order_batching`: 26 of 30 replies put all 6 orders in one batch. 28 of 30 replies
+    exceed the picker capacity.
+  - `jobshop`: in all 30 replies job 0 starts every operation at time 0, which breaks
+    precedence.
+  - `cvrp`: 19 replies list the depot as a customer, and the other 11 overload a
+    vehicle.
+  - `jobshop_repair`: 29 of 30 replies resubmit the broken plan unchanged. That is the
+    no-op, which is infeasible on every instance by construction.
+- **Not discriminating at this scale.** Every cell is at or near 0, so this run cannot
+  rank models of this size. It does confirm that the verifiers give no reward to
+  well-formed JSON that looks plausible but is wrong.
+
+**Reasoning diagnostic (10 tasks, not a baseline).** The `reason-v0` template sends
+the task prompt unchanged. That prompt allows reasoning before the final JSON block.
+We ran it on `knapsack` easy, seeds 0–9, with at most 1024 new tokens. Seven of the 10
+replies skipped the reasoning and gave the same "take all 8 items" answer at once. Two
+reasoned through the items, then also chose all 8 items, and wrongly stated that they
+fit. One reasoned until the token limit and gave no JSON. The result
+was 0 feasible of 10 (reward 0.000 against 0.715 ± 0.138 for random on the same
+seeds), so on this sample, allowing reasoning did not help. Files:
+[`qwen2.5-1.5b-instruct-q4_k_m.reason-v0.*`](../benchmarks/results/llm/qwen2.5-1.5b-instruct-q4_k_m.reason-v0.csv).
+
+Reproduce (any OpenAI-compatible server works; these are the exact commands used):
+
+```bash
+pip install -e .
+# Model and runtime (downloads about 1.1 GB):
+curl -LO https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+# llama.cpp: https://github.com/ggml-org/llama.cpp/releases/tag/b13171, asset llama-b13171-bin-ubuntu-x64.tar.gz
+llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 18731 \
+    -t 4 -tb 4 -c 4096 --parallel 1 --no-webui --seed 0
+python -m opsgym.baselines.llm --base-url http://127.0.0.1:18731/v1 \
+    --model qwen2.5-1.5b-instruct-q4_k_m --label qwen2.5-1.5b-instruct-q4_k_m \
+    --families all --difficulties easy --seeds 30 --max-tokens 256
+# Re-score the stored replies without a model (what produced the committed CSV):
+python -m opsgym.baselines.llm --label qwen2.5-1.5b-instruct-q4_k_m --families all \
+    --difficulties easy --rescore
+```
+
+Three tasks were requested twice from the same server process, once in a probe
+before the run and once in the run. The two replies were byte-identical each time.
+Repeatability was not tested further. Another llama.cpp build, thread count,
+quantisation or CPU may change individual replies. The scoring of a stored reply is deterministic. The committed CSV was re-scored from
+the stored replies after the `bad format` outcome was extended to type and shape
+errors. Only the `outcome` column changed: 60 rostering replies moved from
+`infeasible` to `bad format`, and their rewards stayed at 0. In CI, the parser and
+scorer are tested with canned replies
+([`tests/test_llm_baseline.py`](../tests/test_llm_baseline.py)). CI does not
+download or run a model.
 
 ## Reference solves
 

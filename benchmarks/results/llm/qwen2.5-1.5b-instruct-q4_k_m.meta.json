@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-1.5b-instruct-q4_k_m",
+  "template": "direct-v0 (sha256 55485fee68c1, text in src/opsgym/baselines/llm.py)",
+  "decoding": "temperature 0, top_p 1, max_tokens 256, seed 0",
+  "tasks": "families jobshop,cvrp,knapsack,rostering,order_batching,jobshop_repair,roster_repair; difficulties easy; test-split seeds 0..29",
+  "opsgym": "0.1.0; tasks and verifiers as at commit 733897b (unchanged since); harness as committed in 5ac3675; outcomes re-scored from the stored replies with --rescore after bad_format was extended to type/shape errors (no model call)",
+  "python": "3.13.15",
+  "ortools": "9.15.6755",
+  "reference": "CP-SAT / exact DP, 60 s limit, 1 CP-SAT worker",
+  "model file": "Qwen/Qwen2.5-1.5B-Instruct-GGUF qwen2.5-1.5b-instruct-q4_k_m.gguf (sha256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e)",
+  "runtime": "llama.cpp llama-server b13171 (commit 88405c1af), official ubuntu-x64 CPU build, -t 4 -c 4096 --parallel 1, CPU only (Intel i9-12950HX, shared, load average 40-90)",
+  "server command": "llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 18731 -t 4 -tb 4 -c 4096 --parallel 1 --no-webui --seed 0",
+  "wall time": "7166 s (210 requests, one at a time; model time 1.99 h)"
+}

@@ -1,0 +1,211 @@
+family,difficulty,seed,model,template,outcome,parsed,feasible,optimal,objective,reference_objective,reference_proven_optimal,gap,reward,finish_reason,truncated,prompt_tokens,completion_tokens,first_violation,seconds
+jobshop,easy,0,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,368,48,job 0: operation 1 starts at 0 before operation 0 ends at 8,16.24
+jobshop,easy,1,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,31,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 8,34.73
+jobshop,easy,2,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,21,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 4,28.01
+jobshop,easy,3,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,23,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 7,33.98
+jobshop,easy,4,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 6,24.58
+jobshop,easy,5,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,24,1,,0.000000,stop,0,368,46,job 0: operation 1 starts at 0 before operation 0 ends at 5,33.25
+jobshop,easy,6,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,368,49,job 0: operation 1 starts at 0 before operation 0 ends at 3,31.32
+jobshop,easy,7,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 4,33.73
+jobshop,easy,8,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 9,47.87
+jobshop,easy,9,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,23,1,,0.000000,stop,0,368,47,job 0: operation 1 starts at 0 before operation 0 ends at 6,39.38
+jobshop,easy,10,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,18,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 3,40.78
+jobshop,easy,11,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,368,48,job 0: operation 1 starts at 0 before operation 0 ends at 6,45.97
+jobshop,easy,12,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,29,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 8,50.13
+jobshop,easy,13,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,24,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 7,38.49
+jobshop,easy,14,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 1,27.86
+jobshop,easy,15,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,23,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 6,30.02
+jobshop,easy,16,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,21,1,,0.000000,stop,0,368,48,job 0: operation 1 starts at 0 before operation 0 ends at 1,36.54
+jobshop,easy,17,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,25,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 7,27.04
+jobshop,easy,18,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 3,30.22
+jobshop,easy,19,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,368,50,job 0: operation 1 starts at 0 before operation 0 ends at 9,52.73
+jobshop,easy,20,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,25,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 4,41.26
+jobshop,easy,21,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,18,1,,0.000000,stop,0,368,46,job 0: operation 1 starts at 0 before operation 0 ends at 4,28.69
+jobshop,easy,22,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,21,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 5,40.81
+jobshop,easy,23,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,24,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 9,43.52
+jobshop,easy,24,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 5,28.94
+jobshop,easy,25,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,22,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 8,34.45
+jobshop,easy,26,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,25,1,,0.000000,stop,0,368,48,job 0: operation 1 starts at 0 before operation 0 ends at 8,34.27
+jobshop,easy,27,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,14,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 3,34.76
+jobshop,easy,28,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 8,49.15
+jobshop,easy,29,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,24,1,,0.000000,stop,0,368,45,job 0: operation 1 starts at 0 before operation 0 ends at 2,36.99
+cvrp,easy,0,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,269,1,,0.000000,stop,0,602,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),64.31
+cvrp,easy,1,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,336,1,,0.000000,stop,0,604,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),55.03
+cvrp,easy,2,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,367,1,,0.000000,stop,0,605,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),64.27
+cvrp,easy,3,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,311,1,,0.000000,stop,0,606,119,route 1: 0 is not a customer (customers are 1..6; do not list the depot 0),91.58
+cvrp,easy,4,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,390,1,,0.000000,stop,0,602,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),48.00
+cvrp,easy,5,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,206,1,,0.000000,stop,0,597,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),60.45
+cvrp,easy,6,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,216,1,,0.000000,stop,0,604,29,route 0: load 19 exceeds capacity 12,36.24
+cvrp,easy,7,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,234,1,,0.000000,stop,0,600,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),43.72
+cvrp,easy,8,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,306,1,,0.000000,stop,0,602,29,route 0: load 39 exceeds capacity 23,40.51
+cvrp,easy,9,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,357,1,,0.000000,stop,0,602,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),49.83
+cvrp,easy,10,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,348,1,,0.000000,stop,0,604,119,route 1: 0 is not a customer (customers are 1..6; do not list the depot 0),62.54
+cvrp,easy,11,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,280,1,,0.000000,stop,0,605,29,route 0: load 28 exceeds capacity 17,42.77
+cvrp,easy,12,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,358,1,,0.000000,stop,0,602,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),37.70
+cvrp,easy,13,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,490,1,,0.000000,stop,0,608,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),32.61
+cvrp,easy,14,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,309,1,,0.000000,stop,0,604,29,route 0: load 23 exceeds capacity 12,35.87
+cvrp,easy,15,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,301,1,,0.000000,stop,0,602,29,route 0: load 31 exceeds capacity 16,37.71
+cvrp,easy,16,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,247,1,,0.000000,stop,0,601,29,route 0: load 30 exceeds capacity 16,43.10
+cvrp,easy,17,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,395,1,,0.000000,stop,0,608,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),43.15
+cvrp,easy,18,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,274,1,,0.000000,stop,0,603,29,route 0: load 26 exceeds capacity 14,35.89
+cvrp,easy,19,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,364,1,,0.000000,stop,0,608,35,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),34.80
+cvrp,easy,20,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,393,1,,0.000000,stop,0,605,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),34.21
+cvrp,easy,21,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,330,1,,0.000000,stop,0,599,29,route 0: load 37 exceeds capacity 21,38.41
+cvrp,easy,22,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,384,1,,0.000000,stop,0,603,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),46.47
+cvrp,easy,23,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,245,1,,0.000000,stop,0,600,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),30.05
+cvrp,easy,24,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,373,1,,0.000000,stop,0,603,29,route 0: load 25 exceeds capacity 14,13.84
+cvrp,easy,25,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,335,1,,0.000000,stop,0,601,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),15.70
+cvrp,easy,26,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,385,1,,0.000000,stop,0,602,32,route 2: 0 is not a customer (customers are 1..6; do not list the depot 0),16.24
+cvrp,easy,27,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,351,1,,0.000000,stop,0,605,29,route 0: load 40 exceeds capacity 23,15.29
+cvrp,easy,28,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,365,1,,0.000000,stop,0,603,29,route 0: load 20 exceeds capacity 13,18.93
+cvrp,easy,29,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,291,1,,0.000000,stop,0,603,32,route 0: 0 is not a customer (customers are 1..6; do not list the depot 0),14.62
+knapsack,easy,0,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,84,1,,0.000000,stop,0,277,32,total weight 98 exceeds capacity 39,4.95
+knapsack,easy,1,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,103,1,,0.000000,stop,0,277,32,total weight 98 exceeds capacity 39,8.95
+knapsack,easy,2,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,89,1,,0.000000,stop,0,276,32,total weight 91 exceeds capacity 36,9.46
+knapsack,easy,3,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,85,1,,0.000000,stop,0,275,32,total weight 61 exceeds capacity 24,9.37
+knapsack,easy,4,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,100,1,,0.000000,stop,0,278,32,total weight 88 exceeds capacity 35,10.69
+knapsack,easy,5,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,87,1,,0.000000,stop,0,275,32,total weight 69 exceeds capacity 27,11.27
+knapsack,easy,6,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,91,1,,0.000000,stop,0,279,32,total weight 97 exceeds capacity 38,9.98
+knapsack,easy,7,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,80,1,,0.000000,stop,0,279,32,total weight 82 exceeds capacity 32,8.81
+knapsack,easy,8,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,94,1,,0.000000,stop,0,277,32,total weight 92 exceeds capacity 36,10.62
+knapsack,easy,9,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,88,1,,0.000000,stop,0,278,29,total weight 85 exceeds capacity 37,9.82
+knapsack,easy,10,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,118,1,,0.000000,stop,0,277,35,total weight 85 exceeds capacity 34,9.32
+knapsack,easy,11,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,97,1,,0.000000,stop,0,279,32,total weight 89 exceeds capacity 35,9.27
+knapsack,easy,12,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,68,1,,0.000000,stop,0,276,32,total weight 82 exceeds capacity 32,11.14
+knapsack,easy,13,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,83,1,,0.000000,stop,0,274,32,total weight 103 exceeds capacity 41,9.78
+knapsack,easy,14,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,78,1,,0.000000,stop,0,277,32,total weight 109 exceeds capacity 43,8.53
+knapsack,easy,15,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,81,1,,0.000000,stop,0,278,32,total weight 106 exceeds capacity 42,7.85
+knapsack,easy,16,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,96,1,,0.000000,stop,0,275,32,total weight 81 exceeds capacity 32,8.46
+knapsack,easy,17,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,81,1,,0.000000,stop,0,276,32,total weight 109 exceeds capacity 43,8.19
+knapsack,easy,18,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,90,1,,0.000000,stop,0,275,32,total weight 87 exceeds capacity 34,7.13
+knapsack,easy,19,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,78,1,,0.000000,stop,0,276,32,total weight 105 exceeds capacity 42,6.73
+knapsack,easy,20,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,64,1,,0.000000,stop,0,278,32,total weight 97 exceeds capacity 38,5.98
+knapsack,easy,21,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,60,1,,0.000000,stop,0,277,32,total weight 106 exceeds capacity 42,5.72
+knapsack,easy,22,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,82,1,,0.000000,stop,0,275,32,total weight 86 exceeds capacity 34,5.48
+knapsack,easy,23,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,114,1,,0.000000,stop,0,275,32,total weight 58 exceeds capacity 23,23.32
+knapsack,easy,24,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,71,1,,0.000000,stop,0,275,32,total weight 84 exceeds capacity 33,16.21
+knapsack,easy,25,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,88,1,,0.000000,stop,0,276,32,total weight 95 exceeds capacity 38,18.48
+knapsack,easy,26,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,108,1,,0.000000,stop,0,277,32,total weight 85 exceeds capacity 34,22.18
+knapsack,easy,27,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,81,1,,0.000000,stop,0,279,32,total weight 110 exceeds capacity 44,25.92
+knapsack,easy,28,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,43,1,,0.000000,stop,0,276,32,total weight 109 exceeds capacity 43,17.44
+knapsack,easy,29,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,70,1,,0.000000,stop,0,273,32,total weight 73 exceeds capacity 29,21.31
+rostering,easy,0,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,19,1,,0.000000,stop,0,415,18,"""roster"" must be a list of 4 strings (one per employee)",4.29
+rostering,easy,1,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,17,1,,0.000000,stop,0,418,18,"""roster"" must be a list of 4 strings (one per employee)",33.74
+rostering,easy,2,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,35,1,,0.000000,stop,0,415,18,"""roster"" must be a list of 4 strings (one per employee)",22.96
+rostering,easy,3,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,27,1,,0.000000,stop,0,416,18,"""roster"" must be a list of 4 strings (one per employee)",23.11
+rostering,easy,4,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,19,1,,0.000000,stop,0,415,18,"""roster"" must be a list of 4 strings (one per employee)",27.92
+rostering,easy,5,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,25,1,,0.000000,stop,0,415,18,"""roster"" must be a list of 4 strings (one per employee)",35.63
+rostering,easy,6,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,12,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",22.47
+rostering,easy,7,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,23,1,,0.000000,stop,0,417,18,"""roster"" must be a list of 4 strings (one per employee)",24.04
+rostering,easy,8,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,28,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",27.72
+rostering,easy,9,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,14,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",32.90
+rostering,easy,10,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,46,1,,0.000000,stop,0,413,18,"""roster"" must be a list of 4 strings (one per employee)",35.75
+rostering,easy,11,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,18,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",20.62
+rostering,easy,12,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,19,1,,0.000000,stop,0,415,18,"""roster"" must be a list of 4 strings (one per employee)",25.99
+rostering,easy,13,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,20,1,,0.000000,stop,0,413,18,"""roster"" must be a list of 4 strings (one per employee)",24.88
+rostering,easy,14,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,23,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",26.12
+rostering,easy,15,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,33,1,,0.000000,stop,0,413,18,"""roster"" must be a list of 4 strings (one per employee)",22.62
+rostering,easy,16,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,41,1,,0.000000,stop,0,417,18,"""roster"" must be a list of 4 strings (one per employee)",26.37
+rostering,easy,17,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,36,1,,0.000000,stop,0,415,18,"""roster"" must be a list of 4 strings (one per employee)",23.15
+rostering,easy,18,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,33,1,,0.000000,stop,0,418,18,"""roster"" must be a list of 4 strings (one per employee)",19.69
+rostering,easy,19,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,19,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",23.61
+rostering,easy,20,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,32,1,,0.000000,stop,0,413,18,"""roster"" must be a list of 4 strings (one per employee)",32.86
+rostering,easy,21,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,24,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",19.58
+rostering,easy,22,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,25,1,,0.000000,stop,0,418,18,"""roster"" must be a list of 4 strings (one per employee)",19.45
+rostering,easy,23,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,29,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",26.71
+rostering,easy,24,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,23,1,,0.000000,stop,0,417,18,"""roster"" must be a list of 4 strings (one per employee)",32.63
+rostering,easy,25,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,30,1,,0.000000,stop,0,415,35,"""roster"" must be a list of 4 strings (one per employee)",33.89
+rostering,easy,26,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,33,1,,0.000000,stop,0,414,18,"""roster"" must be a list of 4 strings (one per employee)",23.96
+rostering,easy,27,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,28,1,,0.000000,stop,0,417,18,"""roster"" must be a list of 4 strings (one per employee)",24.44
+rostering,easy,28,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,20,1,,0.000000,stop,0,413,18,"""roster"" must be a list of 4 strings (one per employee)",19.70
+rostering,easy,29,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,25,1,,0.000000,stop,0,415,18,"""roster"" must be a list of 4 strings (one per employee)",23.72
+order_batching,easy,0,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,128,1,,0.000000,stop,0,536,30,batch 0: 14 lines exceed the picker capacity 6,43.03
+order_batching,easy,1,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,128,1,,0.000000,stop,0,526,30,batch 0: 13 lines exceed the picker capacity 6,39.63
+order_batching,easy,2,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,110,1,,0.000000,stop,0,516,30,batch 0: 12 lines exceed the picker capacity 6,32.41
+order_batching,easy,3,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,76,1,,0.000000,stop,0,516,30,batch 0: 12 lines exceed the picker capacity 6,23.19
+order_batching,easy,4,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,98,1,,0.000000,stop,0,516,30,batch 0: 12 lines exceed the picker capacity 6,28.36
+order_batching,easy,5,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,feasible,1,1,0,116,106,1,0.094340,0.905660,stop,0,526,30,,38.40
+order_batching,easy,6,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,102,1,,0.000000,stop,0,506,30,batch 0: 11 lines exceed the picker capacity 6,35.69
+order_batching,easy,7,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,118,1,,0.000000,stop,0,536,30,batch 0: 14 lines exceed the picker capacity 6,36.70
+order_batching,easy,8,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,92,1,,0.000000,stop,0,506,30,batch 0: 11 lines exceed the picker capacity 6,31.90
+order_batching,easy,9,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,114,1,,0.000000,stop,0,546,30,batch 0: 15 lines exceed the picker capacity 6,37.48
+order_batching,easy,10,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,134,1,,0.000000,stop,0,546,30,batch 0: 15 lines exceed the picker capacity 6,35.62
+order_batching,easy,11,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,86,1,,0.000000,stop,0,516,30,batch 0: 12 lines exceed the picker capacity 6,36.00
+order_batching,easy,12,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,90,1,,0.000000,stop,0,516,30,batch 0: 10 lines exceed the picker capacity 6,33.06
+order_batching,easy,13,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,98,1,,0.000000,stop,0,526,30,batch 1: 7 lines exceed the picker capacity 6,34.95
+order_batching,easy,14,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,94,1,,0.000000,stop,0,516,30,batch 0: 12 lines exceed the picker capacity 6,27.11
+order_batching,easy,15,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,116,1,,0.000000,stop,0,526,30,batch 0: 13 lines exceed the picker capacity 6,32.61
+order_batching,easy,16,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,134,1,,0.000000,stop,0,546,30,batch 0: 15 lines exceed the picker capacity 6,26.63
+order_batching,easy,17,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,122,1,,0.000000,stop,0,526,30,batch 0: 13 lines exceed the picker capacity 6,26.86
+order_batching,easy,18,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,96,1,,0.000000,stop,0,526,30,batch 0: 13 lines exceed the picker capacity 6,39.12
+order_batching,easy,19,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,118,1,,0.000000,stop,0,546,30,batch 0: 15 lines exceed the picker capacity 6,36.91
+order_batching,easy,20,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,82,1,,0.000000,stop,0,496,30,batch 0: 10 lines exceed the picker capacity 6,29.01
+order_batching,easy,21,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,60,1,,0.000000,stop,0,466,30,batch 0: 7 lines exceed the picker capacity 6,35.18
+order_batching,easy,22,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,136,1,,0.000000,stop,0,536,30,batch 0: 14 lines exceed the picker capacity 6,54.04
+order_batching,easy,23,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,feasible,1,1,0,122,88,1,0.386364,0.613636,stop,0,496,30,,59.46
+order_batching,easy,24,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,112,1,,0.000000,stop,0,536,30,batch 0: 14 lines exceed the picker capacity 6,60.71
+order_batching,easy,25,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,114,1,,0.000000,stop,0,536,30,batch 0: 14 lines exceed the picker capacity 6,49.81
+order_batching,easy,26,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,70,1,,0.000000,stop,0,486,30,batch 0: 9 lines exceed the picker capacity 6,38.32
+order_batching,easy,27,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,100,1,,0.000000,stop,0,516,30,batch 0: 12 lines exceed the picker capacity 6,36.86
+order_batching,easy,28,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,72,1,,0.000000,stop,0,486,30,batch 0: 9 lines exceed the picker capacity 6,37.97
+order_batching,easy,29,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,96,1,,0.000000,stop,0,506,30,batch 0: 11 lines exceed the picker capacity 6,32.87
+jobshop_repair,easy,0,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,21,1,,0.000000,stop,0,509,48,"machine 1: job 1 operation 2 [16, 17) overlaps maintenance window [16, 20) [16, 20)",50.24
+jobshop_repair,easy,1,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,36,1,,0.000000,stop,0,522,50,job 1: operation 2 starts at 19 before operation 1 ends at 26,53.40
+jobshop_repair,easy,2,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,22,1,,0.000000,stop,0,497,48,"machine 1: job 2 operation 2 [8, 18) overlaps job 1 operation 2 [17, 21)",43.64
+jobshop_repair,easy,3,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,29,1,,0.000000,stop,0,489,50,job 2: operation 1 starts at 20 before operation 0 ends at 24,38.52
+jobshop_repair,easy,4,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,34,1,,0.000000,stop,0,519,49,job 2: operation 1 starts at 7 before operation 0 ends at 14,48.13
+jobshop_repair,easy,5,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,494,49,"machine 2: job 0 operation 0 [0, 6) overlaps job 1 operation 0 [3, 12)",42.81
+jobshop_repair,easy,6,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,503,50,"machine 1: maintenance window [0, 2) [0, 2) overlaps job 1 operation 0 [0, 6)",44.25
+jobshop_repair,easy,7,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,23,1,,0.000000,stop,0,518,48,job 0: operation 1 starts at 7 before operation 0 ends at 11,45.94
+jobshop_repair,easy,8,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,31,1,,0.000000,stop,0,522,50,job 2: operation 1 starts at 13 before operation 0 ends at 14,33.74
+jobshop_repair,easy,9,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,23,1,,0.000000,stop,0,483,47,job 2: operation 2 starts at 8 before operation 1 ends at 11,49.98
+jobshop_repair,easy,10,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,31,1,,0.000000,stop,0,507,50,"machine 0: job 2 operation 0 [6, 10) overlaps maintenance window [8, 13) [8, 13)",95.37
+jobshop_repair,easy,11,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,23,1,,0.000000,stop,0,535,49,"machine 2: job 0 operation 0 [0, 4) overlaps maintenance window [3, 5) [3, 5)",57.90
+jobshop_repair,easy,12,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,488,51,job 2: operation 1 starts at 17 before operation 0 ends at 18,53.38
+jobshop_repair,easy,13,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,29,1,,0.000000,stop,0,519,47,job 1: operation 2 starts at 14 before operation 1 ends at 23,57.37
+jobshop_repair,easy,14,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,20,1,,0.000000,stop,0,503,46,"machine 2: job 0 operation 1 [2, 11) overlaps maintenance window [7, 10) [7, 10)",39.00
+jobshop_repair,easy,15,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,510,49,"machine 0: job 0 operation 2 [14, 20) overlaps maintenance window [16, 21) [16, 21)",48.43
+jobshop_repair,easy,16,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,22,1,,0.000000,stop,0,531,46,"machine 1: job 2 operation 0 [0, 3) overlaps maintenance window [2, 6) [2, 6)",66.22
+jobshop_repair,easy,17,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,29,1,,0.000000,stop,0,548,49,"machine 0: job 2 operation 1 [15, 16) overlaps maintenance window [15, 19) [15, 19)",45.47
+jobshop_repair,easy,18,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,507,47,"machine 0: job 2 operation 1 [9, 12) overlaps maintenance window [10, 16) [10, 16)",51.32
+jobshop_repair,easy,19,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,32,1,,0.000000,stop,0,520,48,job 2: operation 2 starts at 17 before operation 1 ends at 24,63.95
+jobshop_repair,easy,20,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,32,1,,0.000000,stop,0,509,49,"machine 0: job 1 operation 1 [9, 17) overlaps maintenance window [12, 17) [12, 17)",58.95
+jobshop_repair,easy,21,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,27,1,,0.000000,stop,0,507,50,"machine 0: job 0 operation 1 [6, 10) overlaps maintenance window [9, 12) [9, 12)",60.50
+jobshop_repair,easy,22,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,22,1,,0.000000,stop,0,518,48,job 1: operation 2 starts at 13 before operation 1 ends at 17,52.67
+jobshop_repair,easy,23,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,25,1,,0.000000,stop,0,514,49,job 0: operation 1 starts at 2 before operation 0 ends at 3,41.15
+jobshop_repair,easy,24,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,24,1,,0.000000,stop,0,520,49,job 2: operation 2 starts at 16 before operation 1 ends at 18,40.91
+jobshop_repair,easy,25,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,26,1,,0.000000,stop,0,520,49,job 0: operation 1 starts at 11 before operation 0 ends at 14,41.08
+jobshop_repair,easy,26,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,29,1,,0.000000,stop,0,520,48,job 0: operation 2 starts at 15 before operation 1 ends at 25,46.85
+jobshop_repair,easy,27,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,42,1,,0.000000,stop,0,524,51,job 2: operation 2 starts at 27 before operation 1 ends at 34,38.04
+jobshop_repair,easy,28,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,25,1,,0.000000,stop,0,510,49,"machine 2: job 1 operation 1 [12, 14) overlaps maintenance window [13, 16) [13, 16)",40.76
+jobshop_repair,easy,29,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,infeasible,1,0,0,,24,1,,0.000000,stop,0,505,48,"machine 2: job 2 operation 0 [4, 12) overlaps maintenance window [7, 12) [7, 12)",55.09
+roster_repair,easy,0,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,29,1,,0.000000,stop,0,548,44,"""roster"" must be a list of 4 strings (one per employee)",39.68
+roster_repair,easy,1,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,39,1,,0.000000,stop,0,543,46,"""roster"" must be a list of 4 strings (one per employee)",41.14
+roster_repair,easy,2,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,22,1,,0.000000,stop,0,547,18,"""roster"" must be a list of 4 strings (one per employee)",36.32
+roster_repair,easy,3,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,29,1,,0.000000,stop,0,547,34,"""roster"" must be a list of 4 strings (one per employee)",38.29
+roster_repair,easy,4,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,50,1,,0.000000,stop,0,543,45,"""roster"" must be a list of 4 strings (one per employee)",48.82
+roster_repair,easy,5,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,40,1,,0.000000,stop,0,551,45,"""roster"" must be a list of 4 strings (one per employee)",39.12
+roster_repair,easy,6,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,50,1,,0.000000,stop,0,540,17,"""roster"" must be a list of 4 strings (one per employee)",41.35
+roster_repair,easy,7,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,47,1,,0.000000,stop,0,540,18,"""roster"" must be a list of 4 strings (one per employee)",42.21
+roster_repair,easy,8,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,60,1,,0.000000,stop,0,544,18,"""roster"" must be a list of 4 strings (one per employee)",47.34
+roster_repair,easy,9,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,39,1,,0.000000,stop,0,543,17,"""roster"" must be a list of 4 strings (one per employee)",34.21
+roster_repair,easy,10,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,54,1,,0.000000,stop,0,551,17,"""roster"" must be a list of 4 strings (one per employee)",34.35
+roster_repair,easy,11,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,47,1,,0.000000,stop,0,540,18,"""roster"" must be a list of 4 strings (one per employee)",34.75
+roster_repair,easy,12,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,33,1,,0.000000,stop,0,552,44,"""roster"" must be a list of 4 strings (one per employee)",39.97
+roster_repair,easy,13,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,51,1,,0.000000,stop,0,546,39,"""roster""[1] must have exactly 5 characters (one per day)",46.09
+roster_repair,easy,14,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,46,1,,0.000000,stop,0,538,43,"""roster"" must be a list of 4 strings (one per employee)",32.75
+roster_repair,easy,15,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,46,1,,0.000000,stop,0,539,45,"""roster"" must be a list of 4 strings (one per employee)",39.83
+roster_repair,easy,16,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,60,1,,0.000000,stop,0,538,45,"""roster"" must be a list of 4 strings (one per employee)",38.60
+roster_repair,easy,17,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,51,1,,0.000000,stop,0,550,17,"""roster"" must be a list of 4 strings (one per employee)",37.10
+roster_repair,easy,18,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,60,1,,0.000000,stop,0,542,18,"""roster"" must be a list of 4 strings (one per employee)",27.08
+roster_repair,easy,19,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,34,1,,0.000000,stop,0,545,17,"""roster"" must be a list of 4 strings (one per employee)",27.49
+roster_repair,easy,20,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,59,1,,0.000000,stop,0,552,17,"""roster"" must be a list of 4 strings (one per employee)",32.62
+roster_repair,easy,21,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,42,1,,0.000000,stop,0,545,43,"""roster"" must be a list of 4 strings (one per employee)",45.11
+roster_repair,easy,22,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,37,1,,0.000000,stop,0,539,43,"""roster"" must be a list of 4 strings (one per employee)",45.42
+roster_repair,easy,23,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,78,1,,0.000000,stop,0,544,45,"""roster"" must be a list of 4 strings (one per employee)",35.45
+roster_repair,easy,24,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,55,1,,0.000000,stop,0,552,18,"""roster"" must be a list of 4 strings (one per employee)",34.04
+roster_repair,easy,25,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,49,1,,0.000000,stop,0,536,18,"""roster"" must be a list of 4 strings (one per employee)",39.43
+roster_repair,easy,26,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,53,1,,0.000000,stop,0,542,45,"""roster"" must be a list of 4 strings (one per employee)",40.83
+roster_repair,easy,27,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,58,1,,0.000000,stop,0,542,45,"""roster"" must be a list of 4 strings (one per employee)",47.07
+roster_repair,easy,28,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,59,1,,0.000000,stop,0,549,18,"""roster"" must be a list of 4 strings (one per employee)",30.47
+roster_repair,easy,29,qwen2.5-1.5b-instruct-q4_k_m,direct-v0,bad_format,1,0,0,,57,1,,0.000000,stop,0,543,50,"""roster"" must be a list of 4 strings (one per employee)",46.24

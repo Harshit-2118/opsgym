@@ -69,6 +69,26 @@ def test_wrong_key_is_bad_format(knapsack_task):
     assert row["outcome"] == "bad_format" and row["reward"] == "0.000000" and row["feasible"] == 0
 
 
+def test_wrong_type_or_shape_under_the_key_is_bad_format():
+    task = opsgym.generate("rostering", 0, "easy")
+    task.solve(60)
+    # One string where the format asks for one string per employee (a real reply).
+    outcome, s = llm.classify(task, '```json\n{\n  "roster": "E-E-E-E"\n}\n```')
+    assert outcome == "bad_format" and s.reward == 0.0 and "must be a list" in s.violations[0]
+    roster = list(task.reference.solution["roster"])
+    outcome, _ = llm.classify(task, fenced({"roster": [roster[0] + "E"] + roster[1:]}))
+    assert outcome == "bad_format"  # wrong length of one row
+    outcome, _ = llm.classify(task, fenced({"roster": ["X" * len(roster[0])] + roster[1:]}))
+    assert outcome == "bad_format"  # unknown shift code
+    # A well-shaped roster that breaks a rule is infeasible, not bad_format.
+    outcome, s = llm.classify(task, fenced({"roster": ["-" * len(r) for r in roster]}))
+    assert outcome == "infeasible" and "required" in " ".join(s.violations)
+    job = opsgym.generate("jobshop", 0, "easy")
+    job.solve(60)
+    assert llm.classify(job, fenced({"start_times": [[0, 0], [0, 0, 0], [0, 0, 0]]}))[0] == "bad_format"
+    assert llm.classify(job, fenced({"start_times": [[0, 0, 0]] * 3}))[0] == "infeasible"
+
+
 def test_no_json_and_truncation(knapsack_task):
     row = llm.score_row(knapsack_task, reply("I would take the most valuable items first, so", "length"))
     assert row["outcome"] == "no_json" and row["parsed"] == 0 and row["reward"] == "0.000000"
@@ -176,6 +196,15 @@ def test_run_writes_rows_raw_replies_and_resumes(stub_url, tmp_path):
     # A second run does nothing new.
     rows = llm.run(stub_url, "m", "stub", **kw)
     assert len(rows) == 4 and len(_Stub.requests) == 4
+
+
+def test_rescore_reproduces_rows_without_a_model(stub_url, tmp_path):
+    llm.run(stub_url, "m", "stub", ["knapsack", "rostering"], ["easy"], range(2), tmp_path, log=lambda *_: None)
+    before = (tmp_path / "stub.csv").read_text()
+    n = len(_Stub.requests)
+    rows = llm.rescore(tmp_path, "stub")
+    assert len(rows) == 4 and len(_Stub.requests) == n
+    assert (tmp_path / "stub.csv").read_text() == before
 
 
 def test_cli_summary_only(stub_url, tmp_path):

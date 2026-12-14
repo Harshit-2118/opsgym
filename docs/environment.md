@@ -175,4 +175,6 @@ generated instances. Parsing work and feedback size are bounded
 - Heuristic baselines are simple, standard constructions, not tuned
   metaheuristics. On several cells the greedy is already optimal or near-optimal
   (see [`baselines.md`](baselines.md)).
-- No model baselines yet. Model results will be added only from committed runs.
+- The only model baseline is a floor: a 1.5B open model on the easy tasks
+  ([`baselines.md`](baselines.md#language-model-baselines)). Model results are
+  added only from committed runs.
