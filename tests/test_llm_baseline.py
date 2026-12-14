@@ -1,0 +1,186 @@
+"""The language-model baseline harness, with canned model replies: no model, no
+network beyond a stub server on the loopback interface."""
+
+import csv
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+import pytest
+
+import opsgym
+from opsgym.baselines import llm
+
+
+@pytest.fixture(scope="module")
+def knapsack_task():
+    task = opsgym.generate("knapsack", 0, "easy")
+    task.solve(60)
+    return task
+
+
+def reply(text, finish="stop"):
+    return {"text": text, "finish_reason": finish, "prompt_tokens": 10, "completion_tokens": 5, "error": None}
+
+
+def fenced(obj):
+    return "```json\n" + json.dumps(obj) + "\n```"
+
+
+# --------------------------------------------------------------------------- prompt
+def test_templates_are_fixed_and_wrap_the_task_prompt(knapsack_task):
+    msgs = llm.build_messages(knapsack_task, "direct-v0")
+    assert [m["role"] for m in msgs] == ["system", "user"]
+    assert msgs[1]["content"].startswith(knapsack_task.prompt)
+    assert msgs[1]["content"].endswith("Reply with only the final JSON object in a ```json code block.")
+    assert llm.build_messages(knapsack_task, "reason-v0")[1]["content"] == knapsack_task.prompt
+    # The published run used this exact template text; editing it must change the name.
+    assert llm.template_sha256("direct-v0") == "55485fee68c1"
+    with pytest.raises(ValueError):
+        llm.build_messages(knapsack_task, "nope")
+
+
+# --------------------------------------------------------------------------- outcomes
+def test_optimal_answer_is_feasible_with_reward_one(knapsack_task):
+    row = llm.score_row(knapsack_task, reply("Sure.\n" + fenced(knapsack_task.reference.solution)))
+    assert row["outcome"] == "feasible" and row["feasible"] == 1 and row["optimal"] == 1
+    assert row["reward"] == "1.000000" and row["gap"] == "0.000000"
+    assert row["objective"] == knapsack_task.reference.objective
+    assert row["truncated"] == 0 and row["first_violation"] == ""
+
+
+def test_suboptimal_answer_scores_the_verifier_reward(knapsack_task):
+    items = knapsack_task.reference.solution["items"][:1]
+    row = llm.score_row(knapsack_task, reply(fenced({"items": items})))
+    s = opsgym.verify(knapsack_task, {"items": items})
+    assert row["outcome"] == "feasible" and row["optimal"] == 0
+    assert float(row["reward"]) == pytest.approx(s.reward, abs=1e-6) and 0 < s.reward < 1
+
+
+def test_rule_violation_is_infeasible(knapsack_task):
+    n = knapsack_task.instance["n_items"]
+    row = llm.score_row(knapsack_task, reply(fenced({"items": list(range(n))})))
+    assert row["outcome"] == "infeasible" and row["parsed"] == 1 and row["feasible"] == 0
+    assert row["reward"] == "0.000000" and row["gap"] == "" and row["first_violation"]
+
+
+def test_wrong_key_is_bad_format(knapsack_task):
+    row = llm.score_row(knapsack_task, reply(fenced({"chosen": [0, 1]})))
+    assert row["outcome"] == "bad_format" and row["reward"] == "0.000000" and row["feasible"] == 0
+
+
+def test_no_json_and_truncation(knapsack_task):
+    row = llm.score_row(knapsack_task, reply("I would take the most valuable items first, so", "length"))
+    assert row["outcome"] == "no_json" and row["parsed"] == 0 and row["reward"] == "0.000000"
+    assert row["truncated"] == 1 and row["finish_reason"] == "length"
+    # A JSON block cut off mid-way is not parseable either.
+    row = llm.score_row(knapsack_task, reply('```json\n{"items": [0, 1, ', "length"))
+    assert row["outcome"] == "no_json" and row["truncated"] == 1
+
+
+def test_transport_error_is_a_failure(knapsack_task):
+    bad = {"text": "", "finish_reason": "", "prompt_tokens": None, "completion_tokens": None,
+           "error": "URLError: refused"}
+    row = llm.score_row(knapsack_task, bad)
+    assert row["outcome"] == "error" and row["reward"] == "0.000000" and "refused" in row["first_violation"]
+
+
+@pytest.mark.parametrize("family", ["jobshop", "cvrp", "rostering", "order_batching", "roster_repair"])
+def test_reference_answer_in_free_text_is_feasible_in_every_family(family):
+    task = opsgym.generate(family, 1, "easy")
+    task.solve(60)
+    text = "Let me think.\nThe answer is:\n" + fenced(task.reference.solution) + "\nDone."
+    outcome, score = llm.classify(task, text)
+    assert outcome == "feasible" and score.optimal
+
+
+# --------------------------------------------------------------------------- summary
+def test_summary_counts_and_paired_differences():
+    rows = []
+    for seed, (outcome, reward) in enumerate([("feasible", 1.0), ("feasible", 0.5), ("infeasible", 0.0),
+                                              ("no_json", 0.0)]):
+        rows.append({"family": "cvrp", "difficulty": "easy", "seed": seed, "outcome": outcome,
+                     "truncated": int(outcome == "no_json"), "optimal": int(reward == 1.0),
+                     "gap": "" if outcome != "feasible" else 1 - reward, "reward": reward,
+                     "reference_objective": 100})
+    base = [{"family": "cvrp", "difficulty": "easy", "seed": s, "policy": p, "reward": r,
+             "reference_objective": 100}
+            for s in range(4) for p, r in (("random", 0.5), ("greedy", 0.75))]
+    md = llm.summarise(rows, base, {"model": "stub"})
+    line = next(x for x in md.splitlines() if x.startswith("| cvrp | easy |"))
+    cells = [c.strip() for c in line.strip("|").split("|")]
+    assert cells[2:10] == ["4", "2", "1", "0", "1", "0", "1", "1"]
+    assert cells[10].startswith("25.0 ± ")  # gap over the 2 feasible answers
+    assert cells[11].startswith("0.375 ± ")  # reward over all 4 seeds
+    assert cells[14].startswith("-0.125 ± ") and cells[15].startswith("-0.375 ± ")
+    assert "differ from the committed baseline CSV: 0." in md
+
+
+# --------------------------------------------------------------------------- client and runner
+class _Stub(BaseHTTPRequestHandler):
+    requests = []
+
+    def do_POST(self):  # noqa: N802
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        _Stub.requests.append((self.path, self.headers.get("Authorization"), body))
+        task = opsgym.generate("knapsack", 0, "easy") if "0/1 knapsack" in body["messages"][-1]["content"] else None
+        content = fenced(task.solve(60).solution) if task else "no idea"
+        out = {"choices": [{"message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
+               "usage": {"prompt_tokens": 100, "completion_tokens": 7}}
+        data = json.dumps(out).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *args):
+        pass
+
+
+@pytest.fixture()
+def stub_url():
+    _Stub.requests = []
+    server = HTTPServer(("127.0.0.1", 0), _Stub)
+    th = threading.Thread(target=server.serve_forever, daemon=True)
+    th.start()
+    yield f"http://127.0.0.1:{server.server_port}/v1"
+    server.shutdown()
+
+
+def test_chat_completion_sends_deterministic_request(stub_url):
+    r = llm.chat_completion(stub_url, "m", [{"role": "user", "content": "hi"}], api_key="k", max_tokens=33)
+    assert r["error"] is None and r["text"] == "no idea" and r["finish_reason"] == "stop"
+    path, auth, body = _Stub.requests[-1]
+    assert path == "/v1/chat/completions" and auth == "Bearer k"
+    assert body["temperature"] == 0 and body["max_tokens"] == 33 and body["seed"] == 0 and body["model"] == "m"
+
+
+def test_chat_completion_reports_unreachable_endpoint():
+    r = llm.chat_completion("http://127.0.0.1:9/v1", "m", [{"role": "user", "content": "hi"}], retries=0, timeout=5)
+    assert r["error"] and r["text"] == ""
+
+
+def test_run_writes_rows_raw_replies_and_resumes(stub_url, tmp_path):
+    kw = dict(families=["knapsack", "cvrp"], difficulties=["easy"], seeds=range(2), out_dir=tmp_path,
+              api_key="secret-key", log=lambda *_: None)
+    rows = llm.run(stub_url, "m", "stub", **kw)
+    assert len(rows) == 4 and len(_Stub.requests) == 4
+    by = {(r["family"], int(r["seed"])): r["outcome"] for r in rows}
+    assert by[("knapsack", 0)] == "feasible" and by[("cvrp", 0)] == "no_json"
+    with (tmp_path / "stub.csv").open() as f:
+        assert len(list(csv.DictReader(f))) == 4
+    raw = [json.loads(x) for x in (tmp_path / "stub.jsonl").read_text().splitlines()]
+    assert len(raw) == 4 and raw[0]["reply"]
+    assert "secret-key" not in (tmp_path / "stub.csv").read_text() + (tmp_path / "stub.jsonl").read_text()
+    # A second run does nothing new.
+    rows = llm.run(stub_url, "m", "stub", **kw)
+    assert len(rows) == 4 and len(_Stub.requests) == 4
+
+
+def test_cli_summary_only(stub_url, tmp_path):
+    llm.run(stub_url, "m", "stub", ["knapsack"], ["easy"], range(2), tmp_path, log=lambda *_: None)
+    assert llm.main(["--label", "stub", "--families", "knapsack", "--difficulties", "easy",
+                     "--out-dir", str(tmp_path), "--summary-only"]) == 0
+    md = (tmp_path / "stub.md").read_text()
+    assert "| knapsack | easy | 2 |" in md
