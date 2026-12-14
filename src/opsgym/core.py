@@ -141,7 +141,9 @@ class Task:
             self.reference = get_family(self.family).solve(self.instance, time_limit)
         return self.reference
 
-    def to_dict(self, include_reference: bool = True) -> Dict[str, Any]:
+    def to_dict(self, include_reference: bool = True, include_timing: bool = False) -> Dict[str, Any]:
+        """A JSON-serialisable dict. The reference's wall-clock ``seconds`` is left out
+        unless ``include_timing``, so the dict is deterministic for a given task."""
         d = {
             "id": self.id,
             "family": self.family,
@@ -156,7 +158,10 @@ class Task:
             "prompt": self.prompt,
         }
         if include_reference and self.reference is not None:
-            d["reference"] = self.reference.to_dict()
+            ref = self.reference.to_dict()
+            if not include_timing:
+                ref.pop("seconds")
+            d["reference"] = ref
         return d
 
     @classmethod

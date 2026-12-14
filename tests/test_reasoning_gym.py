@@ -17,7 +17,9 @@ def test_protocol_without_registry():
         assert ds.score_answer(e["answer"], e) == 1.0
         assert ds.score_answer(None, e) == 0.0
         assert ds.score_answer("I give up", e) == 0.0
+    # Items are deterministic (no wall-clock fields).
     assert ds[1] == OpsGymDataset(OpsGymConfig(family="order_batching", difficulty="easy", seed=0, size=3))[1]
+    assert "seconds" not in ds[1]["metadata"]["task"]["reference"]
 
 
 def test_real_reasoning_gym_registry():

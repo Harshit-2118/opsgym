@@ -130,3 +130,5 @@ def test_task_dict_roundtrip():
     t = generate("cvrp", 5, "easy", solve=True)
     t2 = opsgym.Task.from_dict(json.loads(json.dumps(t.to_dict())))
     assert t2 == t and t2.reference.objective == t.reference.objective
+    assert t.to_dict() == generate("cvrp", 5, "easy", solve=True).to_dict()  # no wall-clock fields
+    assert "seconds" in t.to_dict(include_timing=True)["reference"]

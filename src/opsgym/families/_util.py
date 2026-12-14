@@ -54,6 +54,9 @@ def cpsat_solve(model: Any, time_limit: float) -> Tuple[Any, int, float]:
     solver.parameters.max_time_in_seconds = float(time_limit)
     solver.parameters.num_workers = solver_workers()
     solver.parameters.random_seed = 0
+    # Full LP linearisation: with a single worker this proves the rostering optima in
+    # well under a second where the default left some unproven after 60 s.
+    solver.parameters.linearization_level = 2
     t0 = time.perf_counter()
     status = solver.solve(model)
     return solver, status, time.perf_counter() - t0
