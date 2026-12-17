@@ -2,7 +2,12 @@
 
 # opsgym
 
-**Procedural operations-research tasks with exact, solver-checked verifiers, for RL and evaluation of reasoning and agentic models.**
+**Train and test models on scheduling, routing and packing problems whose answers are scored exactly against a proven optimum, with no judge model.**
+
+Headline: an exact solver proves the optimum on all 630 benchmark tasks, and simple
+heuristics still leave up to 0.77 reward on the table (hard `roster_repair`, 30 sealed
+test seeds: random 0.20, greedy 0.23, optimum 1.00). Receipt:
+[`baselines_v0.md`](benchmarks/results/baselines_v0.md).
 
 [![CI](https://github.com/skelf-labs/opsgym/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/skelf-labs/opsgym/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square)](LICENSE)
@@ -21,6 +26,8 @@
 [Baselines](docs/baselines.md) ·
 [Roles](docs/roles.md) ·
 [Claims](CLAIMS.md) ·
+[What doesn't work yet](#what-doesnt-work-yet) ·
+[Repo map](#repository-map) ·
 [Cite](#citation)
 
 </div>
@@ -236,7 +243,7 @@ One core (`generate`, `verify`) with thin adapters:
 | verifiers | the `opsgym-verifiers` taskset (`verifiers.v1`, Python 3.11+): `vf-validate opsgym-verifiers --taskset.family cvrp --runtime.type subprocess` | experimental; tested against verifiers 0.5.1 |
 | roles line | `opsgym.roles.generate` / `opsgym.roles.verify`, `OpsGym/Roles-*-v0`, reasoning-gym `opsgym_roles_*`, verifiers `roles_*`, LLM harness `--families roles` ([contract](docs/roles.md)) | experimental; baselines only, no model evaluated |
 | LLM baseline | `python -m opsgym.baselines.llm`: prompts any OpenAI-compatible chat endpoint at temperature 0 with a fixed template, scores replies with `opsgym.verify`, and records every reply ([results](docs/baselines.md#language-model-baselines)) | experimental |
-| datasets | `opsgym export` writes JSONL or a Hugging Face `datasets` dataset with fixed columns; splits by seed range (test 0–9,999, dev 10,000–19,999, train 20,000+) | stable for v0 |
+| datasets | `opsgym export` writes JSONL or a Hugging Face `datasets` dataset with fixed columns; splits by seed range (test 0–9,999, dev 10,000–19,999, train 20,000+). The test split is sealed: only final evaluation reads it, and a test fails if development code does ([sealed evaluation](docs/environment.md#sealed-evaluation)) | stable for v0 |
 
 The environment contract (spaces, episodes, seeding, `info` keys) is in
 [`docs/environment.md`](docs/environment.md). Install extras with
@@ -343,9 +350,52 @@ to the single-decision tasks here.
 - **Stream evaluation sets are fixed** (30 tasks per component), so stream-seed
   intervals reflect training randomness only. Time-to-decay is censored at the end of
   a four-phase stream.
-- **Non-roles limits** are listed in [`docs/environment.md#known-limitations`](docs/environment.md#known-limitations).
-  Several base cells are near-saturated by greedy, and the only language-model result
-  is a 1.5B floor on the easy tasks.
+- **The only language-model result on the base families is a floor.** One 1.5B model,
+  4-bit, on CPU, on the 210 easy tasks only. Medium and hard were not run, because they
+  would not fit the compute budget, and neither was a reasoning prompt beyond a 10-task
+  diagnostic. Its outcomes were re-scored once from the stored replies, after the
+  `bad format` outcome was widened to type and shape errors: 60 rostering replies moved
+  from `infeasible` to `bad format`, rewards unchanged, no model call
+  ([details](docs/baselines.md#language-model-baselines)).
+- **Several base cells are near-saturated by greedy**: `knapsack` at every difficulty
+  (gap 1.6–3.5%), `jobshop_repair` easy (0.7%) and `roster_repair` easy (optimal
+  whenever feasible). They discriminate only weak policies.
+- **The base heuristics are simple.** They are standard constructions, not tuned
+  metaheuristics. The `roster_repair` baselines use direct substitution only and fail
+  on 13 of 30 medium and 23 of 30 hard instances, so part of that headroom reflects a
+  weak heuristic.
+- **Instances are small by design**, so that every optimum is proven in seconds. The
+  exact DP references for `cvrp` and `order_batching` refuse more than 16 customers or
+  orders. The tasks are single decisions (or a few checked attempts at one), not
+  simulations with state that evolves over time.
+- **The base test split was sealed in code after the v0 baselines ran.** The seed table
+  predates every run, but the history cannot prove that no test seed was looked at
+  while the heuristics were written, and the language-model floor's 3-task probe used
+  its own test tasks. Test, dev and train come from the same generator; unlike the roles
+  line, the base IDs have no held-out generator setting
+  ([sealed evaluation](docs/environment.md#sealed-evaluation)).
+- **The v0 baseline run did not record its machine** (only Python, OR-Tools and the
+  process count), so its solve times are indicative only. New runs record the CPU.
+- **CI runs on Linux only** (Python 3.10 and 3.13). Other platforms are expected to
+  work, because the generators are pure Python, but are not tested.
+
+## Repository map
+
+| path | what it is |
+|---|---|
+| [`src/opsgym/`](src/opsgym) | the package: `api.py` (`generate`, `verify`), `families/` (generators, checkers, exact references, greedy and random baselines), `envs.py` (Gymnasium), `splits.py` (seed table and the test-split seal), `roles/`, `streams/`, `integrations/` (reasoning-gym), `baselines/llm.py` (language-model harness), `export.py`, `cli.py` |
+| [`src/opsgym_verifiers/`](src/opsgym_verifiers) | the `opsgym-verifiers` taskset for the verifiers library |
+| [`benchmarks/`](benchmarks) | `benchmark.py`, `roles_benchmark.py`, `streams_benchmark.py`; their committed outputs are in `benchmarks/results/` (`baselines_v0.*`, `llm/`, `roles/`, `streams/`) |
+| [`docs/`](docs) | the contracts: [`tasks.md`](docs/tasks.md), [`environment.md`](docs/environment.md), [`baselines.md`](docs/baselines.md), [`roles.md`](docs/roles.md), [`streams.md`](docs/streams.md) |
+| [`examples/`](examples) | `python/quickstart.py`, which CI runs and checks against this README |
+| [`tests/`](tests) | pytest suite: verifiers, generators, every Gymnasium ID, seals, integrations |
+| [`requirements/`](requirements) | `ci-constraints.txt`, the locked dependency versions CI installs with |
+| [`.github/`](.github) | `workflows/ci.yml` (lint, tests, quickstart, benchmark reproduction) and `workflows/release.yml` (manual or tag-triggered build) |
+| [`CLAIMS.md`](CLAIMS.md) | the claim ledger: every number in this README and `docs/`, with its evidence file, command, commit and hardware |
+| [`pyproject.toml`](pyproject.toml) | package metadata, extras, pytest and ruff settings |
+| [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | how to cite; Apache-2.0 |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SECURITY.md`](SECURITY.md), [`RELEASING.md`](RELEASING.md) | how to contribute, conduct, private reporting of verifier exploits, the release procedure |
+| `.gitignore` | ignored build and run outputs |
 
 ## Contributing
 
