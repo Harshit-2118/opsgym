@@ -129,7 +129,7 @@ any later model a number to beat.
 
 | | |
 |---|---|
-| model | Qwen2.5-1.5B-Instruct: `qwen2.5-1.5b-instruct-q4_k_m.gguf` (Q4_K_M) from the Hugging Face repo `Qwen/Qwen2.5-1.5B-Instruct-GGUF`, sha256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e` |
+| model | Qwen2.5-1.5B-Instruct: `qwen2.5-1.5b-instruct-q4_k_m.gguf` (Q4_K_M) from the Hugging Face repo `Qwen/Qwen2.5-1.5B-Instruct-GGUF`, revision `91cad51170dc346986eccefdc2dd33a9da36ead9`, sha256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e` (1,117,320,736 bytes) |
 | runtime | llama.cpp `llama-server`, build b13171 (commit `88405c1af`), the official `ubuntu-x64` CPU release binaries; 4 threads, one request at a time, no GPU |
 | harness | [`opsgym.baselines.llm`](../src/opsgym/baselines/llm.py), which works with any OpenAI-compatible chat endpoint |
 | prompt | template `direct-v0` (sha256 prefix `55485fee68c1`): the system message "You solve operations-research problems exactly as specified. Follow the answer format exactly.", then the task's own prompt, unchanged, followed by "Do not explain. Reply with only the final JSON object in a \`\`\`json code block." |
@@ -213,7 +213,8 @@ Reproduce (any OpenAI-compatible server works; these are the exact commands used
 ```bash
 pip install -e .
 # Model and runtime (downloads about 1.1 GB):
-curl -LO https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf
+curl -LO https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf
+echo "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e  qwen2.5-1.5b-instruct-q4_k_m.gguf" | sha256sum -c
 # llama.cpp: https://github.com/ggml-org/llama.cpp/releases/tag/b13171, asset llama-b13171-bin-ubuntu-x64.tar.gz
 llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 18731 \
     -t 4 -tb 4 -c 4096 --parallel 1 --no-webui --seed 0
@@ -224,6 +225,11 @@ python -m opsgym.baselines.llm --base-url http://127.0.0.1:18731/v1 \
 python -m opsgym.baselines.llm --label qwen2.5-1.5b-instruct-q4_k_m --families all \
     --difficulties easy --rescore
 ```
+
+The run metadata records the file's SHA256 but not the repository revision. The
+revision above was read from the Hugging Face API on 2026-12-17: it is the repository's
+latest commit (2024-09-20, before the run), and the file it serves has exactly the
+recorded SHA256, so the pin identifies the bytes that were run.
 
 Three tasks were requested twice from the same server process, once in a probe
 before the run and once in the run. The two replies were byte-identical each time.
@@ -287,8 +293,14 @@ processes in parallel, so treat them as indicative only:
   freedom. Gaps are averaged over feasible answers only, so the feasible count is
   reported beside them. Rewards are averaged over all seeds. Paired differences are
   taken per seed.
+- **Sealed seeds.** Seeds 0–29 are in the sealed test split. Develop and tune with
+  `--split dev` (seeds 10,000 and up), which cannot read a test seed
+  ([`environment.md#sealed-evaluation`](environment.md#sealed-evaluation)). The
+  seal was added after this run; the split table predates it.
 - **Code version.** The generated summary records the commit (`226a232`), Python
-  3.13.15 and OR-Tools 9.15.6755. All columns except `solve_seconds` are
+  3.13.15 and OR-Tools 9.15.6755. It does not record the machine; the solve times
+  above come from a shared machine under heavy load. `benchmark.py` now writes a
+  `machine` line (CPU model and core count) into every new summary. All columns except `solve_seconds` are
   deterministic. CI recomputes seeds 0–1 for every family and difficulty on a fresh
   runner and checks that they match the committed CSV exactly
   (`--check-committed`).
@@ -299,4 +311,5 @@ Reproduce:
 pip install -e .
 python benchmarks/benchmark.py --seeds 30 --jobs 6            # about 40 s here with 6 processes
 python benchmarks/benchmark.py --seeds 2 --check-committed    # what CI runs
+python benchmarks/benchmark.py --split dev --seeds 30 --jobs 6  # development runs (dev seeds)
 ```
