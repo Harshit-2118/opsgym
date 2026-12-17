@@ -12,6 +12,7 @@ are specified in [`tasks.md`](tasks.md).
 - [Interactive episodes](#interactive-episodes)
 - [Reward](#reward)
 - [Seeding and determinism](#seeding-and-determinism)
+- [Sealed evaluation](#sealed-evaluation)
 - [`info` keys](#info-keys)
 - [Other interfaces](#other-interfaces)
 - [Isolation and safety](#isolation-and-safety)
@@ -55,7 +56,7 @@ Constructor arguments (all overridable through `gym.make`):
 
 | argument | default | meaning |
 |---|---|---|
-| `split` | `"train"` | seed range tasks are drawn from: `train`, `dev` or `test` |
+| `split` | `"train"` | seed range tasks are drawn from: `train`, `dev` or `test` (sealed; [below](#sealed-evaluation)) |
 | `reward_mode` | `"linear"` | `linear`, `binary` or `feasibility` ([`tasks.md#reward`](tasks.md#reward)) |
 | `time_limit` | `30.0` | wall-clock limit (s) for the reference solve on a feasible answer |
 | `render_mode` | `None` | `"ansi"` returns the last observation from `render()` |
@@ -122,6 +123,62 @@ Episodes are short, so no discounting is applied or needed.
 - What does not replay: solve times, and which optimal solution CP-SAT returns
   across OR-Tools versions. Neither affects rewards.
 
+## Sealed evaluation
+
+The 42 base IDs share one seed table ([`splits.py`](../src/opsgym/splits.py)),
+fixed in the first commit, before any baseline was run:
+
+| split | seeds | who reads it |
+|---|---|---|
+| `test` | 0–9,999 | **sealed**: final evaluation only. The committed baselines use seeds 0–29 ([`baselines.md`](baselines.md)). |
+| `dev` | 10,000–19,999 | development: writing or tuning heuristics, prompt templates and parsers (`benchmarks/benchmark.py --split dev`, `gym.make(..., split="dev")`) |
+| `train` | 20,000–2³¹−1 | training: the default of every Gymnasium ID, the reasoning-gym dataset (`seed=20_000`) and stream training generators |
+
+Only final-evaluation code reads the test split: `benchmarks/benchmark.py` (the
+default `--split test`), the language-model harness, `opsgym export --split test`,
+the verifiers taskset (an evaluation set, `split="test"` by default) and the
+streams' evaluation sets. Two run-time tools enforce the seal:
+
+- `with opsgym.splits.sealed(): ...` makes `opsgym.generate` raise
+  `SealedSeedError` on any test-split seed. The `--split dev` benchmark path runs
+  every cell inside it. Wrap your own development or training loop in it.
+- `opsgym.splits.watch()` records every test-split task generated inside it.
+
+[`tests/test_splits_seal.py`](../tests/test_splits_seal.py) fails if:
+
+- any of the 42 IDs, with its default split, draws a test seed (reset and step);
+- the reasoning-gym dataset's default, the `dev` and `train` exports, stream training
+  or the `--split dev` benchmark path generates a test-split task;
+- a family module (the generators, checkers and the greedy and random baselines)
+  refers to a split, a seed range or the generator entry point: the baselines are
+  functions of the instance only;
+- a Python file outside the evaluation readers listed in the test names the test
+  split.
+
+Outside `sealed()`, `opsgym.generate` accepts every seed, so evaluation harnesses
+and the quickstart (which uses seed 7) are unchanged.
+
+What the seal does not cover:
+
+- **It was added after the v0 baselines and the language-model floor were run.**
+  The split table predates every run, and the greedy and random baselines are
+  standard constructions with no tuned parameters
+  ([`tasks.md`](tasks.md)). But the history cannot prove that no test seed was
+  looked at while they were written. The language-model floor's 3-task probe,
+  before the run, used tasks from its own test set
+  ([`baselines.md`](baselines.md#language-model-baselines)).
+- **There is no held-out generator setting for the base IDs.** Test, dev and train
+  come from the same generator and presets. The roles line has one (the `heldout`
+  phrasing, [`roles.md`](roles.md#sealed-evaluation)), and the `ScaleDrift` stream's
+  `hard+` phase uses sizes beyond every preset ([`streams.md`](streams.md)).
+- Explicit seeds are honoured. `OpsGymConfig(seed=0)`, `options={"task_seed": k}`
+  and `split="test"` deliberately read the test split; that is how evaluation sets
+  are built.
+
+The roles line has its own, stricter seal (sealed tasks need an explicit
+`unseal`; [`roles.md`](roles.md#sealed-evaluation)), and the streams seal their
+evaluation sets against training code ([`streams.md`](streams.md)).
+
 ## `info` keys
 
 | key | when | value |
@@ -142,10 +199,12 @@ difficulty) -> Task`, `verify(task, answer) -> Score`.
 `OpsGymDataset(OpsGymConfig(...))` follows reasoning-gym's `ProceduralDataset`
 protocol. It is sized and indexable, yields `{"question", "answer", "metadata"}`,
 and provides `score_answer(answer, entry) -> float`. Item `idx` is the task with seed
-`config.seed + idx`, and `answer` is the reference solution as JSON. With
+`config.seed + idx`, and `answer` is the reference solution as JSON. `config.seed`
+defaults to 20,000, the start of the train split; seeds below 10,000 are the sealed
+test split ([above](#sealed-evaluation)). Before 2026-12-17 the default was 0, a test seed. With
 reasoning-gym installed, the dataset subclasses its `ProceduralDataset`, and
 `register()` adds `opsgym_<family>` to its registry, so that
-`reasoning_gym.create_dataset("opsgym_cvrp", difficulty="hard", seed=0, size=100)`
+`reasoning_gym.create_dataset("opsgym_cvrp", difficulty="hard", seed=20_000, size=100)`
 works. Tested against reasoning-gym 0.1.25.
 
 **verifiers** ([`src/opsgym_verifiers/`](../src/opsgym_verifiers)): a
