@@ -179,7 +179,8 @@ must-escalate in every cell). Every verdict and optimum was proven by CP-SAT
 task, condition and policy): [`roles_v0_test.csv`](../benchmarks/results/roles/roles_v0_test.csv);
 per-instance generation data: [`roles_v0_test_instances.csv`](../benchmarks/results/roles/roles_v0_test_instances.csv).
 Produced by `python benchmarks/roles_benchmark.py --split test --seeds 30 --jobs 8`
-at commit `81e6490` (8 processes on a shared 24-thread Intel i9-12950HX, 90 s).
+at commit `81e6490` (8 processes, 90 s; the run recorded only "x86_64, cpu", and the machine
+was reported as a shared 24-thread Intel i9-12950HX; see [`CLAIMS.md`](../CLAIMS.md#hardware)).
 
 **Reward** (mean ± 95% CI over 30 seeds):
 
