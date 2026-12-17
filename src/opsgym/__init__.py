@@ -5,7 +5,8 @@
     >>> score = opsgym.verify(task, '{"start_times": [[0, 9, 18], [0, 9, 18], [0, 9, 18]]}')
 
 Importing the package also registers the Gymnasium environments ``OpsGym/*-v0``
-(including the continual-learning streams ``OpsGym/Stream-<Name>-v0``).
+(including the continual-learning streams ``OpsGym/Stream-<Name>-v0`` and the roles
+line ``OpsGym/Roles-*-v0``: ``opsgym.roles``, docs/roles.md).
 """
 
 from .api import REWARD_MODES, gap_of, generate, reward_of, verify
@@ -43,3 +44,5 @@ try:  # Gymnasium is a core dependency, but keep `import opsgym` usable without 
     from . import streams as _streams  # noqa: F401  (registers OpsGym/Stream-*-v0)
 except ImportError:  # pragma: no cover
     pass
+
+from . import roles  # noqa: E402, F401  (the roles line; registers OpsGym/Roles-* when Gymnasium is present)
