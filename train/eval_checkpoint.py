@@ -210,7 +210,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "tasks": f"families {','.join(families)}; settings {','.join(settings)}; {split}-split seeds "
                  f"{seeds[0]}..{seeds[-1]}; conditions {','.join(conditions)}",
         "config": f"{Path(a.config).name} (sha256 {recipe.config_sha256(a.config)})",
-        "opsgym": f"{opsgym.__version__} (commit {harness._git_commit()})",
+        "opsgym": f"{opsgym.__version__} (commit {recipe.git_commit()})",
         "python": platform.python_version(),
         "torch": torch.__version__,
         "transformers": transformers.__version__,

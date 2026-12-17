@@ -68,6 +68,21 @@ DEFAULTS: Dict[str, Dict[str, Any]] = {
 }
 
 
+# --------------------------------------------------------------------------- provenance
+def git_commit() -> str:
+    """The checkout's short commit, with ``+dirty`` if tracked files differ from it."""
+    import subprocess
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=HERE, capture_output=True, text=True, check=True).stdout.strip()
+
+    try:
+        sha = git("rev-parse", "--short", "HEAD")
+        return sha + ("+dirty" if git("status", "--porcelain", "--untracked-files=no") else "")
+    except Exception:
+        return "unknown"
+
+
 # --------------------------------------------------------------------------- config
 def load_config(path: os.PathLike, arm: Optional[str] = None) -> Dict[str, Any]:
     """Read a recipe config and fill the defaults. ``arm`` overrides ``[sampler] arm``."""

@@ -28,7 +28,6 @@ import json
 import os
 import platform
 import resource
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -38,14 +37,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import recipe  # noqa: E402
-
-
-def git_commit() -> str:
-    try:
-        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True,
-                              check=True).stdout.strip()
-    except Exception:
-        return "unknown"
 
 
 def hardware() -> Dict[str, Any]:
@@ -79,7 +70,7 @@ def versions() -> Dict[str, str]:
 
     import opsgym
 
-    return {"python": platform.python_version(), "opsgym": f"{opsgym.__version__} (commit {git_commit()})",
+    return {"python": platform.python_version(), "opsgym": f"{opsgym.__version__} (commit {recipe.git_commit()})",
             "trl": trl.__version__, "transformers": transformers.__version__, "torch": torch.__version__,
             "accelerate": accelerate.__version__, "peft": peft.__version__}
 

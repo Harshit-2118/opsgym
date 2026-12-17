@@ -39,7 +39,7 @@ pass_threshold = 0.5
 ema = 0.05
 
 [grpo]
-max_steps = 4
+max_steps = 2
 learning_rate = 1.0e-6
 beta = 0.04
 loss_type = "grpo"
@@ -49,7 +49,7 @@ per_device_train_batch_size = 4
 gradient_accumulation_steps = 2    # 8 completions = 2 prompts x 4 per optimizer step
 max_completion_length = 128
 temperature = 1.0
-save_steps = 2
+save_steps = 1
 save_total_limit = 1
 
 [eval]
@@ -58,5 +58,5 @@ seeds = 5
 settings = ["easy", "medium", "heldout_kinds"]
 conditions = ["normal", "shuffled"]
 template = "direct-v0"
-max_new_tokens = 256
+max_new_tokens = 128          # 512 in the real run; smaller here to keep the CPU smoke short
 batch_size = 8
