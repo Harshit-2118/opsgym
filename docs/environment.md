@@ -36,6 +36,11 @@ OpsGym/<Family>-<Difficulty>-Interactive-v0   multi step (check, then submit)
 | `JobShopRepair` | `jobshop_repair` | diagnosing a broken schedule and restoring feasibility |
 | `RosterRepair` | `roster_repair` | minimal-change repair of a broken roster, including swap chains |
 
+The **roles line** adds six single-step IDs, `OpsGym/Roles-<JobShop|Roster>-<Easy|Medium|Hard>-v0`:
+repair with stakes, where the agent reads a note history of commitments and
+either repairs or escalates. Its contract (observation, the escalate action, the
+reward in [-1, 1], the sealed test split) is in [`roles.md`](roles.md).
+
 `<Difficulty>` is `Easy`, `Medium` or `Hard`, the family's presets in
 [`tasks.md`](tasks.md). Measured baseline gaps per ID are in
 [`baselines.md`](baselines.md). Use those, not the labels, to judge difficulty.

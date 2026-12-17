@@ -11,6 +11,10 @@ and reward are specified in [`tasks.md`](tasks.md). The
 [language-model baselines](#language-model-baselines) come from their own committed
 run, in [`benchmarks/results/llm/`](../benchmarks/results/llm).
 
+The **roles line** (repair with stakes and escalation) has its own baselines, run on
+its sealed test split, with headroom and a shuffled-notes control:
+[`roles.md#results`](roles.md#results).
+
 ## Summary
 
 **Every reference is a proven optimum.** CP-SAT or exact dynamic programming proved
