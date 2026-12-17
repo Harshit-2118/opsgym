@@ -188,6 +188,10 @@ What it shows:
 - **The whole command took 36 minutes** of wall time on this machine (peak resident
   memory of any one process 16.2 GB).
 
+The LoRA path (`--lora on`: float32 adapters on a frozen base, and no separate
+reference model) was checked separately for one step, and its adapter was merged and
+evaluated by `eval_checkpoint.py` on two dev seeds; those outputs are not committed.
+
 The CPU time per step depends heavily on the machine's load: an earlier, aborted attempt
 of the same step under a load average of 55–67 took 777 s. The time per step on a GPU
 cannot be read from these numbers; the token counts can.
