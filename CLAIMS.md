@@ -1,6 +1,6 @@
 # Claim ledger
 
-Every number in the README and in `docs/roles.md` has a row here: the claim, the file
+Every number in the README, `docs/roles.md` and `docs/streams.md` has a row here: the claim, the file
 that proves it, the command that produced the file, the commit the command ran at, and
 the hardware. Numbers in the other docs pages (`docs/baselines.md`,
 `docs/environment.md`, `docs/tasks.md`) come from the files named in the
@@ -48,3 +48,21 @@ The evidence files are under `benchmarks/results/roles/`.
 | near-saturated cells: knapsack gap 1.6–3.5%, jobshop_repair easy 0.7%, roster_repair easy optimal when feasible | `baselines_v0.md` | same | 226a232 | same |
 | Qwen2.5-1.5B: 2 feasible of 210 easy tasks, below random in every family | `benchmarks/results/llm/qwen2.5-1.5b-instruct-q4_k_m.csv`, `.md`, `.meta.json` | see `docs/baselines.md#language-model-baselines` | 733897b (tasks), 5ac3675 (harness) | i9 shared, llama.cpp b13171, 4 threads |
 | 42 Gymnasium IDs pass `check_env` (plus 6 roles IDs) | `tests/test_envs.py`, `tests/test_roles.py` (CI) | `python -m pytest -q` | CI on main | GitHub Actions ubuntu-latest |
+| Prompts are 700 to 2,600 characters (docs/environment.md) | no committed file; deterministic, recomputable as `len(opsgym.generate(f, s, d).prompt)` over seeds 0–19 of every family and difficulty | none committed | `d032505` | any (deterministic) |
+
+## Continual-learning streams (README streams section, docs/streams.md)
+
+All stream numbers come from one run of the code at `8304306`; the CSVs are the raw data and `streams_v0.md` is generated from them.
+
+| claim | evidence | command | commit | hardware |
+|---|---|---|---|---|
+| Stream baselines, ACC and BWT for random, greedy, oracle and the toy bandit (sequential, uniform, curriculum) on all four streams (README streams table; docs/streams.md ACC/BWT table) | [`streams_metrics_v0.csv`](benchmarks/results/streams/streams_metrics_v0.csv), summary [`streams_v0.md`](benchmarks/results/streams/streams_v0.md) | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| FWT, forgetting, AURC, time-to-decay and phases decayed for the bandit (docs/streams.md) | [`streams_metrics_v0.csv`](benchmarks/results/streams/streams_metrics_v0.csv), [`streams_v0.md`](benchmarks/results/streams/streams_v0.md) | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| Fixed policies: BWT, FWT and forgetting exactly 0; greedy and oracle intervals 0 | [`streams_R_v0.csv`](benchmarks/results/streams/streams_R_v0.csv) (identical rows), [`streams_metrics_v0.csv`](benchmarks/results/streams/streams_metrics_v0.csv) | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| Oracle reward 1.000 on all 960 stream evaluation tasks (every reference proven optimal) | [`streams_eval_v0.csv`](benchmarks/results/streams/streams_eval_v0.csv) column `oracle` | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| ScaleDrift, sequential bandit: easy-phase score 0.957 right after training on it, 0.898 at the end | [`streams_v0.md`](benchmarks/results/streams/streams_v0.md) (mean R), [`streams_R_v0.csv`](benchmarks/results/streams/streams_R_v0.csv) | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| ScaleDrift and Recurring: `sample32` is the best arm on every easy cell; `greedy` is best on hard jobshop and rostering (ScaleDrift hard: 0.874 vs 0.636 and 0.679 vs 0.497); ScaleDrift cvrp hard is a near-tie (0.751 vs 0.745) | [`streams_eval_v0.csv`](benchmarks/results/streams/streams_eval_v0.csv) (per-task arm rewards) | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| Headroom 0.14–0.21 ACC between the oracle (1.000) and the best bandit schedule per stream | derived from [`streams_v0.md`](benchmarks/results/streams/streams_v0.md): 1 − 0.836, 1 − 0.791, 1 − 0.860, 1 − 0.809 | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| Curriculum − uniform paired differences (ACC, BWT, forgetting, AURC; 16 numbers), including +0.006 ± 0.005 ACC on ConstraintDrift | [`streams_v0.md`](benchmarks/results/streams/streams_v0.md) (paired-difference tables), per-seed rows in [`streams_metrics_v0.csv`](benchmarks/results/streams/streams_metrics_v0.csv) | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | Intel i9-12950HX, CPU only, 8 processes, Python 3.12.14, OR-Tools 9.15 |
+| Stream seed 0 rows of Recurring and ConstraintDrift reproduce exactly | CI step "Streams benchmark smoke"; [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | `python benchmarks/streams_benchmark.py --seeds 1 --streams Recurring,ConstraintDrift --check-committed` | `8304306` | GitHub Actions ubuntu-latest, Python 3.10 and 3.13 |
+| 4 stream IDs pass `check_env` and the determinism tests | `tests/test_streams_env.py` (CI) | `python -m pytest -q` | CI on main | GitHub Actions ubuntu-latest |

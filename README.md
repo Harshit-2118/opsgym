@@ -15,6 +15,7 @@
 [Families](#task-families) ·
 [Roles](#roles-repair-with-stakes) ·
 [Interfaces](#interfaces) ·
+[Streams](#continual-learning-streams) ·
 [Tasks spec](docs/tasks.md) ·
 [Environment](docs/environment.md) ·
 [Baselines](docs/baselines.md) ·
@@ -50,6 +51,9 @@ opsgym generates such tasks from a seed:
   ([spec](docs/tasks.md#reward)).
 - **Deterministic**: a task is a pure function of (family, difficulty, seed), with
   fixed train/dev/test seed ranges.
+- **Continual-learning streams**: four drifting sequences of task phases (new
+  families, growing sizes, new constraint types, returning phases) with sealed
+  evaluation sets and exact retention metrics ([streams](#continual-learning-streams)).
 
 ## Results
 
@@ -170,7 +174,8 @@ opsgym export --split test --n 100 --out test.jsonl      # a fixed evaluation se
 
 Each family has `Easy`, `Medium` and `Hard` IDs, in a single-step and an
 `-Interactive` variant: for example `OpsGym/CVRP-Hard-v0` and
-`OpsGym/CVRP-Hard-Interactive-v0`, 42 IDs in all. Instance sizes, generator knobs,
+`OpsGym/CVRP-Hard-Interactive-v0`, 42 IDs in all, plus four stream IDs
+([below](#continual-learning-streams)). Instance sizes, generator knobs,
 rules, objectives and baselines are specified in [`docs/tasks.md`](docs/tasks.md).
 
 ## Roles: repair with stakes
@@ -226,6 +231,7 @@ One core (`generate`, `verify`) with thin adapters:
 |---|---|---|
 | Python API | `opsgym.generate(family, seed, difficulty) -> Task`, `opsgym.verify(task, answer) -> Score` | stable for v0 |
 | Gymnasium | `OpsGym/<Family>-<Difficulty>-v0` (one step: prompt → answer → reward) and `...-Interactive-v0` (`check` for verifier feedback, then `submit`); text spaces; `check_env` passes on all 42 IDs in CI | stable for v0 |
+| Streams | `opsgym.streams`: phase definitions, sealed evaluation sets, retention metrics, a curriculum sampler; Gymnasium `OpsGym/Stream-<Name>-v0` (`check_env` passes on all 4 IDs in CI); rows, a TRL reward function and a TRL `environment_factory` ([contract](docs/streams.md)) | metrics and Gymnasium stable for v0; trainer adapters experimental |
 | reasoning-gym | `opsgym.integrations.reasoning_gym`: a `ProceduralDataset` with `score_answer`; `register()` adds `opsgym_<family>` to reasoning-gym's registry | experimental; tested against reasoning-gym 0.1.25 |
 | verifiers | the `opsgym-verifiers` taskset (`verifiers.v1`, Python 3.11+): `vf-validate opsgym-verifiers --taskset.family cvrp --runtime.type subprocess` | experimental; tested against verifiers 0.5.1 |
 | roles line | `opsgym.roles.generate` / `opsgym.roles.verify`, `OpsGym/Roles-*-v0`, reasoning-gym `opsgym_roles_*`, verifiers `roles_*`, LLM harness `--families roles` ([contract](docs/roles.md)) | experimental; baselines only, no model evaluated |
@@ -236,10 +242,60 @@ The environment contract (spaces, episodes, seeding, `info` keys) is in
 [`docs/environment.md`](docs/environment.md). Install extras with
 `pip install -e ".[hf,reasoning-gym,verifiers]"`.
 
+## Continual-learning streams
+
+Continual learning (learning new task types without forgetting old ones) is
+usually measured with model-graded answers on public datasets that a model may
+already have seen. opsgym streams give drifting task sequences with an exact
+grader and generated, uncontaminated instances. A stream is a fixed, seeded
+sequence of four phases; each phase has a training generator (train seeds) and a
+sealed evaluation set (test seeds, never read by training or selection code, and
+a test fails if they are).
+
+| stream | Gymnasium ID | what drifts |
+|---|---|---|
+| `FamilyShift` | `OpsGym/Stream-FamilyShift-v0` | a new family each phase: knapsack → jobshop → cvrp → rostering |
+| `ScaleDrift` | `OpsGym/Stream-ScaleDrift-v0` | jobshop, cvrp and rostering grow: easy → medium → hard → hard+ |
+| `ConstraintDrift` | `OpsGym/Stream-ConstraintDrift-v0` | constraint types appear: shift-sequence rules, a second knapsack capacity, consecutive-day limits, day-off requests, machine maintenance windows |
+| `Recurring` | `OpsGym/Stream-Recurring-v0` | A B A B: easy and hard phases alternate, to test retention and relearning |
+
+From the evaluation matrix `R[i][j]` (score on phase `j` after training through
+phase `i`), `opsgym.streams.retention_metrics` computes average accuracy, backward and
+forward transfer (Lopez-Paz & Ranzato, 2017), forgetting, the area under the
+retention curve and time-to-decay. A prioritised curriculum sampler, in the spirit
+of prioritised level replay (Jiang et al., 2021), is included with uniform sampling
+as its control.
+
+<!-- streams-results:start -->
+Baselines over 30 stream seeds (mean ± 95% CI; scores are mean verifier rewards on
+the sealed evaluation sets; [details](docs/streams.md#baselines), raw rows in
+[`benchmarks/results/streams/`](benchmarks/results/streams)). The learner is a **toy**:
+an ε-greedy bandit that picks one of three fixed heuristics per family. It exists to
+show that the metrics move.
+
+| stream | greedy ACC | oracle ACC | toy bandit, sequential: ACC / BWT | toy bandit, uniform replay: ACC / BWT |
+|---|---|---|---|---|
+| `FamilyShift` | 0.780 | 1.000 | 0.836 ± 0.010 / 0.000 ± 0.000 | 0.836 ± 0.010 / 0.001 ± 0.002 |
+| `ScaleDrift` | 0.792 | 1.000 | 0.787 ± 0.006 / −0.027 ± 0.010 | 0.789 ± 0.006 / −0.007 ± 0.009 |
+| `ConstraintDrift` | 0.853 | 1.000 | 0.859 ± 0.002 / −0.002 ± 0.003 | 0.854 ± 0.005 / −0.002 ± 0.003 |
+| `Recurring` | 0.792 | 1.000 | 0.805 ± 0.004 / −0.018 ± 0.011 | 0.809 ± 0.003 / −0.000 ± 0.010 |
+
+- The bandit forgets when phases share its table entries (`ScaleDrift`,
+  `Recurring`), and uniform replay reduces the forgetting. On `FamilyShift` no entry
+  is shared and BWT is exactly 0, a built-in negative control.
+- **The curriculum sampler is not better than uniform replay here.** Paired over the
+  same seeds, three of four streams are ties, and the one interval that excludes 0 is
+  +0.006 ± 0.005 ACC on `ConstraintDrift`. This is a demonstration on a toy learner,
+  not evidence about real models.
+<!-- streams-results:end -->
+
+Contract, formulas and how a trainer should use a stream:
+[`docs/streams.md`](docs/streams.md).
+
 ## Status
 
 This is a research release (v0, not on PyPI). The main baselines are non-learned
-(random, greedy, exact solver). The only language-model result so far is a floor:
+(random, greedy, exact solver), plus a toy bandit on the streams. The only language-model result so far is a floor:
 one 1.5B open model on the easy tasks. No model has been trained on these tasks yet,
 and model results are added only from committed runs. The
 instances are deliberately small, so that every reference optimum can be proven
@@ -274,6 +330,19 @@ to the single-decision tasks here.
 - **Roles sizes differ from the base families.** Hard `roles/jobshop` is 6 × 6, not the
   base 8 × 6, because the minimal-deviation objective is slow to prove. The `heldout`
   setting exists at medium size only.
+- **No model has been trained on a stream.** The only learning result on the
+  streams is a toy bandit, and the curriculum sampler showed no reliable advantage
+  over uniform replay with it.
+- **Stream trainer adapters are untested with the real trainers.** The TRL reward
+  function and `environment_factory` follow TRL 1.20's documented contract and are
+  tested against it directly, but TRL is not installed in CI and no run has used
+  them. The reasoning-gym and verifiers adapters are not stream-aware.
+- **Constraint drift is limited to existing constraint types.** Routing has no time
+  windows yet. The last `ConstraintDrift` phase swaps job-shop for job-shop *repair*
+  to bring in maintenance windows, which also changes the kind of task.
+- **Stream evaluation sets are fixed** (30 tasks per component), so stream-seed
+  intervals reflect training randomness only. Time-to-decay is censored at the end of
+  a four-phase stream.
 - **Non-roles limits** are listed in [`docs/environment.md#known-limitations`](docs/environment.md#known-limitations).
   Several base cells are near-saturated by greedy, and the only language-model result
   is a 1.5B floor on the easy tasks.

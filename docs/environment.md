@@ -41,6 +41,12 @@ repair with stakes, where the agent reads a note history of commitments and
 either repairs or escalates. Its contract (observation, the escalate action, the
 reward in [-1, 1], the sealed test split) is in [`roles.md`](roles.md).
 
+`import opsgym` also registers four continual-learning stream IDs,
+`OpsGym/Stream-<Name>-v0` (`FamilyShift`, `ScaleDrift`, `ConstraintDrift`,
+`Recurring`). Each episode is a single-step task as below, and the task
+distribution advances through the stream's phases on a fixed schedule. Their
+contract (schedule, seeding, extra `info` keys) is in [`streams.md`](streams.md#gymnasium).
+
 `<Difficulty>` is `Easy`, `Medium` or `Hard`, the family's presets in
 [`tasks.md`](tasks.md). Measured baseline gaps per ID are in
 [`baselines.md`](baselines.md). Use those, not the labels, to judge difficulty.
