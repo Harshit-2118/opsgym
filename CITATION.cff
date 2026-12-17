@@ -7,9 +7,11 @@ abstract: >-
   capacitated vehicle routing, knapsack, shift rostering, warehouse order
   batching) and perturb-and-repair variants, each with an exact verifier that
   checks feasibility, computes the objective and reports the optimality gap
-  against an exact solver. It provides a Python API, Gymnasium text
-  environments, a reasoning-gym-compatible dataset, a verifiers taskset, and
-  baselines with confidence intervals.
+  against an exact solver. It also provides a roles line (plan repair with
+  stakeholder commitments and solver-checked escalation) and continual-learning
+  streams with sealed evaluation sets and retention metrics. Interfaces: a
+  Python API, Gymnasium text environments, a reasoning-gym-compatible dataset
+  and a verifiers taskset. Baselines are reported with confidence intervals.
 authors:
   - name: "Skelf Labs"
 repository-code: "https://github.com/skelf-labs/opsgym"

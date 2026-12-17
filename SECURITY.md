@@ -14,7 +14,8 @@ Do not include vulnerability details in public issues, pull requests or discussi
 Please include:
 
 - a description of the vulnerability and the affected component (generators,
-  verifiers and answer parsing, Gymnasium environments, integrations, CLI)
+  verifiers and answer parsing, Gymnasium environments, the roles line, streams,
+  integrations, CLI)
 - steps to reproduce, ideally with a family, difficulty, seed and answer text
 - the potential impact
 - a suggested fix, if you have one
