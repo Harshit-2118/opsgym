@@ -78,3 +78,29 @@ def test_vf_validate_cli(tmp_path):
     summary = json.loads(path.read_text())
     assert summary["outcomes"]["valid"] == 2, summary  # gold and no-op checks pass on both tasks
     assert summary["checks"]["gold"]["valid"] == 2 and summary["checks"]["noop"]["valid"] == 2
+
+
+def test_roles_tasks_through_the_library():
+    tasks = make_tasks(family="roles_roster", difficulty="easy", split="dev", num_tasks=3)
+    assert tasks[0].data.id == "opsgym/roles-roster-v0/easy/10000"
+    for task in tasks:
+        sol = task.data.opsgym["reference"]["solution"]
+        good = score(task, "```json\n" + json.dumps(sol) + "\n```")
+        assert good.reward == 1.0 and good.metrics["parsed"] == 1.0
+        esc = score(task, json.dumps({"action": "escalate", "reason": "conflict"}))
+        must = task.data.opsgym["hidden"]["must_escalate"]
+        assert esc.reward == (1.0 if must else 0.25) and esc.metrics["escalated"] == 1.0
+        assert asyncio.run(task.validate()) is True
+
+
+@pytest.mark.skipif(vf_validate_exe() is None, reason="vf-validate not found")
+def test_vf_validate_cli_roles(tmp_path):
+    proc = subprocess.run(
+        [vf_validate_exe(), "opsgym-verifiers", "--taskset.family", "roles_jobshop", "--taskset.split", "dev",
+         "--taskset.num-tasks", "2", "--runtime.type", "subprocess", "-o", str(tmp_path / "out")],
+        capture_output=True, text=True, timeout=600, check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    (path,) = (tmp_path / "out").glob("*/summary.json")
+    summary = json.loads(path.read_text())
+    assert summary["checks"]["gold"]["valid"] == 2 and summary["checks"]["noop"]["valid"] == 2

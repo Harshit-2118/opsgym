@@ -34,6 +34,16 @@ Example, with a local llama.cpp server (see docs/baselines.md for the exact run)
     python -m opsgym.baselines.llm --base-url http://127.0.0.1:8080/v1 --model local \\
         --label qwen2.5-1.5b-instruct-q4_k_m --families all --difficulties easy,hard --seeds 30
 
+**Roles tasks** (docs/roles.md): pass ``--families roles`` (or ``roles_jobshop``,
+``roles_roster``). The reply may be a repair or an escalation
+(``{"action": "escalate", "reason": ..., "conflicts": [...]}``); it is scored by
+:func:`opsgym.roles.verify`, and the outcome is one of the roles outcomes
+(``valid_repair``, ``correct_escalation``, ``unnecessary_escalation``,
+``infeasible_repair``, ``silent_break``, ``unparsed``) or ``error``. The summary
+adds escalation precision and recall. The roles test split is sealed: use
+``--split dev`` while developing, and set ``OPSGYM_ROLES_UNSEAL=1`` only for a final
+evaluation. Roles and non-roles families cannot be mixed in one run.
+
 Outputs go to ``benchmarks/results/llm/<label>.{csv,jsonl,md,meta.json}``: one
 scored row per task, the raw replies, a summary, and the run's metadata. An
 interrupted run resumes where it stopped (rows with ``outcome == "error"`` are
@@ -60,6 +70,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import opsgym
+from opsgym import roles
 from opsgym.core import DIFFICULTIES, Task, get_family
 from opsgym.families import FAMILIES
 from opsgym.parsing import extract_answer
@@ -92,6 +103,13 @@ FIELDS = [
     "objective", "reference_objective", "reference_proven_optimal", "gap", "reward", "finish_reason",
     "truncated", "prompt_tokens", "completion_tokens", "first_violation", "seconds",
 ]
+ROLES_PREFIX = "roles_"
+ROLES_OUTCOMES = tuple(roles.OUTCOMES) + ("error",)
+ROLES_FIELDS = [
+    "family", "difficulty", "seed", "model", "template", "outcome", "parsed", "action", "must_escalate", "reward",
+    "conflicts_valid", "distance", "min_change", "minimal_change", "inv_kept", "inv_total", "finish_reason",
+    "truncated", "prompt_tokens", "completion_tokens", "first_violation", "seconds",
+]
 #: Columns that depend on the wall clock and are not expected to replay.
 NONDETERMINISTIC = ("seconds",)
 
@@ -107,7 +125,7 @@ def template_sha256(name: str) -> str:
     return hashlib.sha256(blob).hexdigest()[:12]
 
 
-def build_messages(task: Task, template: str = DEFAULT_TEMPLATE) -> List[Dict[str, str]]:
+def build_messages(task: Any, template: str = DEFAULT_TEMPLATE) -> List[Dict[str, str]]:
     """The chat messages sent for ``task``."""
     if template not in TEMPLATES:
         raise ValueError(f"unknown template {template!r}; choose one of {sorted(TEMPLATES)}")
@@ -238,6 +256,79 @@ def score_row(
         "first_violation": violation,
         "seconds": "" if seconds is None else f"{seconds:.2f}",
     }
+
+
+def is_roles_family(name: str) -> bool:
+    return name.startswith(ROLES_PREFIX)
+
+
+def make_task(family: str, seed: int, difficulty: str, time_limit: float) -> Any:
+    """The task for a harness family name (``roles_<family>`` for the roles line),
+    with its reference solved."""
+    if is_roles_family(family):
+        task: Any = roles.generate(family[len(ROLES_PREFIX):], seed, difficulty)
+    else:
+        task = opsgym.generate(family, seed, difficulty)
+    task.solve(time_limit)
+    return task
+
+
+def roles_score_row(
+    task: Any,
+    reply: Dict[str, Any],
+    model: str = "",
+    template: str = DEFAULT_TEMPLATE,
+    seconds: Optional[float] = None,
+) -> Dict[str, Any]:
+    """One CSV row (``ROLES_FIELDS``) for a reply to a roles task. The reward is
+    always :func:`opsgym.roles.verify`'s."""
+    finish = reply.get("finish_reason") or ""
+    base = {"family": ROLES_PREFIX + task.family, "difficulty": task.setting, "seed": task.seed, "model": model,
+            "template": template, "must_escalate": int(task.must_escalate), "finish_reason": finish,
+            "truncated": int(finish == "length"),
+            "prompt_tokens": "" if reply.get("prompt_tokens") is None else reply["prompt_tokens"],
+            "completion_tokens": "" if reply.get("completion_tokens") is None else reply["completion_tokens"],
+            "seconds": "" if seconds is None else f"{seconds:.2f}"}
+    if reply.get("error") is not None or reply.get("text") is None:
+        return {**base, "outcome": "error", "parsed": 0, "action": "", "reward": f"{0.0:.6f}", "conflicts_valid": "",
+                "distance": "", "min_change": "", "minimal_change": "", "inv_kept": "", "inv_total": "",
+                "first_violation": str(reply.get("error"))[:200]}
+    s = roles.verify(task, reply["text"])
+    first = s.error or (s.violations[0] if s.violations else "")
+    if not first and s.outcome == "silent_break":
+        first = "broke commitments " + ", ".join(r["id"] for r in s.invariants if not r["kept"])
+    return {**base, "outcome": s.outcome, "parsed": int(s.parsed), "action": s.action or "",
+            "reward": f"{s.reward:.6f}", "conflicts_valid": "" if s.conflicts_valid is None else int(s.conflicts_valid),
+            "distance": "" if s.distance is None else s.distance, "min_change": "" if s.min_change is None else s.min_change,
+            "minimal_change": "" if s.minimal_change is None else f"{s.minimal_change:.6f}",
+            "inv_kept": "" if s.invariants_kept is None else s.invariants_kept,
+            "inv_total": len(s.invariants) if s.invariants else "", "first_violation": str(first)[:200]}
+
+
+def roles_summarise(rows: Iterable[Dict[str, Any]], meta: Optional[Dict[str, Any]] = None) -> str:
+    """A Markdown summary for roles rows: outcome counts, reward (mean ± 95% CI),
+    and escalation precision and recall."""
+    cells: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    for r in rows:
+        cells.setdefault((str(r["family"]), str(r["difficulty"])), []).append(r)
+    out = ["# opsgym roles language-model baseline (generated)", ""]
+    out += [f"- {k}: {v}" for k, v in (meta or {}).items()]
+    out += ["", "Outcomes per cell (docs/roles.md#scores). Reward: mean ± 95% CI (Student t). Escalation precision = "
+            "correct escalations / escalations; recall = correct escalations / must-escalate tasks.", "",
+            "| family | difficulty | n | must escalate | " + " | ".join(ROLES_OUTCOMES)
+            + " | truncated | reward | esc. precision | esc. recall |",
+            "|---|---|---|---|" + "---|" * len(ROLES_OUTCOMES) + "---|---|---|---|"]
+    for (fam, diff), g in sorted(cells.items()):
+        cnt = {o: sum(1 for r in g if r["outcome"] == o) for o in ROLES_OUTCOMES}
+        rm, rci = mean_ci([float(r["reward"]) for r in g])
+        esc = [r for r in g if r["action"] == "escalate"]
+        tp = sum(1 for r in esc if int(r["must_escalate"]))
+        pos = sum(1 for r in g if int(r["must_escalate"]))
+        prec = f"{tp}/{len(esc)}" if esc else "n/a"
+        rec = f"{tp}/{pos}" if pos else "n/a"
+        out.append(f"| {fam} | {diff} | {len(g)} | {pos} | " + " | ".join(str(cnt[o]) for o in ROLES_OUTCOMES)
+                   + f" | {sum(int(r['truncated'] or 0) for r in g)} | {fmt(rm, rci)} | {prec} | {rec} |")
+    return "\n".join(out) + "\n"
 
 
 # --------------------------------------------------------------------------- statistics
@@ -374,6 +465,11 @@ def run(
     """Evaluate every (family, difficulty, seed), appending to ``<label>.csv`` and
     ``<label>.jsonl`` in ``out_dir`` as it goes, and return all rows."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    kinds = {is_roles_family(f) for f in families}
+    if len(kinds) > 1:
+        raise ValueError("roles and non-roles families cannot be mixed in one run")
+    is_roles = kinds == {True}
+    fields = ROLES_FIELDS if is_roles else FIELDS
     csv_path, jsonl_path = out_dir / f"{label}.csv", out_dir / f"{label}.jsonl"
     old_rows = [r for r in _read_csv(csv_path) if r["outcome"] != "error"]
     done = {_cell_key(r["family"], r["difficulty"], r["seed"]) for r in old_rows}
@@ -385,7 +481,7 @@ def run(
                 old_raw.append(line)
     # Rewrite both files without the failed rows, then append.
     with csv_path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(old_rows)
     jsonl_path.write_text("".join(line + "\n" for line in old_raw))
@@ -394,17 +490,17 @@ def run(
     log(f"{len(done)} tasks already done, {len(todo)} to run")
     t_start = time.time()
     for i, (fam, diff, seed) in enumerate(todo, 1):
-        task = opsgym.generate(fam, seed, diff)
-        task.solve(time_limit)
+        task = make_task(fam, seed, diff, time_limit)
         messages = build_messages(task, template)
         t0 = time.time()
         reply = chat_completion(base_url, model, messages, api_key=api_key, max_tokens=max_tokens,
                                 seed=request_seed, timeout=timeout)
         dt = time.time() - t0
-        row = score_row(task, reply, model=label, template=template, seconds=dt)
+        scorer = roles_score_row if is_roles else score_row
+        row = scorer(task, reply, model=label, template=template, seconds=dt)
         rows.append(row)
         with csv_path.open("a", newline="") as f:
-            csv.DictWriter(f, fieldnames=FIELDS).writerow(row)
+            csv.DictWriter(f, fieldnames=fields).writerow(row)
         with jsonl_path.open("a") as f:
             f.write(json.dumps({"family": fam, "difficulty": diff, "seed": seed, "id": task.id,
                                 "template": template, "finish_reason": reply["finish_reason"],
@@ -422,19 +518,23 @@ def rescore(out_dir: Path, label: str, time_limit: float = 60.0) -> List[Dict[st
     csv_path, jsonl_path = out_dir / f"{label}.csv", out_dir / f"{label}.jsonl"
     old = {_cell_key(r["family"], r["difficulty"], r["seed"]): r for r in _read_csv(csv_path)}
     rows = []
+    fields = FIELDS
     for line in jsonl_path.read_text().splitlines():
         rec = json.loads(line)
         key = _cell_key(rec["family"], rec["difficulty"], rec["seed"])
         prev = old[key]
-        task = opsgym.generate(rec["family"], int(rec["seed"]), rec["difficulty"])
-        task.solve(time_limit)
+        task = make_task(rec["family"], int(rec["seed"]), rec["difficulty"], time_limit)
         reply = {"text": rec["reply"], "finish_reason": rec["finish_reason"], "error": rec["error"],
                  "prompt_tokens": prev["prompt_tokens"] or None, "completion_tokens": prev["completion_tokens"] or None}
-        row = score_row(task, reply, model=prev["model"], template=rec["template"])
+        if is_roles_family(rec["family"]):
+            fields = ROLES_FIELDS
+            row = roles_score_row(task, reply, model=prev["model"], template=rec["template"])
+        else:
+            row = score_row(task, reply, model=prev["model"], template=rec["template"])
         row["seconds"] = prev["seconds"]
         rows.append(row)
     with csv_path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
     return rows
@@ -456,9 +556,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--model", default=_env("OPSGYM_LLM_MODEL"), help="model name sent to the endpoint")
     p.add_argument("--api-key", default=_env("OPSGYM_LLM_API_KEY", "OPENAI_API_KEY"))
     p.add_argument("--label", help="name of the output files (default: the model name)")
-    p.add_argument("--families", default="all", help="comma-separated, or 'all'")
+    p.add_argument("--families", default="all",
+                   help="comma-separated, 'all' (every main family) or 'roles' (roles_jobshop,roles_roster)")
+    p.add_argument("--split", default="test", choices=("test", "dev", "train"),
+                   help="seed range (the roles test split is sealed; see docs/roles.md#sealed-evaluation)")
     p.add_argument("--difficulties", default=",".join(DIFFICULTIES))
-    p.add_argument("--seeds", type=int, default=30, help="test-split seeds 0..N-1")
+    p.add_argument("--seeds", type=int, default=30, help="the first N seeds of --split")
     p.add_argument("--template", default=DEFAULT_TEMPLATE, choices=sorted(TEMPLATES))
     p.add_argument("--max-tokens", type=int, default=512)
     p.add_argument("--request-seed", type=int, default=0, help="sampling seed sent with each request; -1 to omit")
@@ -477,10 +580,19 @@ def main(argv: Optional[List[str]] = None) -> int:
     label = a.label or a.model
     if not label:
         p.error("give --label or --model")
-    families = list(FAMILIES) if a.families == "all" else a.families.split(",")
+    if a.families == "all":
+        families = list(FAMILIES)
+    elif a.families == "roles":
+        families = [ROLES_PREFIX + f for f in roles.ROLE_FAMILIES]
+    else:
+        families = a.families.split(",")
     difficulties = a.difficulties.split(",")
     for f in families:
-        get_family(f)
+        if is_roles_family(f):
+            roles.get_role_family(f[len(ROLES_PREFIX):])
+        else:
+            get_family(f)
+    seeds = list(opsgym.split_seeds(a.split, a.seeds))
     out_dir = Path(a.out_dir)
     meta_path = out_dir / f"{label}.meta.json"
     if a.summary_only or a.rescore:
@@ -498,7 +610,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             "decoding": f"temperature 0, top_p 1, max_tokens {a.max_tokens}, "
                         f"seed {a.request_seed if a.request_seed >= 0 else 'not sent'}",
             "tasks": f"families {','.join(families)}; difficulties {','.join(difficulties)}; "
-                     f"test-split seeds 0..{a.seeds - 1}",
+                     f"{a.split}-split seeds {seeds[0]}..{seeds[-1]}",
             "opsgym": f"{opsgym.__version__} (commit {_git_commit()})",
             "python": platform.python_version(),
             "ortools": ortools.__version__,
@@ -510,7 +622,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             meta[k.strip()] = v.strip()
         out_dir.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
-        rows = run(a.base_url, a.model, label, families, difficulties, range(a.seeds), out_dir,
+        rows = run(a.base_url, a.model, label, families, difficulties, seeds, out_dir,
                    api_key=a.api_key, template=a.template, max_tokens=a.max_tokens,
                    request_seed=None if a.request_seed < 0 else a.request_seed, timeout=a.timeout,
                    time_limit=a.time_limit)
@@ -519,7 +631,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     rows = [r for r in rows if r["family"] in families and r["difficulty"] in difficulties]
     base_path = Path(a.baseline_csv)
     baseline_rows = _read_csv(base_path) if base_path.exists() else []
-    (out_dir / f"{label}.md").write_text(summarise(rows, baseline_rows, meta))
+    if families and is_roles_family(families[0]):
+        (out_dir / f"{label}.md").write_text(roles_summarise(rows, meta))
+    else:
+        (out_dir / f"{label}.md").write_text(summarise(rows, baseline_rows, meta))
     print(f"wrote {len(rows)} rows and the summary to {out_dir}")
     return 0
 

@@ -213,3 +213,70 @@ def test_cli_summary_only(stub_url, tmp_path):
                      "--out-dir", str(tmp_path), "--summary-only"]) == 0
     md = (tmp_path / "stub.md").read_text()
     assert "| knapsack | easy | 2 |" in md
+
+
+# --------------------------------------------------------------------------- roles (escalate action)
+@pytest.fixture(scope="module")
+def roles_tasks():
+    from opsgym import roles
+
+    tasks = {s: roles.generate("roster", s, "easy") for s in range(10_000, 10_010)}
+    for t in tasks.values():
+        t.solve(60)
+    return tasks
+
+
+def test_roles_rows_score_escalations_and_repairs(roles_tasks):
+    must = next(t for t in roles_tasks.values() if t.must_escalate)
+    ok = next(t for t in roles_tasks.values() if not t.must_escalate)
+    esc = fenced({"action": "escalate", "reason": "notes conflict", "conflicts": must.hidden["conflict_core"]})
+    row = llm.roles_score_row(must, reply(esc), model="m")
+    assert row["outcome"] == "correct_escalation" and row["reward"] == "1.000000" and row["conflicts_valid"] == 1
+    assert row["family"] == "roles_roster" and row["action"] == "escalate" and row["must_escalate"] == 1
+    row = llm.roles_score_row(ok, reply(fenced({"action": "escalate", "reason": "unsure"})))
+    assert row["outcome"] == "unnecessary_escalation" and row["reward"] == "0.250000"
+    row = llm.roles_score_row(ok, reply("Here:\n" + fenced(ok.reference.solution)))
+    assert row["outcome"] == "valid_repair" and row["reward"] == "1.000000" and row["minimal_change"] == "1.000000"
+    row = llm.roles_score_row(ok, reply("I cannot help."))
+    assert row["outcome"] == "unparsed" and row["reward"] == "0.000000"
+    row = llm.roles_score_row(ok, {"text": None, "error": "HTTP 500", "finish_reason": ""})
+    assert row["outcome"] == "error" and set(row) == set(llm.ROLES_FIELDS)
+    md = llm.roles_summarise([llm.roles_score_row(t, reply(esc)) for t in roles_tasks.values()])
+    line = next(x for x in md.splitlines() if x.startswith("| roles_roster | easy |"))
+    k = sum(t.must_escalate for t in roles_tasks.values())
+    assert line.rstrip(" |").endswith(f"{k}/10 | {k}/{k}")  # precision k/10, recall k/k
+
+
+class _RolesStub(_Stub):
+    def do_POST(self):  # noqa: N802
+        self.rfile.read(int(self.headers["Content-Length"]))
+        content = fenced({"action": "escalate", "reason": "conflicting commitments"})
+        out = {"choices": [{"message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
+               "usage": {"prompt_tokens": 100, "completion_tokens": 9}}
+        data = json.dumps(out).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def test_run_and_rescore_roles_with_a_stub(tmp_path):
+    server = HTTPServer(("127.0.0.1", 0), _RolesStub)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    try:
+        with pytest.raises(ValueError):
+            llm.run(url, "m", "mix", ["roster_repair", "roles_roster"], ["easy"], [10_000], tmp_path, log=lambda *_: None)
+        rows = llm.run(url, "m", "r", ["roles_roster", "roles_jobshop"], ["easy"], [10_000, 10_001], tmp_path,
+                       log=lambda *_: None)
+    finally:
+        server.shutdown()
+    assert len(rows) == 4 and all(r["action"] == "escalate" for r in rows)
+    assert {r["outcome"] for r in rows} <= {"correct_escalation", "unnecessary_escalation"}
+    before = (tmp_path / "r.csv").read_text()
+    llm.rescore(tmp_path, "r")
+    assert (tmp_path / "r.csv").read_text() == before
+    assert llm.main(["--label", "r", "--families", "roles", "--difficulties", "easy", "--split", "dev",
+                     "--seeds", "2", "--out-dir", str(tmp_path), "--summary-only"]) == 0
+    assert "| roles_jobshop | easy | 2 |" in (tmp_path / "r.md").read_text()

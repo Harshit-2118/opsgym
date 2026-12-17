@@ -42,3 +42,27 @@ def test_real_reasoning_gym_registry():
     score_fn = rg.get_score_answer_fn("opsgym_cvrp")
     e = rg.create_dataset("opsgym_cvrp", seed=5, size=1)[0]
     assert score_fn(e["answer"], e) == 1.0
+
+
+def test_roles_dataset_without_registry():
+    from opsgym.integrations.reasoning_gym import RolesConfig, RolesDataset
+
+    ds = RolesDataset(RolesConfig(family="jobshop", difficulty="easy", seed=10_000, size=3))
+    for e in ds:
+        assert e["metadata"]["source_dataset"] == "opsgym_roles_jobshop"
+        assert ds.score_answer(e["answer"], e) == 1.0
+        assert ds.score_answer(None, e) == 0.0
+    unit = RolesDataset(RolesConfig(family="jobshop", difficulty="easy", seed=10_000, size=1, reward_scale="unit"))
+    e = unit[0]
+    assert unit.score_answer(e["answer"], e) == 1.0 and unit.score_answer("?", e) == 0.5
+
+
+def test_roles_in_real_registry():
+    rg = pytest.importorskip("reasoning_gym")
+    from opsgym.integrations.reasoning_gym import register
+
+    assert "opsgym_roles_roster" in register()
+    ds = rg.create_dataset("opsgym_roles_roster", difficulty="easy", seed=10_000, size=2)
+    e = ds[1]
+    assert e["metadata"]["task_id"] == "opsgym/roles-roster-v0/easy/10001"
+    assert ds.score_answer(e["answer"], e) == 1.0
