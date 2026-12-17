@@ -6,6 +6,12 @@ with mean +/- 95% CI (Student t). See docs/baselines.md.
 
     python benchmarks/benchmark.py --seeds 30 --jobs 6
     python benchmarks/benchmark.py --seeds 2 --check-committed   # reproduce committed rows
+    python benchmarks/benchmark.py --split dev --seeds 30 --jobs 6   # development runs
+
+The default ``--split test`` is the final evaluation on the sealed test split
+(seeds 0..N-1). Develop and tune heuristics with ``--split dev`` (seeds 10,000 and
+up): that path runs inside ``opsgym.splits.sealed()``, so it cannot read a test
+seed, and it writes ``baselines_v0_dev.*`` instead of the committed files.
 """
 
 from __future__ import annotations
@@ -21,11 +27,12 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import opsgym
 from opsgym import DIFFICULTIES, FAMILIES, generate, get_family, verify
 from opsgym.core import make_rng
+from opsgym.splits import sealed, split_seeds
 
 HERE = Path(__file__).resolve().parent
 FIELDS = [
@@ -63,8 +70,14 @@ def mean_ci(xs: List[float]) -> Tuple[Optional[float], Optional[float]]:
     return m, t95(len(xs) - 1) * statistics.stdev(xs) / math.sqrt(len(xs))
 
 
-def run_cell(args: Tuple[str, str, int, float]) -> List[Dict[str, object]]:
-    fam_name, diff, seed, time_limit = args
+def run_cell(args: Sequence) -> List[Dict[str, object]]:
+    """One (family, difficulty, seed) cell. ``args`` is ``(family, difficulty, seed,
+    time_limit[, seal])``; with ``seal`` true the cell runs inside
+    ``opsgym.splits.sealed()`` (the development path)."""
+    fam_name, diff, seed, time_limit = args[:4]
+    if len(args) > 4 and args[4]:
+        with sealed():
+            return run_cell(tuple(args[:4]))
     fam = get_family(fam_name)
     task = generate(fam_name, seed, diff)
     ref = task.solve(time_limit)
@@ -162,9 +175,24 @@ def git_commit() -> str:
         return "unknown"
 
 
+def machine() -> str:
+    """CPU model and logical core count, for the run metadata."""
+    model = platform.processor() or platform.machine()
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                model = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    return f"{model}, {os.cpu_count()} logical cores, {platform.system()} {platform.machine()}"
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--seeds", type=int, default=30, help="test-split seeds 0..N-1")
+    p.add_argument("--seeds", type=int, default=30, help="the first N seeds of --split")
+    p.add_argument("--split", choices=("test", "dev"), default="test",
+                   help="test: the final evaluation (sealed split); dev: development runs, sealed against test seeds")
     p.add_argument("--families", default=",".join(FAMILIES))
     p.add_argument("--difficulties", default=",".join(DIFFICULTIES))
     p.add_argument("--jobs", type=int, default=1)
@@ -174,8 +202,12 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="compare the deterministic columns with the committed CSV instead of writing files")
     a = p.parse_args(argv)
     os.environ.setdefault("OPSGYM_SOLVER_WORKERS", "1")
-    cells = [(f, d, s, a.time_limit) for f in a.families.split(",") for d in a.difficulties.split(",")
-             for s in range(a.seeds)]
+    dev = a.split == "dev"
+    if dev and a.check_committed:
+        p.error("--check-committed compares against the committed test-split rows; it cannot be used with --split dev")
+    seeds = list(split_seeds(a.split, a.seeds))
+    cells = [(f, d, s, a.time_limit, dev) for f in a.families.split(",") for d in a.difficulties.split(",")
+             for s in seeds]
     t0 = time.time()
     rows: List[Dict[str, object]] = []
     if a.jobs > 1:
@@ -203,22 +235,24 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1 if bad else 0
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    with (out / "baselines_v0.csv").open("w", newline="") as f:
+    stem = "baselines_v0_dev" if dev else "baselines_v0"
+    with (out / f"{stem}.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
     import ortools
 
     meta = {
-        "seeds": f"test split, 0..{a.seeds - 1}",
+        "seeds": f"{a.split} split, {seeds[0]}..{seeds[-1]}",
         "opsgym": f"{opsgym.__version__} (commit {git_commit()})",
         "python": platform.python_version(),
         "ortools": ortools.__version__,
         "CP-SAT workers": os.environ["OPSGYM_SOLVER_WORKERS"],
         "time limit per solve": f"{a.time_limit:g} s",
         "wall time": f"{elapsed:.0f} s with {a.jobs} processes",
+        "machine": machine(),
     }
-    (out / "baselines_v0.md").write_text(summarise(rows, meta))
+    (out / f"{stem}.md").write_text(summarise(rows, meta))
     print(f"wrote {len(rows)} rows to {out} in {elapsed:.0f} s")
     return 0
 

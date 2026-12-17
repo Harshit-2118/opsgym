@@ -3,7 +3,10 @@
 ``OpsGymDataset`` follows reasoning-gym's ``ProceduralDataset`` protocol: a sized,
 indexable, iterable dataset of ``{"question", "answer", "metadata"}`` dicts with
 ``score_answer(answer, entry) -> float``. Item ``idx`` is the task with seed
-``config.seed + idx``. When ``reasoning_gym`` is installed the class subclasses
+``config.seed + idx``. The default ``config.seed`` is 20,000, the start of the
+train split, so that a dataset built with defaults never reads the sealed test
+split (seeds 0..9,999; docs/environment.md#sealed-evaluation). Pass a seed below
+10,000 only to build an evaluation set. When ``reasoning_gym`` is installed the class subclasses
 its ``ProceduralDataset`` and :func:`register` adds every family to its registry
 as ``opsgym_<family>``; without it, a local base class with the same behaviour is
 used.
@@ -11,7 +14,7 @@ used.
     from opsgym.integrations.reasoning_gym import register
     import reasoning_gym
     register()
-    ds = reasoning_gym.create_dataset("opsgym_jobshop", difficulty="easy", seed=0, size=10)
+    ds = reasoning_gym.create_dataset("opsgym_jobshop", difficulty="easy", seed=20_000, size=10)
     entry = ds[0]
     ds.score_answer(entry["answer"], entry)  # 1.0
 
@@ -44,7 +47,7 @@ except ImportError:  # pragma: no cover
             if hasattr(config, "validate"):
                 config.validate()
             self.config, self.size = config, size
-            self.seed = 0 if seed is None else seed
+            self.seed = 20_000 if seed is None else seed
 
         def __len__(self) -> int:
             return self.size
@@ -60,7 +63,8 @@ class OpsGymConfig:
 
     family: str = "jobshop"
     difficulty: str = "easy"
-    seed: Optional[int] = 0
+    #: The start of the train split; seeds 0..9,999 are the sealed test split.
+    seed: Optional[int] = 20_000
     size: int = 500
     reward_mode: str = "linear"
     time_limit: float = DEFAULT_TIME_LIMIT

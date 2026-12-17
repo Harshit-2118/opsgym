@@ -6,6 +6,7 @@ from typing import Any, Dict, Optional
 
 from .core import DEFAULT_TIME_LIMIT, Score, Task, get_family, make_rng
 from .parsing import extract_answer
+from .splits import guard as _seal_guard
 
 REWARD_MODES = ("linear", "binary", "feasibility")
 
@@ -24,10 +25,14 @@ def generate(
     overrides the difficulty preset's knobs). Generation is pure Python and does
     not call a solver. With ``solve=True`` the reference solution is computed
     immediately; otherwise it is computed on first use by :func:`verify`.
+
+    Inside :func:`opsgym.splits.sealed`, a seed in the sealed test split (0..9,999)
+    raises :class:`opsgym.splits.SealedSeedError`.
     """
     if not isinstance(seed, int) or isinstance(seed, bool) or seed < 0:
         raise ValueError(f"seed must be a non-negative int, got {seed!r}")
     fam = get_family(family)
+    _seal_guard(fam.name, difficulty, seed)
     resolved = fam.resolve_params(difficulty, params)
     rng = make_rng("opsgym", fam.name, f"v{fam.version}", difficulty, seed)
     instance = fam.generate_instance(rng, resolved)
