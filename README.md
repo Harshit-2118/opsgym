@@ -13,10 +13,13 @@
 [Results](#results) ·
 [Quickstart](#quickstart) ·
 [Families](#task-families) ·
+[Roles](#roles-repair-with-stakes) ·
 [Interfaces](#interfaces) ·
 [Tasks spec](docs/tasks.md) ·
 [Environment](docs/environment.md) ·
 [Baselines](docs/baselines.md) ·
+[Roles](docs/roles.md) ·
+[Claims](CLAIMS.md) ·
 [Cite](#citation)
 
 </div>
@@ -170,6 +173,51 @@ Each family has `Easy`, `Medium` and `Hard` IDs, in a single-step and an
 `OpsGym/CVRP-Hard-Interactive-v0`, 42 IDs in all. Instance sizes, generator knobs,
 rules, objectives and baselines are specified in [`docs/tasks.md`](docs/tasks.md).
 
+## Roles: repair with stakes
+
+Verifier-based RL is often said to miss role-level judgement: knowing why a plan is the
+way it is, what must be preserved, and when to hand a decision to a human. The roles
+line ([`docs/roles.md`](docs/roles.md)) makes that judgement exactly checkable. Each
+task is a broken schedule or roster plus a history of notes: commitments to
+stakeholders ("Ana must not be rostered on night shifts (N). Why: medical
+restriction ..."), rules that a later note retired, and noise. The structured
+commitments are never shown; the agent has only the text. It either repairs the plan
+or escalates with a reason. **Escalation is correct exactly when CP-SAT proves that no
+repair keeps the rules and every commitment in force** (3 tasks in every 10).
+
+The reward is in [−1, 1]. A valid repair scores 0.5 to 1, depending on how close it
+is to the minimal change. A correct escalation scores 1 and an unnecessary one 0.25. A
+repair that breaks a rule scores 0, and a repair that keeps the rules but silently
+breaks a commitment scores −1. Feasibility, commitments kept (by stakeholder), minimal
+change, escalation precision and recall, and retired-rule handling are also reported
+separately.
+
+Mean reward on the **sealed test split** (seeds 0–29 per cell; the split is read
+only by the final benchmark, and a test enforces this). Raw rows are in
+[`roles_v0_test.csv`](benchmarks/results/roles/roles_v0_test.csv), and the full
+tables, with 95% CIs, are in [`docs/roles.md#results`](docs/roles.md#results):
+
+| family | setting | exact solver, notes ignored | best baseline | oracle | headroom |
+|---|---|---|---|---|---|
+| jobshop | easy / medium / hard | −0.93 / −0.87 / −1.00 | 0.79 / 0.79 / 0.69 (note-reading greedy) | 1.00 | 0.21 / 0.21 / 0.31 |
+| roster | easy / medium / hard | −0.87 / −0.87 / −0.93 | 0.58 / 0.53 / 0.48 (note-reading greedy) | 1.00 | 0.43 / 0.48 / 0.53 |
+| both | heldout (unseen phrasing) | −1.00 / −0.87 | 0.48 (always escalate) | 1.00 | 0.53 / 0.53 |
+
+- **Optimising the checkable metric is not enough.** The exact minimal-change repair
+  under the plain rules silently breaks a commitment on 172 of the 180 public test tasks.
+- **The text carries all the information needed.** A regex reader followed by the exact
+  solver scores 1.00 on all 180 public test tasks, the same as the oracle, which uses the
+  hidden commitments.
+- **Shuffled-notes control.** When each task is given another task's notes, every
+  note-reading policy loses 0.26–1.89 reward on every public cell. The CIs exclude 0.
+  The oracle and the policies that do not read notes change on 0 of 240 tasks.
+- **Unseen phrasing.** On the sealed `heldout` setting the template reader recovers
+  nothing, and the best baseline is always-escalate.
+
+IDs: `OpsGym/Roles-<JobShop|Roster>-<Easy|Medium|Hard>-v0`. The roles line is also
+available through reasoning-gym (`opsgym_roles_<family>`), the verifiers taskset
+(`--taskset.family roles_roster`) and the LLM harness (`--families roles`).
+
 ## Interfaces
 
 One core (`generate`, `verify`) with thin adapters:
@@ -180,6 +228,7 @@ One core (`generate`, `verify`) with thin adapters:
 | Gymnasium | `OpsGym/<Family>-<Difficulty>-v0` (one step: prompt → answer → reward) and `...-Interactive-v0` (`check` for verifier feedback, then `submit`); text spaces; `check_env` passes on all 42 IDs in CI | stable for v0 |
 | reasoning-gym | `opsgym.integrations.reasoning_gym`: a `ProceduralDataset` with `score_answer`; `register()` adds `opsgym_<family>` to reasoning-gym's registry | experimental; tested against reasoning-gym 0.1.25 |
 | verifiers | the `opsgym-verifiers` taskset (`verifiers.v1`, Python 3.11+): `vf-validate opsgym-verifiers --taskset.family cvrp --runtime.type subprocess` | experimental; tested against verifiers 0.5.1 |
+| roles line | `opsgym.roles.generate` / `opsgym.roles.verify`, `OpsGym/Roles-*-v0`, reasoning-gym `opsgym_roles_*`, verifiers `roles_*`, LLM harness `--families roles` ([contract](docs/roles.md)) | experimental; baselines only, no model evaluated |
 | LLM baseline | `python -m opsgym.baselines.llm`: prompts any OpenAI-compatible chat endpoint at temperature 0 with a fixed template, scores replies with `opsgym.verify`, and records every reply ([results](docs/baselines.md#language-model-baselines)) | experimental |
 | datasets | `opsgym export` writes JSONL or a Hugging Face `datasets` dataset with fixed columns; splits by seed range (test 0–9,999, dev 10,000–19,999, train 20,000+) | stable for v0 |
 
@@ -201,6 +250,33 @@ lab based in Scotland, as part of its work on environments whose rewards are
 computed by the world rather than judged. Its warehouse simulator,
 [WareMax](https://github.com/skelf-labs/waremax), is the long-horizon counterpart
 to the single-decision tasks here.
+
+## What doesn't work yet
+
+- **No language model has been evaluated on the roles line.** The harness supports the
+  escalate action, but a CPU run was not affordable. The last measured throughput on
+  the shared machine was about 15 prompt tokens/s. Roles prompts are about 3,000–4,400
+  characters, so 60 easy tasks would take well over the 30-minute budget for such a run.
+- **The roster baselines are weak.** Both roster greedies use direct substitution only
+  (no swap chains). On roster hard, the note-reading greedy finds a valid repair on none
+  of the 21 solvable test tasks and degenerates to always-escalate. Part of the roster
+  headroom therefore reflects a weak heuristic, not only missing judgement.
+- **Roles judgement is narrow.** There are seven templated commitment kinds and two
+  phrasing banks. A commitment is either in force or retired, never negotiable. The
+  free-text escalation reason is not scored; only the cited note ids are checked against
+  the solver. The reward weights (0.25 for an unnecessary escalation, −1 for a silent
+  break) are design choices, not calibrated against people.
+- **Roles generation calls a solver.** Generating a roles task (so a `reset`) took a median
+  of 0.13–2.8 s per cell on the sealed run (2.8 s for jobshop hard, on a loaded
+  machine), against milliseconds for the other families. Generation is deterministic only because every verdict it uses is
+  proven. A solver timeout on an overloaded machine would change the task, although
+  none occurred in the benchmarks.
+- **Roles sizes differ from the base families.** Hard `roles/jobshop` is 6 × 6, not the
+  base 8 × 6, because the minimal-deviation objective is slow to prove. The `heldout`
+  setting exists at medium size only.
+- **Non-roles limits** are listed in [`docs/environment.md#known-limitations`](docs/environment.md#known-limitations).
+  Several base cells are near-saturated by greedy, and the only language-model result
+  is a 1.5B floor on the easy tasks.
 
 ## Contributing
 
