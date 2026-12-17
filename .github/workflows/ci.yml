@@ -10,6 +10,19 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: ruff check (rules in pyproject.toml)
+        run: |
+          python -m pip install ruff==0.17.7
+          ruff check .
+
   test:
     name: tests (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
@@ -25,7 +38,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[test,hf,reasoning-gym]"
+          pip install -c requirements/ci-constraints.txt -e ".[test,hf,reasoning-gym]"
       - name: Tests (generators, verifiers, env checker on every ID, export, reasoning-gym)
         run: python -m pytest -q
       - name: README quickstart
@@ -48,6 +61,6 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[test,verifiers]"
+          pip install -c requirements/ci-constraints.txt -e ".[test,verifiers]"
       - name: verifiers integration tests (library scoring path and vf-validate)
         run: python -m pytest -q tests/test_verifiers_integration.py
