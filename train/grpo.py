@@ -142,6 +142,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     gkw.setdefault("report_to", "none")
     gkw.setdefault("save_strategy", "steps")
     gkw.setdefault("bf16", bf16_ok)
+    # TRL builds the frozen KL reference from the model id with these kwargs: pin it to
+    # the same revision (it would otherwise load the latest one). It needs no master
+    # weights, so it is stored in bf16 where the GPU supports it.
+    gkw.setdefault("model_init_kwargs", {"revision": m["revision"], "dtype": "bfloat16" if bf16_ok else "float32"})
     args = GRPOConfig(output_dir=str(out), seed=int(cfg["run"]["seed"]), use_cpu=not cuda, **gkw)
     if arm == "prioritized" and int(os.environ.get("WORLD_SIZE", "1")) > 1:
         raise SystemExit("the prioritized arm feeds rewards back on one process only; run it on one GPU "
@@ -211,6 +215,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                            "per_device_train_batch_size": trainer.args.per_device_train_batch_size,
                            "gradient_accumulation_steps": trainer.args.gradient_accumulation_steps,
                            "beta": trainer.args.beta, "loss_type": trainer.args.loss_type,
+                           "reference_model": None if trainer.ref_model is None else
+                           f"{m['id']}@{m['revision']} ({trainer.ref_model.dtype})",
                            "learning_rate": trainer.args.learning_rate, "max_steps": trainer.args.max_steps},
     }
     t1 = time.time()
