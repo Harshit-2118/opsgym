@@ -11,8 +11,11 @@ dev       10_000 .. 19_999           building, tuning and selecting (presets, ra
 train     20_000 .. 2**31 - 1        training
 ========  =========================  ==============================================
 
-In addition, the ``heldout`` generator setting (a note phrasing and a history
-period that no development code was run on) is sealed for **every** seed.
+In addition, two generator settings are sealed for **every** seed: ``heldout`` (a
+note phrasing and a history period that no development code was run on) and
+``heldout_kinds`` (a held-out generator variant: commitment kinds that no public
+setting draws and that the rule-based reader does not know). Any task whose
+parameters can draw a held-out kind (custom ``params`` included) is sealed too.
 
 Sealed tasks can only be generated inside :func:`unseal` (or with the environment
 variable ``OPSGYM_ROLES_UNSEAL=1``, for external evaluation harnesses). Anything
@@ -34,7 +37,7 @@ SPLITS: Dict[str, Tuple[int, int]] = {
 }
 SEALED_SPLIT = "test"
 #: Generator settings that are sealed for every seed.
-SEALED_SETTINGS = ("heldout",)
+SEALED_SETTINGS = ("heldout", "heldout_kinds")
 UNSEAL_ENV = "OPSGYM_ROLES_UNSEAL"
 
 _depth = 0
@@ -61,8 +64,8 @@ def split_seeds(split: str, n: int, offset: int = 0) -> Iterator[int]:
     return iter(range(lo + offset, lo + offset + n))
 
 
-def is_sealed(seed: int, setting: str) -> bool:
-    return setting in SEALED_SETTINGS or split_of(seed) == SEALED_SPLIT
+def is_sealed(seed: int, setting: str, heldout_variant: bool = False) -> bool:
+    return heldout_variant or setting in SEALED_SETTINGS or split_of(seed) == SEALED_SPLIT
 
 
 def is_unsealed() -> bool:
@@ -95,15 +98,17 @@ def watch() -> Iterator[List[Tuple[str, str, int]]]:
         _watchers.remove(seen)
 
 
-def guard(family: str, setting: str, seed: int) -> None:
-    """Called by the generator before any work on ``(family, setting, seed)``."""
-    if not is_sealed(seed, setting):
+def guard(family: str, setting: str, seed: int, heldout_variant: bool = False) -> None:
+    """Called by the generator before any work on ``(family, setting, seed)``.
+    ``heldout_variant``: the resolved parameters can draw a held-out commitment kind."""
+    if not is_sealed(seed, setting, heldout_variant):
         return
     for w in _watchers:
         w.append((family, setting, seed))
     if not is_unsealed():
         raise SealedSeedError(
-            f"roles task ({family}, {setting}, seed {seed}) is sealed: the test split (seeds 0..9999) and the "
-            f"heldout setting are for final evaluation only. Use dev seeds (10000..19999) for development; "
+            f"roles task ({family}, {setting}, seed {seed}) is sealed: the test split (seeds 0..9999), the "
+            f"heldout and heldout_kinds settings and the held-out commitment kinds are for final evaluation only. "
+            f"Use dev seeds (10000..19999) of the public settings for development; "
             f"evaluation harnesses set {UNSEAL_ENV}=1 (see docs/roles.md#sealed-evaluation)."
         )

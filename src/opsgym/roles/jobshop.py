@@ -13,6 +13,16 @@ kind               meaning                                             typical s
 ``fixed_start``    operation k of job j starts exactly at time s       quality (inspection), setter
 ``quiet``          machine m is idle during [a, b)                     neighbours (noise), union, H&S
 =================  ==================================================  =============================
+
+Held-out kinds, drawn only by the sealed ``heldout_kinds`` setting (never by a
+public setting, and unknown to the rule-based reader; see docs/roles.md):
+
+=================  ==================================================  =============================
+``order``          on machine m, job a's operation ends before job     quality (cleaning sequence),
+                   b's operation starts                                customer (shared parts)
+``release``        operation k of job j starts no earlier than t       purchasing (material arrival),
+                                                                       quality (curing time)
+=================  ==================================================  =============================
 """
 
 from __future__ import annotations
@@ -51,8 +61,26 @@ WHY: Dict[str, Sequence[Tuple[str, str]]] = {
         ("Union representative", "an agreed operator break"),
         ("Health and safety", "the extraction system is serviced then"),
     ),
+    # Held-out kinds (heldout_kinds setting only).
+    "order": (
+        ("Quality", "a cleaning sequence: the {customer} batch must not follow the {other} batch on that machine"),
+        ("Customer contract", "the {other} order uses parts made for the {customer} order"),
+    ),
+    "release": (
+        ("Purchasing", "the material for the {customer} order arrives at t={time}"),
+        ("Quality", "the {customer} parts must cure until t={time}"),
+    ),
 }
 KIND_WEIGHTS = (("deadline", 4), ("fixed_start", 3), ("quiet", 3))
+#: Commitment kinds used only by the sealed ``heldout_kinds`` setting.
+HELDOUT_KINDS = ("order", "release")
+#: Kind weights of the ``heldout_kinds`` setting: the held-out kinds dominate.
+HELDOUT_KIND_WEIGHTS = [["deadline", 1], ["fixed_start", 1], ["quiet", 1], ["order", 3], ["release", 3]]
+
+
+def _op_on(jobs: Sequence[Sequence[Tuple[int, int]]], j: int, m: int) -> Optional[int]:
+    """The index of job ``j``'s operation on machine ``m`` (None if it has none)."""
+    return next((k for k, (mm, _) in enumerate(jobs[j]) if mm == m), None)
 
 
 def _base_durations(inst: Instance) -> List[List[int]]:
@@ -95,7 +123,13 @@ class RolesJobShop(RoleFamily):
         "heldout": {**JobShopRepair.presets["medium"], **_roles, "n_invariants": 3, "n_decoys": 1, "n_info": 1,
                     "separate_retirement": True, "allow_trivial_conflicts": False, "bank": "B",
                     "period": "early"},
+        # Held-out generator variant: phrasing A and medium size as in "medium", but
+        # most commitments are of the two held-out kinds, and at least one in force is.
+        "heldout_kinds": {**JobShopRepair.presets["medium"], **_roles, "n_invariants": 3, "n_decoys": 1, "n_info": 1,
+                          "separate_retirement": True, "allow_trivial_conflicts": False,
+                          "kind_weights": HELDOUT_KIND_WEIGHTS, "require_kinds": list(HELDOUT_KINDS)},
     }
+    heldout_kinds = HELDOUT_KINDS
 
     # ------------------------------------------------------------------ generation
     def base(self, rng: random.Random, p: Dict[str, Any]) -> Instance:
@@ -132,8 +166,9 @@ class RolesJobShop(RoleFamily):
         dur = _base_durations(pub)
         fjobs, fmach = self._focus(pub)
         use_focus = rng.random() < 0.7
-        x = rng.randrange(sum(w for _, w in KIND_WEIGHTS))
-        kind = next(k for k, w in _cumulative(KIND_WEIGHTS) if x < w)
+        weights = [tuple(kw) for kw in p.get("kind_weights") or KIND_WEIGHTS]
+        x = rng.randrange(sum(w for _, w in weights))
+        kind = next(k for k, w in _cumulative(weights) if x < w)
         if kind == "deadline":
             pool = fjobs if use_focus and fjobs else list(range(pub["n_jobs"]))
             j = pool[rng.randrange(len(pool))]
@@ -146,6 +181,22 @@ class RolesJobShop(RoleFamily):
                 return None
             j, k = ops[rng.randrange(len(ops))]
             args = {"job": j, "operation": k, "start": plan[j][k]}
+        elif kind == "order":
+            pool = fmach if use_focus and fmach else list(range(pub["n_machines"]))
+            m = pool[rng.randrange(len(pool))]
+            on = sorted((plan[j][k], j) for j in range(pub["n_jobs"]) for k in [_op_on(jobs, j, m)] if k is not None)
+            if len(on) < 2:
+                return None
+            i = rng.randrange(len(on) - 1)
+            a, b = on[i][1], on[i + 1 + rng.randrange(min(2, len(on) - 1 - i))][1]
+            args = {"machine": m, "first": a, "then": b}
+        elif kind == "release":
+            ops = [(j, k) for j, row in enumerate(jobs) for k, (m, _) in enumerate(row)
+                   if plan[j][k] >= 2 and (not use_focus or m in fmach)]
+            if not ops:
+                return None
+            j, k = ops[rng.randrange(len(ops))]
+            args = {"job": j, "operation": k, "time": plan[j][k] - rng.randrange(2)}
         else:
             pool = fmach if use_focus and fmach else list(range(pub["n_machines"]))
             m = pool[rng.randrange(len(pool))]
@@ -165,7 +216,9 @@ class RolesJobShop(RoleFamily):
                 lo, hi = a, b
             args = {"machine": m, "start": lo, "end": hi}
         author, why = WHY[kind][rng.randrange(len(WHY[kind]))]
-        if "{" in why:
+        if kind == "order":
+            why = why.format(customer=pub["customers"][args["first"]], other=pub["customers"][args["then"]])
+        elif "{" in why:
             why = why.format(customer=pub["customers"][args["job"]], time=args.get("time"))
         return {"kind": kind, "args": args, "stakeholder": author, "why": why}
 
@@ -181,7 +234,17 @@ class RolesJobShop(RoleFamily):
             if bank == "A":
                 return f"Operation {a['operation']} of the {cu} order must start at exactly t={a['start']}."
             return f"step {a['operation']} of the {cu} job is booked to begin at t={a['start']} sharp"
+        if k == "release":
+            cu = pub["customers"][a["job"]]
+            if bank == "A":
+                return f"Operation {a['operation']} of the {cu} order cannot start before t={a['time']}."
+            return f"step {a['operation']} of the {cu} job may not begin earlier than t={a['time']}"
         mn = pub["machine_names"][a["machine"]]
+        if k == "order":
+            x, y = pub["customers"][a["first"]], pub["customers"][a["then"]]
+            if bank == "A":
+                return f"On the {mn}, the {x} order must be processed before the {y} order."
+            return f"the {x} job goes through the {mn} ahead of the {y} job"
         if bank == "A":
             return f"The {mn} must be idle during [{a['start']}, {a['end']})."
         return f"no work on the {mn} between t={a['start']} and t={a['end']} (end exclusive)"
@@ -249,6 +312,11 @@ class RolesJobShop(RoleFamily):
             return st[j][-1] + jobs[j][-1][1] <= a["time"]
         if k == "fixed_start":
             return st[a["job"]][a["operation"]] == a["start"]
+        if k == "release":
+            return st[a["job"]][a["operation"]] >= a["time"]
+        if k == "order":
+            ka, kb = _op_on(jobs, a["first"], a["machine"]), _op_on(jobs, a["then"], a["machine"])
+            return st[a["first"]][ka] + jobs[a["first"]][ka][1] <= st[a["then"]][kb]
         if k == "quiet":
             for j, ops in enumerate(jobs):
                 for kk, (m, d) in enumerate(ops):
@@ -285,6 +353,11 @@ class RolesJobShop(RoleFamily):
                 model.add(starts[a["job"]][a["operation"]] == a["start"])
             elif kind == "quiet":
                 (windows if rules else quiet).append((a["machine"], a["start"], a["end"]))
+            elif kind == "release":
+                model.add(starts[a["job"]][a["operation"]] >= a["time"])
+            elif kind == "order":
+                ka, kb = _op_on(jobs, a["first"], a["machine"]), _op_on(jobs, a["then"], a["machine"])
+                model.add(starts[a["first"]][ka] + jobs[a["first"]][ka][1] <= starts[a["then"]][kb])
             else:
                 raise ValueError(f"unknown commitment kind {kind!r}")
         # Blocking windows (maintenance and quiet commitments) may overlap each other:

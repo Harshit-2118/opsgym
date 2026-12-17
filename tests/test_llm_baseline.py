@@ -11,6 +11,8 @@ import pytest
 import opsgym
 from opsgym.baselines import llm
 
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
+
 
 @pytest.fixture(scope="module")
 def knapsack_task():
@@ -242,9 +244,9 @@ def test_roles_rows_score_escalations_and_repairs(roles_tasks):
     row = llm.roles_score_row(ok, {"text": None, "error": "HTTP 500", "finish_reason": ""})
     assert row["outcome"] == "error" and set(row) == set(llm.ROLES_FIELDS)
     md = llm.roles_summarise([llm.roles_score_row(t, reply(esc)) for t in roles_tasks.values()])
-    line = next(x for x in md.splitlines() if x.startswith("| roles_roster | easy |"))
+    line = next(x for x in md.splitlines() if x.startswith("| roles_roster | easy | normal |"))
     k = sum(t.must_escalate for t in roles_tasks.values())
-    assert line.rstrip(" |").endswith(f"{k}/10 | {k}/{k}")  # precision k/10, recall k/k
+    assert line.rstrip(" |").endswith(f"({k}/10) | 1.00 [0.44, 1.00] ({k}/{k})")  # precision k/10, recall k/k
 
 
 class _RolesStub(_Stub):
@@ -279,4 +281,90 @@ def test_run_and_rescore_roles_with_a_stub(tmp_path):
     assert (tmp_path / "r.csv").read_text() == before
     assert llm.main(["--label", "r", "--families", "roles", "--difficulties", "easy", "--split", "dev",
                      "--seeds", "2", "--out-dir", str(tmp_path), "--summary-only"]) == 0
-    assert "| roles_jobshop | easy | 2 |" in (tmp_path / "r.md").read_text()
+    assert "| roles_jobshop | easy | normal | 2 |" in (tmp_path / "r.md").read_text()
+
+
+def test_roles_instance_hash_matches_the_committed_benchmark(roles_tasks):
+    from opsgym import roles
+
+    with (ROOT / "benchmarks" / "results" / "roles" / "roles_v0_dev.csv").open() as f:
+        committed = {(r["family"], r["setting"], int(r["seed"])): r["instance_sha256"] for r in csv.DictReader(f)}
+    for seed, t in list(roles_tasks.items())[:3]:
+        assert roles.instance_sha256(t) == committed[("roster", "easy", seed)]
+
+
+def test_roles_shuffled_prompt_swaps_only_the_notes(roles_tasks):
+    a, b = roles_tasks[10_000], roles_tasks[10_001]
+    assert llm.roles_prompt(a) == a.prompt
+    p = llm.roles_prompt(a, b.instance["notes"])
+    assert p != a.prompt and all(n in p for n in b.instance["notes"]) and not any(n in p for n in a.instance["notes"])
+    head = a.prompt.split("History and commitments")[0]
+    assert p.startswith(head)  # the world (rules, plan, disruptions) is unchanged
+    msgs = llm.build_messages(a, "direct-v0", prompt=p)
+    assert p in msgs[-1]["content"]
+
+
+class _EchoStub(_Stub):
+    """Escalates when the prompt's notes include the token N1, else repairs with nothing."""
+
+    def do_POST(self):  # noqa: N802
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        _Stub.requests.append((self.path, None, body))
+        content = fenced({"action": "escalate", "reason": "x"})
+        out = {"choices": [{"message": {"role": "assistant", "content": content}, "finish_reason": "stop"}],
+               "usage": {"prompt_tokens": 100, "completion_tokens": 9}}
+        data = json.dumps(out).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def test_run_roles_shuffled_condition_pairs_and_summarises(tmp_path):
+    _Stub.requests = []
+    server = HTTPServer(("127.0.0.1", 0), _EchoStub)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}/v1"
+    try:
+        with pytest.raises(ValueError):
+            llm.run(url, "m", "x", ["knapsack"], ["easy"], [0], tmp_path, conditions=("shuffled",), log=lambda *_: None)
+        rows = llm.run(url, "m", "s", ["roles_roster"], ["easy"], [10_000, 10_001, 10_002], tmp_path,
+                       conditions=("normal", "shuffled"), log=lambda *_: None)
+        assert len(rows) == 6 and len(_Stub.requests) == 6
+        # Normal then shuffled for each task; the shuffled prompt carries the next seed's notes (cyclic).
+        from opsgym import roles
+
+        t0, t1 = roles.generate("roster", 10_000, "easy"), roles.generate("roster", 10_001, "easy")
+        assert t0.prompt in _Stub.requests[0][2]["messages"][-1]["content"]
+        assert llm.roles_prompt(t0, t1.instance["notes"]) in _Stub.requests[1][2]["messages"][-1]["content"]
+        by = {(int(r["seed"]), r["condition"]): r for r in rows}
+        assert by[(10_000, "shuffled")]["donor_seed"] == 10_001 and by[(10_002, "shuffled")]["donor_seed"] == 10_000
+        assert by[(10_000, "normal")]["instance_sha256"] == by[(10_000, "shuffled")]["instance_sha256"]
+        # Resume: nothing new; re-score reproduces the CSV.
+        llm.run(url, "m", "s", ["roles_roster"], ["easy"], [10_000, 10_001, 10_002], tmp_path,
+                conditions=("normal", "shuffled"), log=lambda *_: None)
+        assert len(_Stub.requests) == 6
+    finally:
+        server.shutdown()
+    before = (tmp_path / "s.csv").read_text()
+    llm.rescore(tmp_path, "s")
+    assert (tmp_path / "s.csv").read_text() == before
+    base = tmp_path / "base.csv"
+    with base.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["family", "setting", "seed", "condition", "policy", "reward", "instance_sha256"])
+        w.writeheader()
+        for r in rows:
+            if r["condition"] == "normal":
+                for pol in ("random", "oracle"):
+                    w.writerow({"family": "roster", "setting": "easy", "seed": r["seed"], "condition": "normal",
+                                "policy": pol, "reward": "1.000000" if pol == "oracle" else "0.000000",
+                                "instance_sha256": r["instance_sha256"]})
+    assert llm.main(["--label", "s", "--families", "roles_roster", "--difficulties", "easy", "--split", "dev",
+                     "--seeds", "3", "--out-dir", str(tmp_path), "--summary-only", "--baseline-csv", str(base)]) == 0
+    md = (tmp_path / "s.md").read_text()
+    assert "## Negative control: shuffled notes" in md and "| roles_roster | easy | shuffled | 3 |" in md
+    ctl = next(x for x in md.splitlines() if x.startswith("| roles_roster | easy | 3 |") and "0.000 ± 0.000" in x)
+    assert ctl.endswith("| 0 | 0 |")  # the stub ignores the notes: nothing changes
+    cmp = next(x for x in md.splitlines() if x.startswith("| roles_roster | easy | 3 |") and "(random)" in x)
+    assert cmp.rstrip().endswith("| 0 |")  # no instance-hash mismatches

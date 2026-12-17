@@ -12,6 +12,15 @@ kind           meaning                                                typical st
 ``cover``      on day d, shift s includes at least one of {a, b}      health and safety, training
 ``max_days``   employee e works at most k days                        HR, occupational health
 =============  =====================================================  ===========================
+
+Held-out kinds, drawn only by the sealed ``heldout_kinds`` setting (never by a
+public setting, and unknown to the rule-based reader; see docs/roles.md):
+
+=============  =====================================================  ===========================
+``apart``      employees a and b never work the same shift on the     HR (conflict of interest),
+               same day                                               training lead
+``min_days``   employee e works at least k days                       HR (guaranteed hours), union
+=============  =====================================================  ===========================
 """
 
 from __future__ import annotations
@@ -57,8 +66,21 @@ WHY: Dict[str, Sequence[Tuple[str, str]]] = {
         ("HR", "a reduced-hours contract"),
         ("Occupational health", "a phased return to work after illness"),
     ),
+    # Held-out kinds (heldout_kinds setting only).
+    "apart": (
+        ("HR", "a conflict-of-interest agreement: they are a couple and must not supervise each other"),
+        ("Training lead", "both are newly qualified and must not run a shift without an experienced colleague"),
+    ),
+    "min_days": (
+        ("HR", "a guaranteed-hours contract"),
+        ("Union representative", "minimum paid days agreed for this period"),
+    ),
 }
 KIND_WEIGHTS = (("no_shift", 3), ("fixed", 3), ("cover", 2), ("max_days", 2))
+#: Commitment kinds used only by the sealed ``heldout_kinds`` setting.
+HELDOUT_KINDS = ("apart", "min_days")
+#: Kind weights of the ``heldout_kinds`` setting: the held-out kinds dominate.
+HELDOUT_KIND_WEIGHTS = [["no_shift", 1], ["fixed", 1], ["cover", 1], ["max_days", 1], ["apart", 3], ["min_days", 3]]
 
 
 def _worked(row: str) -> int:
@@ -82,7 +104,13 @@ class RolesRoster(RoleFamily):
         "heldout": {**RosterRepair.presets["medium"], **_roles, "n_invariants": 3, "n_decoys": 1, "n_info": 1,
                     "separate_retirement": True, "allow_trivial_conflicts": False, "bank": "B",
                     "period": "early"},
+        # Held-out generator variant: phrasing A and medium size as in "medium", but
+        # most commitments are of the two held-out kinds, and at least one in force is.
+        "heldout_kinds": {**RosterRepair.presets["medium"], **_roles, "n_invariants": 3, "n_decoys": 1, "n_info": 1,
+                          "separate_retirement": True, "allow_trivial_conflicts": False,
+                          "kind_weights": HELDOUT_KIND_WEIGHTS, "require_kinds": list(HELDOUT_KINDS)},
     }
+    heldout_kinds = HELDOUT_KINDS
 
     # ------------------------------------------------------------------ generation
     def base(self, rng: random.Random, p: Dict[str, Any]) -> Instance:
@@ -111,9 +139,10 @@ class RolesRoster(RoleFamily):
         ne, nd, shifts = pub["n_employees"], pub["n_days"], pub["shifts"]
         focus = self._focus(pub)
         use_focus = bool(focus) and rng.random() < 0.7
-        total = sum(w for _, w in KIND_WEIGHTS)
+        weights = [tuple(kw) for kw in p.get("kind_weights") or KIND_WEIGHTS]
+        total = sum(w for _, w in weights)
         x = rng.randrange(total)
-        kind = next(k for k, w in _cumulative(KIND_WEIGHTS) if x < w)
+        kind = next(k for k, w in _cumulative(weights) if x < w)
         if kind == "no_shift":
             if use_focus:
                 d, s = focus[rng.randrange(len(focus))]
@@ -147,6 +176,28 @@ class RolesRoster(RoleFamily):
             if others and rng.random() < 0.5:
                 emps.append(others[rng.randrange(len(others))])
             args = {"day": d, "shift": s, "employees": sorted(emps)}
+            why_key = kind
+        elif kind == "apart":
+            pairs = [(a, b) for a in range(ne) for b in range(a + 1, ne)
+                     if not any(plan[a][d] != OFF and plan[a][d] == plan[b][d] for d in range(nd))]
+            if use_focus:
+                d, s = focus[rng.randrange(len(focus))]
+                near = [(a, b) for a, b in pairs if plan[a][d] == s or plan[b][d] == s]
+                pairs = near or pairs
+            if not pairs:
+                return None
+            a, b = pairs[rng.randrange(len(pairs))]
+            args = {"employees": [a, b]}
+            why_key = kind
+        elif kind == "min_days":
+            cands = [e for e in range(ne) if _worked(plan[e]) >= 2]
+            if use_focus:
+                absent = [dis["employee"] for dis in pub["disruptions"] if dis["type"] == "absence"]
+                cands = [e for e in cands if e in absent] or cands
+            if not cands:
+                return None
+            e = cands[rng.randrange(len(cands))]
+            args = {"employee": e, "min": _worked(plan[e]) - rng.randrange(2)}
             why_key = kind
         else:
             cands = [e for e in range(ne) if 0 < _worked(plan[e]) < pub["max_days"][e]]
@@ -185,6 +236,15 @@ class RolesRoster(RoleFamily):
             if bank == "A":
                 return f"On day {a['day']} the {SHIFT_NAMES[s]} shift ({s}) must include {who}."
             return f"day {a['day']}'s {SHIFT_NAMES[s]} ({s}) shift needs {who} on it"
+        if k == "apart":
+            x, y = (nm[e] for e in a["employees"])
+            if bank == "A":
+                return f"{x} and {y} must never work the same shift on the same day."
+            return f"{x} and {y} are never to share a shift on any day"
+        if k == "min_days":
+            if bank == "A":
+                return f"{nm[a['employee']]} must work at least {a['min']} days in this period."
+            return f"{nm[a['employee']]} is guaranteed no fewer than {a['min']} working days for the period"
         if bank == "A":
             return f"{nm[a['employee']]} works at most {a['max']} days in this period."
         return f"{nm[a['employee']]} is capped at {a['max']} working days for the period"
@@ -255,6 +315,11 @@ class RolesRoster(RoleFamily):
             return any(r[e][a["day"]] == a["shift"] for e in a["employees"])
         if k == "max_days":
             return _worked(r[a["employee"]]) <= a["max"]
+        if k == "apart":
+            x, y = a["employees"]
+            return not any(r[x][d] != OFF and r[x][d] == r[y][d] for d in range(pub["n_days"]))
+        if k == "min_days":
+            return _worked(r[a["employee"]]) >= a["min"]
         raise ValueError(f"unknown commitment kind {k!r}")
 
     def solve(self, pub: Instance, constraints: Sequence[Dict[str, Any]], time_limit: float,
@@ -299,6 +364,13 @@ class RolesRoster(RoleFamily):
                 m.add(sum(x[e][a["day"]][idx[a["shift"]]] for e in a["employees"]) >= 1)
             elif kind == "max_days":
                 m.add(sum(work[a["employee"]]) <= a["max"])
+            elif kind == "apart":
+                x_, y_ = a["employees"]
+                for d in range(nd):
+                    for s in range(S):
+                        m.add(x[x_][d][s] + x[y_][d][s] <= 1)
+            elif kind == "min_days":
+                m.add(sum(work[a["employee"]]) >= a["min"])
             else:
                 raise ValueError(f"unknown commitment kind {kind!r}")
         plan = pub["current_plan"]

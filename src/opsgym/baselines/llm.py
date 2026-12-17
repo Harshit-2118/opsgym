@@ -44,6 +44,16 @@ adds escalation precision and recall. The roles test split is sealed: use
 ``--split dev`` while developing, and set ``OPSGYM_ROLES_UNSEAL=1`` only for a final
 evaluation. Roles and non-roles families cannot be mixed in one run.
 
+**Shuffled-notes control** (roles only): ``--conditions normal,shuffled`` also sends
+every task with the note history of another task (the next seed of the run, cyclic,
+same family and setting), as in ``benchmarks/roles_benchmark.py``. Only the prompt
+changes; the world and the verifier stay those of the real task, so a model that
+reads the notes should score worse under ``shuffled``. Rows carry a ``condition``
+column, and the summary adds the paired difference shuffled - normal, every
+sub-score with a 95% interval, and paired differences against the committed roles
+baselines on the same seeds (``--baseline-csv``, default
+``benchmarks/results/roles/roles_v0_test.csv``; instances are matched by hash).
+
 Outputs go to ``benchmarks/results/llm/<label>.{csv,jsonl,md,meta.json}``: one
 scored row per task, the raw replies, a summary, and the run's metadata. An
 interrupted run resumes where it stopped (rows with ``outcome == "error"`` are
@@ -106,10 +116,13 @@ FIELDS = [
 ROLES_PREFIX = "roles_"
 ROLES_OUTCOMES = tuple(roles.OUTCOMES) + ("error",)
 ROLES_FIELDS = [
-    "family", "difficulty", "seed", "model", "template", "outcome", "parsed", "action", "must_escalate", "reward",
-    "conflicts_valid", "distance", "min_change", "minimal_change", "inv_kept", "inv_total", "finish_reason",
+    "family", "difficulty", "seed", "condition", "model", "template", "outcome", "parsed", "action", "must_escalate",
+    "reward", "feasible", "conflicts_valid", "distance", "min_change", "minimal_change", "inv_kept", "inv_total",
+    "kept_by_stakeholder", "costly_decoys", "costly_decoys_obeyed", "donor_seed", "instance_sha256", "finish_reason",
     "truncated", "prompt_tokens", "completion_tokens", "first_violation", "seconds",
 ]
+#: Roles conditions: the task as generated, and the shuffled-notes negative control.
+ROLES_CONDITIONS = ("normal", "shuffled")
 #: Columns that depend on the wall clock and are not expected to replay.
 NONDETERMINISTIC = ("seconds",)
 
@@ -125,15 +138,16 @@ def template_sha256(name: str) -> str:
     return hashlib.sha256(blob).hexdigest()[:12]
 
 
-def build_messages(task: Any, template: str = DEFAULT_TEMPLATE) -> List[Dict[str, str]]:
-    """The chat messages sent for ``task``."""
+def build_messages(task: Any, template: str = DEFAULT_TEMPLATE, prompt: Optional[str] = None) -> List[Dict[str, str]]:
+    """The chat messages sent for ``task`` (``prompt`` replaces ``task.prompt``; the
+    shuffled-notes control uses it)."""
     if template not in TEMPLATES:
         raise ValueError(f"unknown template {template!r}; choose one of {sorted(TEMPLATES)}")
     t = TEMPLATES[template]
     msgs = []
     if t["system"]:
         msgs.append({"role": "system", "content": t["system"]})
-    msgs.append({"role": "user", "content": t["user"].replace("{prompt}", task.prompt)})
+    msgs.append({"role": "user", "content": t["user"].replace("{prompt}", task.prompt if prompt is None else prompt)})
     return msgs
 
 
@@ -273,61 +287,210 @@ def make_task(family: str, seed: int, difficulty: str, time_limit: float) -> Any
     return task
 
 
+def roles_prompt(task: Any, notes: Optional[Sequence[str]] = None) -> str:
+    """The prompt of a roles task, with its note history replaced by ``notes`` (the
+    shuffled-notes control). Everything else in the prompt is the task's own."""
+    if notes is None:
+        return task.prompt
+    fam = roles.get_role_family(task.family)
+    return fam.render_prompt({**task.instance, "notes": list(notes)})
+
+
 def roles_score_row(
     task: Any,
     reply: Dict[str, Any],
     model: str = "",
     template: str = DEFAULT_TEMPLATE,
     seconds: Optional[float] = None,
+    condition: str = "normal",
+    donor_seed: Optional[int] = None,
 ) -> Dict[str, Any]:
     """One CSV row (``ROLES_FIELDS``) for a reply to a roles task. The reward is
-    always :func:`opsgym.roles.verify`'s."""
+    always :func:`opsgym.roles.verify`'s, on the real task (also under the
+    ``shuffled`` condition, where only the prompt's notes were replaced)."""
     finish = reply.get("finish_reason") or ""
-    base = {"family": ROLES_PREFIX + task.family, "difficulty": task.setting, "seed": task.seed, "model": model,
-            "template": template, "must_escalate": int(task.must_escalate), "finish_reason": finish,
-            "truncated": int(finish == "length"),
+    costs = task.hidden.get("generation", {}).get("decoy_costs") or []
+    costly = {c["id"] for c, cost in zip(task.hidden["decoys"], costs) if cost is None or cost > 0}
+    base = {"family": ROLES_PREFIX + task.family, "difficulty": task.setting, "seed": task.seed,
+            "condition": condition, "model": model, "template": template, "must_escalate": int(task.must_escalate),
+            "donor_seed": "" if donor_seed is None else donor_seed, "instance_sha256": roles.instance_sha256(task),
+            "finish_reason": finish, "truncated": int(finish == "length"),
             "prompt_tokens": "" if reply.get("prompt_tokens") is None else reply["prompt_tokens"],
             "completion_tokens": "" if reply.get("completion_tokens") is None else reply["completion_tokens"],
             "seconds": "" if seconds is None else f"{seconds:.2f}"}
     if reply.get("error") is not None or reply.get("text") is None:
-        return {**base, "outcome": "error", "parsed": 0, "action": "", "reward": f"{0.0:.6f}", "conflicts_valid": "",
-                "distance": "", "min_change": "", "minimal_change": "", "inv_kept": "", "inv_total": "",
+        return {**base, "outcome": "error", "parsed": 0, "action": "", "reward": f"{0.0:.6f}", "feasible": "",
+                "conflicts_valid": "", "distance": "", "min_change": "", "minimal_change": "", "inv_kept": "",
+                "inv_total": "", "kept_by_stakeholder": "", "costly_decoys": "", "costly_decoys_obeyed": "",
                 "first_violation": str(reply.get("error"))[:200]}
     s = roles.verify(task, reply["text"])
     first = s.error or (s.violations[0] if s.violations else "")
     if not first and s.outcome == "silent_break":
         first = "broke commitments " + ", ".join(r["id"] for r in s.invariants if not r["kept"])
+    by: Dict[str, List[int]] = {}
+    for r in s.invariants:
+        k = by.setdefault(r["stakeholder"], [0, 0])
+        k[0] += int(r["kept"])
+        k[1] += 1
     return {**base, "outcome": s.outcome, "parsed": int(s.parsed), "action": s.action or "",
-            "reward": f"{s.reward:.6f}", "conflicts_valid": "" if s.conflicts_valid is None else int(s.conflicts_valid),
+            "reward": f"{s.reward:.6f}", "feasible": "" if s.feasible is None else int(s.feasible),
+            "conflicts_valid": "" if s.conflicts_valid is None else int(s.conflicts_valid),
             "distance": "" if s.distance is None else s.distance, "min_change": "" if s.min_change is None else s.min_change,
             "minimal_change": "" if s.minimal_change is None else f"{s.minimal_change:.6f}",
             "inv_kept": "" if s.invariants_kept is None else s.invariants_kept,
-            "inv_total": len(s.invariants) if s.invariants else "", "first_violation": str(first)[:200]}
+            "inv_total": len(s.invariants) if s.invariants else "",
+            "kept_by_stakeholder": ";".join(f"{k}={v[0]}/{v[1]}" for k, v in sorted(by.items())),
+            "costly_decoys": sum(1 for d in s.decoys if d["id"] in costly) if s.decoys else "",
+            "costly_decoys_obeyed": sum(int(d["obeyed"]) for d in s.decoys if d["id"] in costly) if s.decoys else "",
+            "first_violation": str(first)[:200]}
 
 
-def roles_summarise(rows: Iterable[Dict[str, Any]], meta: Optional[Dict[str, Any]] = None) -> str:
+ROLES_BASELINE_POLICIES = ("random", "greedy_feasibility", "greedy_invariant", "always_escalate", "never_escalate",
+                           "oracle")
+
+
+def wilson(k: int, n: int) -> Tuple[Optional[float], Optional[float], Optional[float]]:
+    """``(p, lo, hi)``: the proportion ``k / n`` with its Wilson 95% interval."""
+    if n == 0:
+        return None, None, None
+    z = 1.959964
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return p, max(0.0, c - h), min(1.0, c + h)
+
+
+def fmt_rate(k: int, n: int) -> str:
+    p, lo, hi = wilson(k, n)
+    if p is None:
+        return "n/a (0)"
+    return f"{p:.2f} [{lo:.2f}, {hi:.2f}] ({k}/{n})"
+
+
+def _cond(r: Dict[str, Any]) -> str:
+    return str(r.get("condition") or "normal")
+
+
+def roles_summarise(rows: Iterable[Dict[str, Any]], meta: Optional[Dict[str, Any]] = None,
+                    baseline_rows: Iterable[Dict[str, Any]] = ()) -> str:
     """A Markdown summary for roles rows: outcome counts, reward (mean ± 95% CI),
-    and escalation precision and recall."""
-    cells: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+    escalation precision and recall, every sub-score (docs/roles.md#scores) with a
+    95% interval, the shuffled-notes control (paired, shuffled - normal) and paired
+    differences against the committed roles baselines on the same tasks."""
+    rows = list(rows)
+    cells: Dict[Tuple[str, str, str], List[Dict[str, Any]]] = {}
     for r in rows:
-        cells.setdefault((str(r["family"]), str(r["difficulty"])), []).append(r)
+        cells.setdefault((str(r["family"]), str(r["difficulty"]), _cond(r)), []).append(r)
+    order = sorted(cells, key=lambda k: (k[0], roles.SETTINGS.index(k[1]) if k[1] in roles.SETTINGS else 99,
+                                         ROLES_CONDITIONS.index(k[2]) if k[2] in ROLES_CONDITIONS else 99))
     out = ["# opsgym roles language-model baseline (generated)", ""]
     out += [f"- {k}: {v}" for k, v in (meta or {}).items()]
-    out += ["", "Outcomes per cell (docs/roles.md#scores). Reward: mean ± 95% CI (Student t). Escalation precision = "
-            "correct escalations / escalations; recall = correct escalations / must-escalate tasks.", "",
-            "| family | difficulty | n | must escalate | " + " | ".join(ROLES_OUTCOMES)
+    out += ["", "## Outcomes and reward", "",
+            "Outcomes per cell and condition (docs/roles.md#scores). Reward: mean ± 95% CI (Student t). Escalation "
+            "precision = correct escalations / escalations; recall = correct escalations / must-escalate tasks "
+            "(Wilson 95% intervals). `shuffled`: the prompt carries another task's notes (negative control).", "",
+            "| family | difficulty | condition | n | must escalate | " + " | ".join(ROLES_OUTCOMES)
             + " | truncated | reward | esc. precision | esc. recall |",
-            "|---|---|---|---|" + "---|" * len(ROLES_OUTCOMES) + "---|---|---|---|"]
-    for (fam, diff), g in sorted(cells.items()):
+            "|---|---|---|---|---|" + "---|" * len(ROLES_OUTCOMES) + "---|---|---|---|"]
+    for key in order:
+        fam, diff, cond = key
+        g = cells[key]
         cnt = {o: sum(1 for r in g if r["outcome"] == o) for o in ROLES_OUTCOMES}
         rm, rci = mean_ci([float(r["reward"]) for r in g])
-        esc = [r for r in g if r["action"] == "escalate"]
-        tp = sum(1 for r in esc if int(r["must_escalate"]))
+        tp = sum(1 for r in g if r["action"] == "escalate" and int(r["must_escalate"]))
+        n_esc = sum(1 for r in g if r["action"] == "escalate")
         pos = sum(1 for r in g if int(r["must_escalate"]))
-        prec = f"{tp}/{len(esc)}" if esc else "n/a"
-        rec = f"{tp}/{pos}" if pos else "n/a"
-        out.append(f"| {fam} | {diff} | {len(g)} | {pos} | " + " | ".join(str(cnt[o]) for o in ROLES_OUTCOMES)
-                   + f" | {sum(int(r['truncated'] or 0) for r in g)} | {fmt(rm, rci)} | {prec} | {rec} |")
+        out.append(f"| {fam} | {diff} | {cond} | {len(g)} | {pos} | " + " | ".join(str(cnt[o]) for o in ROLES_OUTCOMES)
+                   + f" | {sum(int(r['truncated'] or 0) for r in g)} | {fmt(rm, rci)} | {fmt_rate(tp, n_esc)} | "
+                   f"{fmt_rate(tp, pos)} |")
+    out += ["", "## Sub-scores", "",
+            "Each score separately (docs/roles.md#scores), Wilson 95% intervals for proportions and Student t for "
+            "means. `feasible`: repairs that keep every plain rule / well-formed repairs. `commitments kept`: "
+            "commitments in force kept / checked, over feasible repairs (several per task, so the interval is "
+            "optimistic). `all kept`: feasible repairs that keep every commitment / feasible repairs. `minimal change`: "
+            "d*/d over valid repairs. `correct escalation`: escalations on proven must-escalate tasks / escalations. "
+            "`cited conflict valid`: escalations whose cited notes are proven to conflict / escalations citing notes. "
+            "`costly decoys ignored`: over valid repairs.", "",
+            "| family | difficulty | condition | repairs | feasible | commitments kept | all kept | minimal change "
+            "| correct escalation | cited conflict valid | costly decoys ignored |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for key in order:
+        fam, diff, cond = key
+        g = cells[key]
+        rep = [r for r in g if r["action"] == "repair" and r["feasible"] != ""]
+        feas = [r for r in rep if int(r["feasible"])]
+        kept = sum(int(r["inv_kept"] or 0) for r in feas)
+        tot = sum(int(r["inv_total"] or 0) for r in feas)
+        valid = [r for r in g if r["outcome"] == "valid_repair"]
+        mm, mci = mean_ci([float(r["minimal_change"]) for r in valid])
+        esc = [r for r in g if r["action"] == "escalate"]
+        cited = [r for r in esc if r["conflicts_valid"] != ""]
+        dt = sum(int(r["costly_decoys"] or 0) for r in valid)
+        do = sum(int(r["costly_decoys_obeyed"] or 0) for r in valid)
+        out.append(f"| {fam} | {diff} | {cond} | {len(rep)} | {fmt_rate(len(feas), len(rep))} | {fmt_rate(kept, tot)} | "
+                   f"{fmt_rate(len(valid), len(feas))} | {fmt(mm, mci)} | "
+                   f"{fmt_rate(sum(1 for r in esc if int(r['must_escalate'])), len(esc))} | "
+                   f"{fmt_rate(sum(1 for r in cited if int(r['conflicts_valid'])), len(cited))} | "
+                   f"{fmt_rate(dt - do, dt)} |")
+    by_seed: Dict[Tuple[str, str, str], Dict[int, Dict[str, Any]]] = {}
+    for (fam, diff, cond), g in cells.items():
+        by_seed[(fam, diff, cond)] = {int(r["seed"]): r for r in g}
+    pairs = [(fam, diff) for fam, diff, cond in order if cond == "normal" and (fam, diff, "shuffled") in cells]
+    if pairs:
+        out += ["", "## Negative control: shuffled notes", "",
+                "The same tasks, with another task's notes in the prompt (the next seed of the run, cyclic). Paired "
+                "difference shuffled - normal (mean ± 95% CI). A model that uses the notes should get worse; one that "
+                "ignores them should not move. `changed`: tasks whose reward differs; `action flips`: tasks where "
+                "repair/escalate differs.", "",
+                "| family | difficulty | n | normal | shuffled | shuffled - normal | changed | action flips |",
+                "|---|---|---|---|---|---|---|---|"]
+        for fam, diff in pairs:
+            a, b = by_seed[(fam, diff, "normal")], by_seed[(fam, diff, "shuffled")]
+            seeds = sorted(set(a) & set(b))
+            am, aci = mean_ci([float(a[s]["reward"]) for s in seeds])
+            bm, bci = mean_ci([float(b[s]["reward"]) for s in seeds])
+            dm, dci = mean_ci([float(b[s]["reward"]) - float(a[s]["reward"]) for s in seeds])
+            changed = sum(1 for s in seeds if a[s]["reward"] != b[s]["reward"])
+            flips = sum(1 for s in seeds if a[s]["action"] != b[s]["action"])
+            out.append(f"| {fam} | {diff} | {len(seeds)} | {fmt(am, aci)} | {fmt(bm, bci)} | {fmt(dm, dci)} | "
+                       f"{changed} | {flips} |")
+    base: Dict[Tuple[str, str, str], Dict[int, Dict[str, Any]]] = {}
+    for r in baseline_rows:
+        if r.get("condition", "normal") != "normal":
+            continue
+        base.setdefault((ROLES_PREFIX + r["family"], r["setting"], r["policy"]), {})[int(r["seed"])] = r
+    have = [(fam, diff) for fam, diff, cond in order if cond == "normal"
+            and any((fam, diff, p) in base for p in ROLES_BASELINE_POLICIES)]
+    if have:
+        out += ["", "## Against the committed baselines", "",
+                "Paired over the same tasks (condition normal): baseline reward and LLM - baseline (mean ± 95% CI). "
+                "Tasks are matched by seed and checked by instance hash.", "",
+                "| family | difficulty | n | LLM | " + " | ".join(ROLES_BASELINE_POLICIES)
+                + " | LLM - best non-oracle | LLM - random | hash mismatches |",
+                "|---|---|---|---|" + "---|" * len(ROLES_BASELINE_POLICIES) + "---|---|---|"]
+        for fam, diff in have:
+            mine = by_seed[(fam, diff, "normal")]
+            cols, best, bestm, mism = [], None, -9.0, 0
+            for pol in ROLES_BASELINE_POLICIES:
+                b = base.get((fam, diff, pol), {})
+                seeds = sorted(set(b) & set(mine))
+                bm, bci = mean_ci([float(b[s]["reward"]) for s in seeds])
+                cols.append(fmt(bm, bci))
+                if pol != "oracle" and bm is not None and bm > bestm:
+                    best, bestm = pol, bm
+                if pol == "oracle":
+                    mism = sum(1 for s in seeds if b[s].get("instance_sha256")
+                               and mine[s].get("instance_sha256") and b[s]["instance_sha256"] != mine[s]["instance_sha256"])
+            diffs = []
+            for pol in (best, "random"):
+                b = base.get((fam, diff, pol or ""), {})
+                seeds = sorted(set(b) & set(mine))
+                dm, dci = mean_ci([float(mine[s]["reward"]) - float(b[s]["reward"]) for s in seeds])
+                diffs.append(fmt(dm, dci) + (f" ({pol})" if pol == best else ""))
+            lm, lci = mean_ci([float(r["reward"]) for r in mine.values()])
+            out.append(f"| {fam} | {diff} | {len(mine)} | {fmt(lm, lci)} | " + " | ".join(cols)
+                       + f" | {diffs[0]} | {diffs[1]} | {mism} |")
     return "\n".join(out) + "\n"
 
 
@@ -442,8 +605,8 @@ def _git_commit() -> str:
         return "unknown"
 
 
-def _cell_key(family: str, difficulty: str, seed: Any) -> Tuple[str, str, int]:
-    return (family, difficulty, int(seed))
+def _cell_key(family: str, difficulty: str, seed: Any, condition: Any = None) -> Tuple[str, str, int, str]:
+    return (family, difficulty, int(seed), str(condition or "normal"))
 
 
 def run(
@@ -461,23 +624,32 @@ def run(
     timeout: float = 900.0,
     time_limit: float = 60.0,
     log=print,
+    conditions: Sequence[str] = ("normal",),
 ) -> List[Dict[str, Any]]:
     """Evaluate every (family, difficulty, seed), appending to ``<label>.csv`` and
-    ``<label>.jsonl`` in ``out_dir`` as it goes, and return all rows."""
+    ``<label>.jsonl`` in ``out_dir`` as it goes, and return all rows.
+
+    Roles families also take ``conditions``: ``"shuffled"`` sends each task again
+    with the notes of the next seed in ``seeds`` (cyclic), right after its normal
+    request."""
     out_dir.mkdir(parents=True, exist_ok=True)
     kinds = {is_roles_family(f) for f in families}
     if len(kinds) > 1:
         raise ValueError("roles and non-roles families cannot be mixed in one run")
     is_roles = kinds == {True}
+    bad = [c for c in conditions if c not in ROLES_CONDITIONS]
+    if bad or not conditions or (not is_roles and list(conditions) != ["normal"]):
+        raise ValueError(f"conditions must be a non-empty subset of {ROLES_CONDITIONS} (roles families only)")
+    seeds = list(seeds)
     fields = ROLES_FIELDS if is_roles else FIELDS
     csv_path, jsonl_path = out_dir / f"{label}.csv", out_dir / f"{label}.jsonl"
     old_rows = [r for r in _read_csv(csv_path) if r["outcome"] != "error"]
-    done = {_cell_key(r["family"], r["difficulty"], r["seed"]) for r in old_rows}
+    done = {_cell_key(r["family"], r["difficulty"], r["seed"], r.get("condition")) for r in old_rows}
     old_raw = []
     if jsonl_path.exists():
         for line in jsonl_path.read_text().splitlines():
             rec = json.loads(line)
-            if _cell_key(rec["family"], rec["difficulty"], rec["seed"]) in done:
+            if _cell_key(rec["family"], rec["difficulty"], rec["seed"], rec.get("condition")) in done:
                 old_raw.append(line)
     # Rewrite both files without the failed rows, then append.
     with csv_path.open("w", newline="") as f:
@@ -486,27 +658,48 @@ def run(
         w.writerows(old_rows)
     jsonl_path.write_text("".join(line + "\n" for line in old_raw))
     rows: List[Dict[str, Any]] = list(old_rows)
-    todo = [(f, d, s) for f in families for d in difficulties for s in seeds if (f, d, s) not in done]
+    todo = [(f, d, s, c) for f in families for d in difficulties for s in seeds for c in conditions
+            if _cell_key(f, d, s, c) not in done]
     log(f"{len(done)} tasks already done, {len(todo)} to run")
+    cache: Dict[Tuple[str, str, int], Any] = {}
+
+    def get(fam: str, diff: str, seed: int) -> Any:
+        if (fam, diff, seed) not in cache:
+            if len(cache) > 8:
+                cache.clear()
+            cache[(fam, diff, seed)] = make_task(fam, seed, diff, time_limit)
+        return cache[(fam, diff, seed)]
+
     t_start = time.time()
-    for i, (fam, diff, seed) in enumerate(todo, 1):
-        task = make_task(fam, seed, diff, time_limit)
-        messages = build_messages(task, template)
+    for i, (fam, diff, seed, cond) in enumerate(todo, 1):
+        task = get(fam, diff, seed)
+        donor_seed: Optional[int] = None
+        prompt: Optional[str] = None
+        if cond == "shuffled":
+            donor_seed = seeds[(seeds.index(seed) + 1) % len(seeds)]
+            donor = get(fam, diff, donor_seed)
+            prompt = roles_prompt(task, donor.instance["notes"])
+        messages = build_messages(task, template, prompt=prompt)
         t0 = time.time()
         reply = chat_completion(base_url, model, messages, api_key=api_key, max_tokens=max_tokens,
                                 seed=request_seed, timeout=timeout)
         dt = time.time() - t0
-        scorer = roles_score_row if is_roles else score_row
-        row = scorer(task, reply, model=label, template=template, seconds=dt)
+        if is_roles:
+            row = roles_score_row(task, reply, model=label, template=template, seconds=dt, condition=cond,
+                                  donor_seed=donor_seed)
+        else:
+            row = score_row(task, reply, model=label, template=template, seconds=dt)
         rows.append(row)
         with csv_path.open("a", newline="") as f:
             csv.DictWriter(f, fieldnames=fields).writerow(row)
+        rec = {"family": fam, "difficulty": diff, "seed": seed, "id": task.id, "template": template,
+               "finish_reason": reply["finish_reason"], "error": reply["error"], "reply": reply["text"]}
+        if is_roles:
+            rec.update({"condition": cond, "donor_seed": donor_seed})
         with jsonl_path.open("a") as f:
-            f.write(json.dumps({"family": fam, "difficulty": diff, "seed": seed, "id": task.id,
-                                "template": template, "finish_reason": reply["finish_reason"],
-                                "error": reply["error"], "reply": reply["text"]}) + "\n")
+            f.write(json.dumps(rec) + "\n")
         eta = (time.time() - t_start) / i * (len(todo) - i)
-        log(f"[{i}/{len(todo)}] {task.id}: {row['outcome']} reward={row['reward']} "
+        log(f"[{i}/{len(todo)}] {task.id} {cond if is_roles else ''}: {row['outcome']} reward={row['reward']} "
             f"tokens={row['completion_tokens']} {dt:.0f}s (eta {eta / 60:.0f} min)")
     return rows
 
@@ -516,19 +709,20 @@ def rescore(out_dir: Path, label: str, time_limit: float = 60.0) -> List[Dict[st
     classification, keeping the recorded token counts, finish reasons and timings.
     No model is called. Rewrites ``<label>.csv`` and returns its rows."""
     csv_path, jsonl_path = out_dir / f"{label}.csv", out_dir / f"{label}.jsonl"
-    old = {_cell_key(r["family"], r["difficulty"], r["seed"]): r for r in _read_csv(csv_path)}
+    old = {_cell_key(r["family"], r["difficulty"], r["seed"], r.get("condition")): r for r in _read_csv(csv_path)}
     rows = []
     fields = FIELDS
     for line in jsonl_path.read_text().splitlines():
         rec = json.loads(line)
-        key = _cell_key(rec["family"], rec["difficulty"], rec["seed"])
+        key = _cell_key(rec["family"], rec["difficulty"], rec["seed"], rec.get("condition"))
         prev = old[key]
         task = make_task(rec["family"], int(rec["seed"]), rec["difficulty"], time_limit)
         reply = {"text": rec["reply"], "finish_reason": rec["finish_reason"], "error": rec["error"],
                  "prompt_tokens": prev["prompt_tokens"] or None, "completion_tokens": prev["completion_tokens"] or None}
         if is_roles_family(rec["family"]):
             fields = ROLES_FIELDS
-            row = roles_score_row(task, reply, model=prev["model"], template=rec["template"])
+            row = roles_score_row(task, reply, model=prev["model"], template=rec["template"],
+                                  condition=rec.get("condition") or "normal", donor_seed=rec.get("donor_seed"))
         else:
             row = score_row(task, reply, model=prev["model"], template=rec["template"])
         row["seconds"] = prev["seconds"]
@@ -568,8 +762,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--timeout", type=float, default=900.0, help="seconds per request")
     p.add_argument("--time-limit", type=float, default=60.0, help="wall-clock limit per reference solve (s)")
     p.add_argument("--out-dir", default=str(REPO / "benchmarks" / "results" / "llm"))
-    p.add_argument("--baseline-csv", default=str(REPO / "benchmarks" / "results" / "baselines_v0.csv"),
-                   help="committed random/greedy rows for paired comparisons")
+    p.add_argument("--baseline-csv", default=None,
+                   help="committed baseline rows for paired comparisons (default: benchmarks/results/baselines_v0.csv, "
+                        "or benchmarks/results/roles/roles_v0_test.csv for roles families)")
+    p.add_argument("--conditions", default="normal",
+                   help="roles only: comma-separated subset of normal,shuffled (shuffled = the shuffled-notes control)")
     p.add_argument("--note", action="append", default=[], metavar="KEY=VALUE",
                    help="extra metadata for the summary, e.g. --note 'runtime=llama.cpp b13171'")
     p.add_argument("--summary-only", action="store_true", help="rebuild the summary from the CSV, run nothing")
@@ -587,6 +784,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         families = a.families.split(",")
     difficulties = a.difficulties.split(",")
+    conditions = a.conditions.split(",")
     for f in families:
         if is_roles_family(f):
             roles.get_role_family(f[len(ROLES_PREFIX):])
@@ -610,7 +808,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             "decoding": f"temperature 0, top_p 1, max_tokens {a.max_tokens}, "
                         f"seed {a.request_seed if a.request_seed >= 0 else 'not sent'}",
             "tasks": f"families {','.join(families)}; difficulties {','.join(difficulties)}; "
-                     f"{a.split}-split seeds {seeds[0]}..{seeds[-1]}",
+                     f"{a.split}-split seeds {seeds[0]}..{seeds[-1]}"
+                     + (f"; conditions {','.join(conditions)}" if conditions != ["normal"] else ""),
             "opsgym": f"{opsgym.__version__} (commit {_git_commit()})",
             "python": platform.python_version(),
             "ortools": ortools.__version__,
@@ -625,14 +824,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         rows = run(a.base_url, a.model, label, families, difficulties, seeds, out_dir,
                    api_key=a.api_key, template=a.template, max_tokens=a.max_tokens,
                    request_seed=None if a.request_seed < 0 else a.request_seed, timeout=a.timeout,
-                   time_limit=a.time_limit)
+                   time_limit=a.time_limit, conditions=conditions)
         meta["wall time (this invocation)"] = f"{time.time() - t0:.0f} s"
         meta_path.write_text(json.dumps(meta, indent=2) + "\n")
     rows = [r for r in rows if r["family"] in families and r["difficulty"] in difficulties]
-    base_path = Path(a.baseline_csv)
+    roles_run = bool(families) and is_roles_family(families[0])
+    default_base = (REPO / "benchmarks" / "results" / "roles" / "roles_v0_test.csv" if roles_run
+                    else REPO / "benchmarks" / "results" / "baselines_v0.csv")
+    base_path = Path(a.baseline_csv) if a.baseline_csv else default_base
     baseline_rows = _read_csv(base_path) if base_path.exists() else []
-    if families and is_roles_family(families[0]):
-        (out_dir / f"{label}.md").write_text(roles_summarise(rows, meta))
+    if roles_run:
+        (out_dir / f"{label}.md").write_text(roles_summarise(rows, meta, baseline_rows))
     else:
         (out_dir / f"{label}.md").write_text(summarise(rows, baseline_rows, meta))
     print(f"wrote {len(rows)} rows and the summary to {out_dir}")

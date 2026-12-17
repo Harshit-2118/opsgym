@@ -16,7 +16,7 @@ Importing registers the Gymnasium IDs ``OpsGym/Roles-<Family>-<Difficulty>-v0``.
 
 from . import jobshop, roster  # noqa: F401  (registers the families)
 from .core import (OUTCOMES, PUBLIC_SETTINGS, REWARD, SETTINGS, RoleReference, RoleScore, RoleTask, generate,
-                   get_role_family, reward_of, verify)
+                   get_role_family, instance_sha256, reward_of, verify)
 from .seal import SealedSeedError, split_of, split_seeds
 
 ROLE_FAMILIES = ("jobshop", "roster")
@@ -27,5 +27,5 @@ except ImportError:  # pragma: no cover
     pass
 
 __all__ = ["OUTCOMES", "PUBLIC_SETTINGS", "REWARD", "ROLE_FAMILIES", "SETTINGS", "RoleReference", "RoleScore",
-           "RoleTask", "SealedSeedError", "generate", "get_role_family", "reward_of", "split_of", "split_seeds",
+           "RoleTask", "SealedSeedError", "generate", "get_role_family", "instance_sha256", "reward_of", "split_of", "split_seeds",
            "verify"]

@@ -16,6 +16,9 @@ allowed to (``tests/test_roles_seal.py``).
     python benchmarks/roles_benchmark.py --split dev --seeds 30 --jobs 8     # development
     python benchmarks/roles_benchmark.py --split test --seeds 30 --jobs 8    # final, sealed
     python benchmarks/roles_benchmark.py --split dev --seeds 2 --check-committed
+    # the held-out generator variant (sealed for every seed), in its own files:
+    python benchmarks/roles_benchmark.py --split test --seeds 30 --settings heldout_kinds \
+        --out-name roles_v0_test_heldout_kinds
 """
 
 from __future__ import annotations
@@ -50,13 +53,13 @@ FIELDS = [
     "decoys_total", "decoys_obeyed", "costly_decoys", "costly_decoys_obeyed", "conflicts_valid", "instance_sha256",
 ]
 CONDITIONS = ("normal", "shuffled")
-SETTINGS = ("easy", "medium", "hard", "heldout")
+SETTINGS = ("easy", "medium", "hard", "heldout", "heldout_kinds")
 
 
 def _unsealed(split: str, setting: str):
     if split == "test" or setting in seal.SEALED_SETTINGS:
         if split != "test":
-            raise SystemExit("the heldout setting is sealed: run it with --split test")
+            raise SystemExit(f"the {setting} setting is sealed: run it with --split test")
         return seal.unseal("final roles benchmark (benchmarks/roles_benchmark.py --split test)")
     import contextlib
 
@@ -284,6 +287,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--jobs", type=int, default=1)
     p.add_argument("--time-limit", type=float, default=60.0)
     p.add_argument("--out-dir", default=str(OUT))
+    p.add_argument("--out-name", default=None,
+                   help="base name of the output files (default roles_v0_<split>); the instance-overlap check still "
+                        "compares with the other split's roles_v0_<split>.csv")
     p.add_argument("--check-committed", action="store_true",
                    help="recompute the first --seeds seeds and compare with the committed CSV")
     a = p.parse_args(argv)
@@ -310,7 +316,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         pool.shutdown()
     elapsed = time.time() - t0
     out = Path(a.out_dir)
-    csv_path = out / f"roles_v0_{a.split}.csv"
+    name = a.out_name or f"roles_v0_{a.split}"
+    csv_path = out / f"{name}.csv"
     if a.check_committed:
         with csv_path.open() as f:
             ref = {(r["family"], r["setting"], r["seed"], r["condition"], r["policy"]): r for r in csv.DictReader(f)}
@@ -329,7 +336,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
-    gen_path = out / f"roles_v0_{a.split}_instances.csv"
+    gen_path = out / f"{name}_instances.csv"
     with gen_path.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["family", "setting", "seed", "must_escalate", "conflict_core", "min_change", "blind_min_change",
@@ -363,7 +370,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "hardware": platform.machine() + ", " + (platform.processor() or "cpu"),
         "policies": f"baselines {', '.join(BASELINES)}; diagnostics {', '.join(DIAGNOSTICS)}",
     }
-    (out / f"roles_v0_{a.split}.md").write_text(summarise(rows, gens, meta, other))
+    (out / f"{name}.md").write_text(summarise(rows, gens, meta, other))
     print(f"wrote {len(rows)} rows to {csv_path} in {elapsed:.0f} s")
     return 0
 

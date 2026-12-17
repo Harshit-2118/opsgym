@@ -25,8 +25,8 @@ from . import seal
 from .notes import assemble, same_constraint
 
 VERSION = 0
-SETTINGS: Tuple[str, ...] = ("easy", "medium", "hard", "heldout")
-#: Settings exposed as Gymnasium IDs (``heldout`` is sealed and has no ID).
+SETTINGS: Tuple[str, ...] = ("easy", "medium", "hard", "heldout", "heldout_kinds")
+#: Settings exposed as Gymnasium IDs (``heldout`` and ``heldout_kinds`` are sealed and have no ID).
 PUBLIC_SETTINGS: Tuple[str, ...] = ("easy", "medium", "hard")
 
 #: The reward table (docs/roles.md#reward). ``valid_repair`` is
@@ -73,6 +73,13 @@ class RoleFamily:
     title: str = ""
     answer_key: str = ""
     presets: Dict[str, Dict[str, Any]] = {}
+    #: Commitment kinds that only the sealed ``heldout_kinds`` setting draws.
+    heldout_kinds: Tuple[str, ...] = ()
+
+    def uses_heldout_kinds(self, p: Dict[str, Any]) -> bool:
+        """Whether resolved parameters ``p`` can draw a held-out commitment kind."""
+        weights = p.get("kind_weights") or ()
+        return any(k in self.heldout_kinds and w > 0 for k, w in weights) or bool(p.get("require_kinds"))
 
     # generation hooks -------------------------------------------------------------
     def base(self, rng: random.Random, p: Dict[str, Any]) -> Dict[str, Any]:
@@ -132,6 +139,8 @@ class RoleFamily:
             for _ in range(p["max_draws"]):
                 invs = self._draw_set(rng, pub, p, p["n_invariants"])
                 if invs is None:
+                    continue
+                if p.get("require_kinds") and not any(c["kind"] in p["require_kinds"] for c in invs):
                     continue
                 st = self.solve(pub, invs, tl, optimize=not target_escalate)
                 if st.status == UNKNOWN or not st.proven:
@@ -381,7 +390,7 @@ def generate(family: str, seed: int, setting: str = "medium", params: Optional[D
         raise ValueError(f"seed must be a non-negative int, got {seed!r}")
     fam = get_role_family(family)
     resolved = fam.resolve_params(setting, params)
-    seal.guard(family, setting, seed)
+    seal.guard(family, setting, seed, heldout_variant=fam.uses_heldout_kinds(resolved))
     rng = make_rng("opsgym-roles", fam.name, f"v{VERSION}", setting, seed)
     target = label_target(fam.name, setting, seed, resolved["escalate_rate"])
     public, hidden = fam.build(rng, resolved, target)
@@ -389,6 +398,16 @@ def generate(family: str, seed: int, setting: str = "medium", params: Optional[D
         family=fam.name, version=VERSION, setting=setting, seed=seed, params=resolved, instance=public,
         hidden=hidden, prompt=fam.render_prompt(public), custom=bool(params),
     )
+
+
+def instance_sha256(task: RoleTask) -> str:
+    """A short hash of a task's world: the public instance and the hidden
+    commitments, decoys and label (not the generation log). The roles benchmark
+    and the LLM harness record it, so rows from different runs can be checked to
+    refer to the same task."""
+    blob = json.dumps({"instance": task.instance, "hidden": {k: v for k, v in task.hidden.items() if k != "generation"}},
+                      sort_keys=True)
+    return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
 def live_constraints(task: RoleTask) -> List[Dict[str, Any]]:
