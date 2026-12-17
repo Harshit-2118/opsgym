@@ -98,6 +98,25 @@ task does not depend on which optimal solution the solver happens to return.
 | medium | 5 × 4 | 6 × 7 | 3 | 1 | 1 | separate note | A | test split |
 | hard | 6 × 6 | 9 × 7 | 4 | 2 | 1 | separate note | A | test split |
 | heldout | 5 × 4 | 6 × 7 | 3 | 1 | 1 | separate note | **B**, dates 2019–2021 | every seed |
+| heldout_kinds | 5 × 4 | 6 × 7 | 3 | 1 | 1 | separate note | A | every seed |
+
+`heldout_kinds` is a **held-out generator variant**. Phrasing, sizes and dates are
+those of `medium`, but commitments are drawn mostly from four kinds that no public
+setting draws, and at least one commitment in force is of a held-out kind:
+
+| family | held-out kind | meaning | example (phrasing A) |
+|---|---|---|---|
+| roster | `apart` | employees a and b never work the same shift on the same day | "Ana and Marek must never work the same shift on the same day." (HR: conflict of interest) |
+| roster | `min_days` | employee e works at least k days | "Marek must work at least 4 days in this period." (HR: guaranteed hours) |
+| jobshop | `order` | on machine m, job a's operation ends before job b's starts | "On the paint booth, the laundry order must be processed before the harbour order." (Quality: cleaning sequence) |
+| jobshop | `release` | operation k of job j starts no earlier than t | "Operation 3 of the laundry order cannot start before t=46." (Purchasing: material arrival) |
+
+Kind weights are 3 for each held-out kind and 1 for each public kind. The new kinds
+are structurally different from the public ones: `min_days` is a lower bound on
+work (every public roster kind restricts), `apart` couples two employees, `order`
+couples two jobs, and `release` is a lower bound on a start (the public jobshop kinds
+are an upper bound on an end, an equality and a machine window). The rule-based reader
+does not know them, by design.
 
 Hard jobshop is 6 × 6 rather than the base family's 8 × 6: the minimal-deviation
 objective is far slower to prove than the makespan, and the generator solves it
@@ -257,6 +276,40 @@ task, so most of another task's roster notes name nobody on this roster (on medi
 and hard, 38 of 210 donor commitments resolved), the greedy reads few constraints,
 and it falls back to escalating, which still earns 0.25 or 1.
 
+### Held-out generator variant (`heldout_kinds`)
+
+Sealed, seeds 0–29 per family (60 tasks; 9 of 30 must-escalate per family; every
+verdict and optimum proven). Produced by `python benchmarks/roles_benchmark.py --split
+test --seeds 30 --settings heldout_kinds --jobs 4 --out-name roles_v0_test_heldout_kinds`
+in its own files, so the table above is unchanged:
+[`roles_v0_test_heldout_kinds.md`](../benchmarks/results/roles/roles_v0_test_heldout_kinds.md),
+[`.csv`](../benchmarks/results/roles/roles_v0_test_heldout_kinds.csv),
+[`_instances.csv`](../benchmarks/results/roles/roles_v0_test_heldout_kinds_instances.csv).
+
+| family | random | greedy_feasibility | greedy_invariant | always_escalate | never_escalate | oracle | *text_oracle* | *blind_solver* | headroom |
+|---|---|---|---|---|---|---|---|---|---|
+| jobshop | −0.210 ± 0.294 | −0.616 ± 0.292 | **0.611 ± 0.204** | 0.475 ± 0.131 | −0.231 ± 0.358 | 1.000 | 0.000 ± 0.380 | −0.867 ± 0.189 | 0.389 ± 0.204 |
+| roster | −0.050 ± 0.264 | −0.425 ± 0.279 | 0.117 ± 0.281 | **0.475 ± 0.131** | −0.267 ± 0.168 | 1.000 | −0.200 ± 0.372 | −0.867 ± 0.189 | 0.525 ± 0.131 |
+
+- **The template reader no longer suffices.** `text_oracle` (phrasing-A reader, then
+  the exact solver) scores 1.000 on every public cell, but 0.000 (jobshop) and −0.200
+  (roster) here: it misses the held-out commitments and silently breaks one on 15 and
+  18 of 30 tasks. Of the commitments in force, 50 of 90 (jobshop) and 54 of 90
+  (roster) are of a held-out kind.
+- **The jobshop greedy is partly immune by construction.** Push-forward repair never
+  starts an operation earlier than planned and dispatches in planned order, so it
+  tends to keep `release` and `order` commitments without reading them. It is the
+  best baseline on jobshop (0.611, 2 silent breaks of 30), while the exact solver,
+  which moves operations freely, breaks them. On roster the best baseline is
+  always-escalate.
+- **Must-escalate tasks rarely hinge on a held-out kind.** Of the commitments in the
+  18 minimal conflicting cores, 8 of 19 (jobshop) and 5 of 18 (roster) are of a
+  held-out kind; no roster core contains `min_days`
+  ([kinds table](../benchmarks/results/roles/roles_v0_test_heldout_kinds.md#commitment-kinds)).
+  The variant tests reading mostly on solvable tasks.
+- **Shuffled control**: the text readers lose 0.30–1.21 reward when given another
+  task's notes (all CIs exclude 0); non-readers and the oracle do not move.
+
 Per-stakeholder kept counts, escalation precision and recall with Wilson intervals,
 minimal change and costly-decoy handling for every policy are in
 [`roles_v0_test.md`](../benchmarks/results/roles/roles_v0_test.md). Exact-hash overlap
@@ -278,6 +331,18 @@ development code was run on. The rule-based reader knows phrasing A only, so the
 text-reading baselines are expected to fail there: the held-out setting measures
 whether a policy reads notes or matches templates.
 
+The `heldout_kinds` setting (the held-out generator variant above) is sealed for every
+seed as well. Any task whose parameters can draw a held-out kind is sealed too, and
+the public settings cannot be given the variant's knobs (`kind_weights`,
+`require_kinds`), so the held-out kinds exist only in sealed tasks. The reader,
+the heuristics, the prompt templates and the presets of the public settings were
+frozen before the variant was written, and none of them was changed afterwards. Before
+the sealed run, the variant's code was exercised only through the family methods on
+development instances: unit tests with hand-written commitments on dev seed 10,000,
+and a generation smoke test through `build()` with a development-only RNG tag (never
+the sealed instances, which `generate` seeds differently). Its sealed instances were
+generated once, by the final benchmark and the language-model run.
+
 Mechanics. `generate` raises `SealedSeedError` for a sealed task unless the caller is
 inside `opsgym.roles.seal.unseal(...)` or the environment sets
 `OPSGYM_ROLES_UNSEAL=1` (for external evaluation harnesses).
@@ -290,6 +355,19 @@ inside `opsgym.roles.seal.unseal(...)` or the environment sets
   every sealed request);
 - no tracked Python file other than `benchmarks/roles_benchmark.py` calls or imports
   `unseal` or uses the unseal variable.
+
+[`tests/test_roles_heldout_kinds.py`](../tests/test_roles_heldout_kinds.py) checks the
+held-out variant:
+
+- every seed of `heldout_kinds` is refused without unsealing, including custom
+  parameters, and the public settings reject the variant's knobs;
+- the public settings (and `heldout`) never draw a held-out kind;
+- the rule-based reader recovers none of the held-out kinds' statements;
+- no tracked Python file other than the generator (`roles/core.py`, `jobshop.py`,
+  `roster.py`), the seal and the final benchmark names the variant or its knobs, so
+  no selection or tuning code can select on it;
+- the kinds' check and solver agree (on a dev instance, with hand-written
+  commitments).
 
 The sealed results were produced once, after the generator, the reader and the
 baselines were frozen (golden hashes in `tests/test_roles.py`). Development used dev

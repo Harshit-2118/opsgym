@@ -1,0 +1,61 @@
+family,setting,seed,must_escalate,conflict_core,min_change,blind_min_change,decoy_costs,trivial_conflict,reference_proven,attempts,gen_seconds,ref_seconds,prompt_chars
+jobshop,heldout_kinds,0,0,,319,273,12,0,1,1,1.381,0.094,4029
+jobshop,heldout_kinds,1,0,,99,41,164,0,1,1,1.225,0.025,4076
+jobshop,heldout_kinds,2,0,,180,102,4,0,1,1,0.580,0.014,3907
+jobshop,heldout_kinds,3,1,N3 N5,,56,x,0,1,2,0.770,0.002,3960
+jobshop,heldout_kinds,4,1,N4 N5,,28,x,0,1,1,0.198,0.005,3813
+jobshop,heldout_kinds,5,0,,68,47,24,0,1,1,0.241,0.010,3898
+jobshop,heldout_kinds,6,0,,35,35,1,0,1,1,0.048,0.009,3913
+jobshop,heldout_kinds,7,0,,126,122,15,0,1,1,0.070,0.014,3945
+jobshop,heldout_kinds,8,1,N1 N6,,150,x,0,1,3,0.585,0.002,3881
+jobshop,heldout_kinds,9,0,,149,61,51,0,1,1,0.111,0.009,4069
+jobshop,heldout_kinds,10,1,N1 N3,,16,x,0,1,4,0.767,0.003,3748
+jobshop,heldout_kinds,11,0,,86,16,45,0,1,1,0.175,0.020,3729
+jobshop,heldout_kinds,12,1,N1 N2 N6,,24,x,0,1,1,0.119,0.004,4042
+jobshop,heldout_kinds,13,1,N1 N5,,56,x,0,1,1,0.159,0.002,3850
+jobshop,heldout_kinds,14,0,,30,29,101,0,1,1,0.486,0.015,3806
+jobshop,heldout_kinds,15,0,,164,108,34,0,1,1,0.493,0.053,4026
+jobshop,heldout_kinds,16,0,,60,44,24,0,1,1,0.459,0.066,3812
+jobshop,heldout_kinds,17,0,,142,120,20,0,1,1,0.166,0.022,3799
+jobshop,heldout_kinds,18,0,,70,51,55,0,1,1,0.113,0.016,3833
+jobshop,heldout_kinds,19,0,,100,100,1,0,1,1,0.303,0.028,3970
+jobshop,heldout_kinds,20,0,,107,39,4,0,1,1,0.165,0.018,3789
+jobshop,heldout_kinds,21,1,N2 N3,,147,x,0,1,2,1.331,0.002,3974
+jobshop,heldout_kinds,22,1,N2 N5,,154,x,0,1,2,0.316,0.003,3914
+jobshop,heldout_kinds,23,0,,146,135,24,0,1,1,0.718,0.071,3786
+jobshop,heldout_kinds,24,0,,206,47,5,0,1,1,0.095,0.038,3863
+jobshop,heldout_kinds,25,0,,97,62,5,0,1,1,0.174,0.029,3898
+jobshop,heldout_kinds,26,0,,251,234,12,0,1,1,1.059,0.144,3835
+jobshop,heldout_kinds,27,0,,116,38,0,0,1,1,0.658,0.013,3905
+jobshop,heldout_kinds,28,1,N1 N6,,33,x,0,1,1,0.153,0.004,3869
+jobshop,heldout_kinds,29,0,,101,71,7,0,1,1,0.613,0.024,4009
+roster,heldout_kinds,0,0,,7,3,1,0,1,1,0.124,0.011,3525
+roster,heldout_kinds,1,0,,6,5,1,0,1,1,0.263,0.014,3657
+roster,heldout_kinds,2,1,N2 N4,,5,x,0,1,6,3.541,0.005,3651
+roster,heldout_kinds,3,0,,4,3,1,0,1,1,0.092,0.013,3481
+roster,heldout_kinds,4,1,N4 N6,,6,x,0,1,3,1.231,0.004,3655
+roster,heldout_kinds,5,0,,4,4,1,0,1,1,0.130,0.014,3645
+roster,heldout_kinds,6,0,,5,3,0,0,1,1,0.554,0.015,3557
+roster,heldout_kinds,7,0,,6,5,1,0,1,1,0.283,0.016,3756
+roster,heldout_kinds,8,1,N3 N6,,2,x,0,1,4,2.294,0.014,3497
+roster,heldout_kinds,9,0,,3,3,2,0,1,1,0.116,0.015,3651
+roster,heldout_kinds,10,1,N2 N5,,3,x,0,1,17,13.013,0.006,3604
+roster,heldout_kinds,11,0,,6,3,1,0,1,1,0.101,0.010,3581
+roster,heldout_kinds,12,0,,4,3,1,0,1,1,0.138,0.009,3601
+roster,heldout_kinds,13,1,N3 N5,,4,x,0,1,8,5.178,0.005,3629
+roster,heldout_kinds,14,0,,5,4,x,0,1,1,0.664,0.016,3658
+roster,heldout_kinds,15,1,N2 N3,,6,x,0,1,5,3.068,0.013,3658
+roster,heldout_kinds,16,0,,9,5,x,0,1,1,0.714,0.016,3601
+roster,heldout_kinds,17,0,,4,3,1,0,1,2,0.848,0.028,3565
+roster,heldout_kinds,18,0,,4,3,1,0,1,1,0.107,0.014,3621
+roster,heldout_kinds,19,0,,5,3,2,0,1,1,0.238,0.013,3541
+roster,heldout_kinds,20,0,,9,4,2,0,1,1,0.165,0.016,3579
+roster,heldout_kinds,21,0,,4,3,1,0,1,1,0.089,0.014,3697
+roster,heldout_kinds,22,0,,10,5,1,0,1,1,0.083,0.015,3617
+roster,heldout_kinds,23,1,N2 N4,,3,x,0,1,2,1.008,0.006,3633
+roster,heldout_kinds,24,0,,4,2,0,0,1,1,0.360,0.009,3598
+roster,heldout_kinds,25,0,,4,2,1,0,1,1,0.196,0.028,3594
+roster,heldout_kinds,26,1,N2 N4,,3,x,0,1,3,1.150,0.012,3569
+roster,heldout_kinds,27,0,,5,4,0,0,1,1,0.604,0.023,3648
+roster,heldout_kinds,28,1,N1 N5,,2,x,0,1,10,7.243,0.018,3492
+roster,heldout_kinds,29,0,,4,3,1,0,1,1,0.269,0.012,3647

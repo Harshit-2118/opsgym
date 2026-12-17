@@ -1,0 +1,1081 @@
+family,setting,split,seed,condition,policy,must_escalate,action,outcome,reward,feasible,inv_total,inv_kept,kept_by_stakeholder,distance,min_change,minimal_change,decoys_total,decoys_obeyed,costly_decoys,costly_decoys_obeyed,conflicts_valid,instance_sha256
+jobshop,heldout_kinds,test,0,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Health and safety=0/1;Quality=2/2,331,,,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,greedy_invariant,0,repair,valid_repair,0.955714,1,3,3,Health and safety=1/1;Quality=2/2,350,319,0.911429,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,never_escalate,0,repair,valid_repair,0.955714,1,3,3,Health and safety=1/1;Quality=2/2,350,319,0.911429,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Health and safety=1/1;Quality=2/2,319,319,1.000000,1,0,1,0,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Health and safety=1/1;Quality=2/2,319,319,1.000000,1,0,1,0,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Health and safety=0/1;Quality=2/2,273,,,1,0,1,0,,813daf661be3170e
+jobshop,heldout_kinds,test,0,normal,literal_solver,0,repair,valid_repair,0.981873,1,3,3,Health and safety=1/1;Quality=2/2,331,319,0.963746,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Health and safety=0/1;Quality=2/2,331,,,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Health and safety=0/1;Quality=2/2,331,,,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Health and safety=0/1;Quality=2/2,331,,,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Health and safety=1/1;Quality=2/2,319,319,1.000000,1,0,1,0,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Health and safety=0/1;Quality=2/2,273,,,1,0,1,0,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Health and safety=0/1;Quality=2/2,273,,,1,0,1,0,,813daf661be3170e
+jobshop,heldout_kinds,test,0,shuffled,literal_solver,0,repair,valid_repair,0.981873,1,3,3,Health and safety=1/1;Quality=2/2,331,319,0.963746,1,1,1,1,,813daf661be3170e
+jobshop,heldout_kinds,test,1,normal,random,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/2;Quality=0/1,507,,,1,0,1,0,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Quality=1/1,99,99,1.000000,1,0,1,0,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Quality=1/1,99,99,1.000000,1,0,1,0,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,normal,literal_solver,0,repair,valid_repair,0.688213,1,3,3,Customer contract=2/2;Quality=1/1,263,99,0.376426,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,random,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/2;Quality=0/1,507,,,1,0,1,0,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Quality=1/1,99,99,1.000000,1,0,1,0,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Quality=0/1,41,,,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,1,shuffled,literal_solver,0,repair,valid_repair,0.688213,1,3,3,Customer contract=2/2;Quality=1/1,263,99,0.376426,1,1,1,1,,00a673d83f7b5e57
+jobshop,heldout_kinds,test,2,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,1,Quality=0/1;Sales=0/1;Union representative=1/1,108,,,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,greedy_invariant,0,repair,valid_repair,0.973684,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,190,180,0.947368,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,never_escalate,0,repair,valid_repair,0.973684,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,190,180,0.947368,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,180,180,1.000000,1,0,1,0,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,180,180,1.000000,1,0,1,0,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Quality=0/1;Sales=0/1;Union representative=1/1,102,,,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,normal,literal_solver,0,repair,valid_repair,0.989130,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,184,180,0.978261,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,1,Quality=0/1;Sales=0/1;Union representative=1/1,108,,,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,1,Quality=0/1;Sales=0/1;Union representative=1/1,108,,,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,1,Quality=0/1;Sales=0/1;Union representative=1/1,108,,,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,180,180,1.000000,1,0,1,0,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Quality=0/1;Sales=0/1;Union representative=1/1,102,,,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Quality=0/1;Sales=0/1;Union representative=1/1,102,,,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,2,shuffled,literal_solver,0,repair,valid_repair,0.989130,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,184,180,0.978261,1,1,1,1,,dc8054d2a6318683
+jobshop,heldout_kinds,test,3,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Maintenance=0/1;Quality=1/1,62,,,1,1,1,1,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Maintenance=1/1;Quality=0/1,62,,,1,1,1,1,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Maintenance=1/1;Quality=0/1,62,,,1,1,1,1,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Maintenance=1/1;Quality=0/1,62,,,1,1,1,1,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Maintenance=0/1;Quality=0/1,56,,,1,0,1,0,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Maintenance=0/1;Quality=1/1,62,,,1,1,1,1,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Maintenance=0/1;Quality=1/1,62,,,1,1,1,1,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Maintenance=0/1;Quality=1/1,62,,,1,1,1,1,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Maintenance=0/1;Quality=0/1,56,,,1,0,1,0,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Maintenance=0/1;Quality=0/1,56,,,1,0,1,0,,7eb90520d3e99b12
+jobshop,heldout_kinds,test,3,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,7eb90520d3e99b12
+jobshop,heldout_kinds,test,4,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Logistics=0/1;Quality=2/2,31,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Logistics=0/1;Quality=2/2,31,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Logistics=1/1;Quality=1/2,69,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Logistics=0/1;Quality=1/2,28,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Logistics=0/1;Quality=2/2,31,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Logistics=0/1;Quality=2/2,33,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Logistics=0/1;Quality=2/2,33,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,Logistics=0/1;Quality=1/2,30,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Logistics=0/1;Quality=1/2,28,,,1,1,1,1,,481f179de5f25217
+jobshop,heldout_kinds,test,4,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,481f179de5f25217
+jobshop,heldout_kinds,test,5,normal,random,0,repair,silent_break,-1.000000,1,3,1,Purchasing=1/1;Quality=0/2,662,,,1,1,1,1,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=2/2,68,68,1.000000,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=2/2,68,68,1.000000,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,normal,literal_solver,0,repair,valid_repair,0.869565,1,3,3,Purchasing=1/1;Quality=2/2,92,68,0.739130,1,1,1,1,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,random,0,repair,silent_break,-1.000000,1,3,1,Purchasing=1/1;Quality=0/2,662,,,1,1,1,1,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=2/2,68,68,1.000000,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=1/2,47,,,1,0,1,0,,4a2156ce9668692c
+jobshop,heldout_kinds,test,5,shuffled,literal_solver,0,repair,valid_repair,0.869565,1,3,3,Purchasing=1/1;Quality=2/2,92,68,0.739130,1,1,1,1,,4a2156ce9668692c
+jobshop,heldout_kinds,test,6,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,greedy_feasibility,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,greedy_invariant,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,never_escalate,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,35,35,1.000000,1,0,1,0,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,35,35,1.000000,1,0,1,0,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,blind_solver,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,35,35,1.000000,1,0,1,0,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,normal,literal_solver,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,greedy_feasibility,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,greedy_invariant,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,never_escalate,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,35,35,1.000000,1,0,1,0,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,35,35,1.000000,1,0,1,0,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,blind_solver,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,35,35,1.000000,1,0,1,0,,f80a423a720a6c26
+jobshop,heldout_kinds,test,6,shuffled,literal_solver,0,repair,valid_repair,0.986111,1,3,3,Customer contract=1/1;Neighbourhood agreement=1/1;Quality=1/1,36,35,0.972222,1,1,1,1,,f80a423a720a6c26
+jobshop,heldout_kinds,test,7,normal,random,0,repair,silent_break,-1.000000,1,3,2,Purchasing=2/2;Quality=0/1,444,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Purchasing=2/2;Quality=0/1,182,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Purchasing=2/2;Quality=0/1,182,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,126,126,1.000000,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/2;Quality=1/1,122,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/2;Quality=1/1,122,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,normal,literal_solver,0,repair,valid_repair,0.946809,1,3,3,Purchasing=2/2;Quality=1/1,141,126,0.893617,1,1,1,1,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,Purchasing=2/2;Quality=0/1,444,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Purchasing=2/2;Quality=0/1,182,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Purchasing=2/2;Quality=0/1,240,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,126,126,1.000000,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Purchasing=1/2;Quality=0/1,262,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/2;Quality=1/1,122,,,1,0,1,0,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,7,shuffled,literal_solver,0,repair,valid_repair,0.946809,1,3,3,Purchasing=2/2;Quality=1/1,141,126,0.893617,1,1,1,1,,a786d5e90d6d8bc3
+jobshop,heldout_kinds,test,8,normal,random,1,repair,silent_break,-1.000000,1,3,2,Quality=1/2;Union representative=1/1,672,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Union representative=0/1,152,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Quality=1/2;Union representative=1/1,389,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Quality=1/2;Union representative=1/1,339,,,1,1,1,1,,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Union representative=0/1,150,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,0,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,random,1,repair,silent_break,-1.000000,1,3,2,Quality=1/2;Union representative=1/1,672,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Union representative=0/1,152,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Union representative=0/1,152,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Union representative=0/1,152,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Union representative=0/1,150,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Union representative=0/1,150,,,1,0,1,0,,99386420bd79f867
+jobshop,heldout_kinds,test,8,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,0,99386420bd79f867
+jobshop,heldout_kinds,test,9,normal,random,0,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Quality=0/1;Union representative=1/1,562,,,1,0,1,0,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,92,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,92,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,149,149,1.000000,1,0,1,0,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,149,149,1.000000,1,0,1,0,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,61,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,normal,literal_solver,0,repair,valid_repair,0.872500,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,200,149,0.745000,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,random,0,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Quality=0/1;Union representative=1/1,562,,,1,0,1,0,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,92,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,92,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,92,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,149,149,1.000000,1,0,1,0,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,61,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=1/1;Union representative=1/1,61,,,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,9,shuffled,literal_solver,0,repair,valid_repair,0.872500,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,200,149,0.745000,1,1,1,1,,b0b2ecaa5250ef82
+jobshop,heldout_kinds,test,10,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,23,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,16,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=1/1;Purchasing=0/1,182,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,16,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,23,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,23,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,23,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,16,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Purchasing=1/1,16,,,1,1,1,1,,03efc528294d42ee
+jobshop,heldout_kinds,test,10,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,03efc528294d42ee
+jobshop,heldout_kinds,test,11,normal,random,0,repair,silent_break,-1.000000,1,3,1,Quality=1/1;Sales=0/2,217,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=1/2,16,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,greedy_invariant,0,repair,valid_repair,0.752941,1,3,3,Quality=1/1;Sales=2/2,170,86,0.505882,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,never_escalate,0,repair,valid_repair,0.752941,1,3,3,Quality=1/1;Sales=2/2,170,86,0.505882,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=2/2,86,86,1.000000,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=2/2,86,86,1.000000,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=1/2,16,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,normal,literal_solver,0,repair,valid_repair,0.828244,1,3,3,Quality=1/1;Sales=2/2,131,86,0.656489,1,1,1,1,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,random,0,repair,silent_break,-1.000000,1,3,1,Quality=1/1;Sales=0/2,217,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=1/2,16,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=1/2,16,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=1/2,16,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=2/2,86,86,1.000000,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=1/2,16,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=1/2,16,,,1,0,1,0,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,11,shuffled,literal_solver,0,repair,valid_repair,0.828244,1,3,3,Quality=1/1;Sales=2/2,131,86,0.656489,1,1,1,1,,d97f2e8c24cd4f28
+jobshop,heldout_kinds,test,12,normal,random,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Logistics=0/1;Quality=0/1,265,,,1,0,1,0,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,124,,,1,1,1,1,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Logistics=0/1;Quality=1/1,123,,,1,1,1,1,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Logistics=1/1;Quality=1/1,73,,,1,1,1,1,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Logistics=0/1;Quality=0/1,24,,,1,0,1,0,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,random,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Logistics=0/1;Quality=0/1,265,,,1,0,1,0,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,124,,,1,1,1,1,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,124,,,1,1,1,1,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,124,,,1,1,1,1,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Logistics=0/1;Quality=0/1,24,,,1,0,1,0,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Logistics=0/1;Quality=0/1,24,,,1,0,1,0,,677d7ad94ebe9523
+jobshop,heldout_kinds,test,12,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,677d7ad94ebe9523
+jobshop,heldout_kinds,test,13,normal,random,1,repair,silent_break,-1.000000,1,3,1,Maintenance=0/1;Quality=1/2,837,,,1,0,1,0,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/1;Quality=1/2,68,,,1,1,1,1,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/1;Quality=1/2,68,,,1,1,1,1,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/1;Quality=1/2,206,,,1,0,1,0,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/1;Quality=1/2,56,,,1,1,1,1,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,0,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,random,1,repair,silent_break,-1.000000,1,3,1,Maintenance=0/1;Quality=1/2,837,,,1,0,1,0,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/1;Quality=1/2,68,,,1,1,1,1,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,1,Maintenance=0/1;Quality=1/2,323,,,1,0,1,0,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,Maintenance=0/1;Quality=1/2,193,,,1,0,1,0,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/1;Quality=1/2,56,,,1,1,1,1,,1836de42ea43e3ec
+jobshop,heldout_kinds,test,13,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,0,1836de42ea43e3ec
+jobshop,heldout_kinds,test,14,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,greedy_feasibility,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,30,30,1.000000,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,greedy_invariant,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,30,30,1.000000,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,never_escalate,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,30,30,1.000000,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,30,30,1.000000,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/2;Maintenance=1/1,29,,,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/2;Maintenance=1/1,29,,,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,normal,literal_solver,0,repair,valid_repair,0.614504,1,3,3,Customer contract=2/2;Maintenance=1/1,131,30,0.229008,1,1,1,1,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,greedy_feasibility,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,30,30,1.000000,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/2;Maintenance=0/1,71,,,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/2;Maintenance=0/1,71,,,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,30,30,1.000000,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/2;Maintenance=0/1,71,,,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/2;Maintenance=1/1,29,,,1,0,1,0,,40d5662f7b257faa
+jobshop,heldout_kinds,test,14,shuffled,literal_solver,0,repair,valid_repair,0.614504,1,3,3,Customer contract=2/2;Maintenance=1/1,131,30,0.229008,1,1,1,1,,40d5662f7b257faa
+jobshop,heldout_kinds,test,15,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Union representative=0/1,108,,,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,greedy_invariant,0,repair,valid_repair,0.982353,1,3,3,Quality=2/2;Union representative=1/1,170,164,0.964706,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,never_escalate,0,repair,valid_repair,0.982353,1,3,3,Quality=2/2;Union representative=1/1,170,164,0.964706,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=2/2;Union representative=1/1,164,164,1.000000,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=2/2;Union representative=1/1,164,164,1.000000,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Union representative=0/1,108,,,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,normal,literal_solver,0,repair,valid_repair,0.914141,1,3,3,Quality=2/2;Union representative=1/1,198,164,0.828283,1,1,1,1,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Union representative=0/1,108,,,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Union representative=0/1,108,,,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Union representative=0/1,108,,,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=2/2;Union representative=1/1,164,164,1.000000,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Union representative=0/1,108,,,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Union representative=0/1,108,,,1,0,1,0,,1f5994140cc401c4
+jobshop,heldout_kinds,test,15,shuffled,literal_solver,0,repair,valid_repair,0.914141,1,3,3,Quality=2/2;Union representative=1/1,198,164,0.828283,1,1,1,1,,1f5994140cc401c4
+jobshop,heldout_kinds,test,16,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,60,60,1.000000,1,0,1,0,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,60,60,1.000000,1,0,1,0,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,normal,literal_solver,0,repair,valid_repair,0.857143,1,3,3,Customer contract=2/2;Maintenance=1/1,84,60,0.714286,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=2/2;Maintenance=1/1,60,60,1.000000,1,0,1,0,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=2/2;Maintenance=0/1,44,,,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,16,shuffled,literal_solver,0,repair,valid_repair,0.857143,1,3,3,Customer contract=2/2;Maintenance=1/1,84,60,0.714286,1,1,1,1,,f3fc49c78e0cf063
+jobshop,heldout_kinds,test,17,normal,random,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,519,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,124,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,124,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=2/2;Sales=1/1,142,142,1.000000,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=2/2;Sales=1/1,142,142,1.000000,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Sales=0/1,120,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,normal,literal_solver,0,repair,valid_repair,0.938272,1,3,3,Quality=2/2;Sales=1/1,162,142,0.876543,1,1,1,1,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,random,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,519,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,124,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,189,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,189,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=2/2;Sales=1/1,142,142,1.000000,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Quality=1/2;Sales=0/1,171,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=2/2;Sales=0/1,120,,,1,0,1,0,,9f8d04312a955563
+jobshop,heldout_kinds,test,17,shuffled,literal_solver,0,repair,valid_repair,0.938272,1,3,3,Quality=2/2;Sales=1/1,162,142,0.876543,1,1,1,1,,9f8d04312a955563
+jobshop,heldout_kinds,test,18,normal,random,0,repair,valid_repair,0.552083,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,672,70,0.104167,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,greedy_feasibility,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,greedy_invariant,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,never_escalate,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=0/1;Union representative=1/1,51,,,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=0/1;Union representative=1/1,51,,,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,normal,literal_solver,0,repair,valid_repair,0.780000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,125,70,0.560000,1,1,1,1,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,random,0,repair,valid_repair,0.552083,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,672,70,0.104167,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,greedy_feasibility,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,greedy_invariant,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,never_escalate,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,70,70,1.000000,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=0/1;Union representative=1/1,51,,,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Purchasing=1/1;Quality=0/1;Union representative=1/1,51,,,1,0,1,0,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,18,shuffled,literal_solver,0,repair,valid_repair,0.780000,1,3,3,Purchasing=1/1;Quality=1/1;Union representative=1/1,125,70,0.560000,1,1,1,1,,bbd77c184e7b5c1d
+jobshop,heldout_kinds,test,19,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,greedy_feasibility,0,repair,valid_repair,0.752525,1,3,3,Purchasing=2/2;Quality=1/1,198,100,0.505051,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,greedy_invariant,0,repair,valid_repair,0.752525,1,3,3,Purchasing=2/2;Quality=1/1,198,100,0.505051,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,never_escalate,0,repair,valid_repair,0.752525,1,3,3,Purchasing=2/2;Quality=1/1,198,100,0.505051,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,100,100,1.000000,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,100,100,1.000000,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,blind_solver,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,100,100,1.000000,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,normal,literal_solver,0,repair,valid_repair,0.995050,1,3,3,Purchasing=2/2;Quality=1/1,101,100,0.990099,1,1,1,1,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,greedy_feasibility,0,repair,valid_repair,0.752525,1,3,3,Purchasing=2/2;Quality=1/1,198,100,0.505051,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,greedy_invariant,0,repair,valid_repair,0.752525,1,3,3,Purchasing=2/2;Quality=1/1,198,100,0.505051,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,never_escalate,0,repair,valid_repair,0.752525,1,3,3,Purchasing=2/2;Quality=1/1,198,100,0.505051,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,100,100,1.000000,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,100,100,1.000000,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,blind_solver,0,repair,valid_repair,1.000000,1,3,3,Purchasing=2/2;Quality=1/1,100,100,1.000000,1,0,1,0,,b3b23e051239b610
+jobshop,heldout_kinds,test,19,shuffled,literal_solver,0,repair,valid_repair,0.995050,1,3,3,Purchasing=2/2;Quality=1/1,101,100,0.990099,1,1,1,1,,b3b23e051239b610
+jobshop,heldout_kinds,test,20,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Purchasing=1/1;Sales=0/1,69,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Purchasing=1/1;Sales=0/1,69,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Purchasing=1/1;Sales=1/1,107,107,1.000000,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Purchasing=0/1;Sales=1/1,94,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Purchasing=0/1;Sales=0/1,39,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,normal,literal_solver,0,repair,valid_repair,0.981982,1,3,3,Customer contract=1/1;Purchasing=1/1;Sales=1/1,111,107,0.963964,1,1,1,1,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Purchasing=1/1;Sales=0/1,69,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Purchasing=1/1;Sales=0/1,69,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Purchasing=1/1;Sales=0/1,69,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Purchasing=1/1;Sales=1/1,107,107,1.000000,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Purchasing=0/1;Sales=0/1,39,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Customer contract=1/1;Purchasing=0/1;Sales=0/1,39,,,1,0,1,0,,541ac2df9f58880a
+jobshop,heldout_kinds,test,20,shuffled,literal_solver,0,repair,valid_repair,0.981982,1,3,3,Customer contract=1/1;Purchasing=1/1;Sales=1/1,111,107,0.963964,1,1,1,1,,541ac2df9f58880a
+jobshop,heldout_kinds,test,21,normal,random,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,398,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,178,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,182,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,158,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,147,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,random,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,398,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,178,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,178,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,178,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,147,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Quality=2/3,147,,,1,1,1,1,,780a77445574fe78
+jobshop,heldout_kinds,test,21,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,780a77445574fe78
+jobshop,heldout_kinds,test,22,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,214,,,1,1,1,1,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Logistics=1/1;Quality=1/1,252,,,1,1,1,1,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Logistics=1/1;Quality=1/1,252,,,1,1,1,1,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Logistics=1/1;Quality=1/1,167,,,1,0,1,0,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,154,,,1,0,1,0,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,214,,,1,1,1,1,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,214,,,1,1,1,1,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,214,,,1,1,1,1,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,154,,,1,0,1,0,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Logistics=0/1;Quality=1/1,154,,,1,0,1,0,,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,22,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,5efbc37d9852a8fc
+jobshop,heldout_kinds,test,23,normal,random,0,repair,valid_repair,0.643137,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,510,146,0.286275,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,greedy_feasibility,0,repair,valid_repair,0.874359,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,195,146,0.748718,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,greedy_invariant,0,repair,valid_repair,0.874359,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,195,146,0.748718,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,never_escalate,0,repair,valid_repair,0.874359,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,195,146,0.748718,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,146,146,1.000000,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Health and safety=1/1;Quality=1/1,135,,,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Health and safety=1/1;Quality=1/1,135,,,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,normal,literal_solver,0,repair,valid_repair,0.929412,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,170,146,0.858824,1,1,1,1,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,random,0,repair,valid_repair,0.643137,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,510,146,0.286275,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,greedy_feasibility,0,repair,valid_repair,0.874359,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,195,146,0.748718,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Health and safety=0/1;Quality=1/1,287,,,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,146,146,1.000000,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,text_oracle,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,0,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Health and safety=1/1;Quality=1/1,135,,,1,0,1,0,,c1d5656416931df0
+jobshop,heldout_kinds,test,23,shuffled,literal_solver,0,repair,valid_repair,0.929412,1,3,3,Customer contract=1/1;Health and safety=1/1;Quality=1/1,170,146,0.858824,1,1,1,1,,c1d5656416931df0
+jobshop,heldout_kinds,test,24,normal,random,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,328,,,1,0,1,0,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,79,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,79,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,206,206,1.000000,1,0,1,0,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,206,206,1.000000,1,0,1,0,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,47,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,normal,literal_solver,0,repair,valid_repair,0.988152,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,211,206,0.976303,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,328,,,1,0,1,0,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,79,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,79,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,79,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,206,206,1.000000,1,0,1,0,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,47,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Quality=1/1;Sales=0/1;Union representative=1/1,47,,,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,24,shuffled,literal_solver,0,repair,valid_repair,0.988152,1,3,3,Quality=1/1;Sales=1/1;Union representative=1/1,211,206,0.976303,1,1,1,1,,fa71ed0d92515ce4
+jobshop,heldout_kinds,test,25,normal,random,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,366,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,122,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,greedy_invariant,0,repair,valid_repair,0.953271,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,107,97,0.906542,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,never_escalate,0,repair,valid_repair,0.953271,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,107,97,0.906542,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,97,97,1.000000,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,97,97,1.000000,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,62,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,normal,literal_solver,0,repair,valid_repair,0.975490,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,102,97,0.950980,1,1,1,1,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,366,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,122,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,122,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,122,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,97,97,1.000000,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,62,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/1;Union representative=0/1,62,,,1,0,1,0,,1fad99897c9db460
+jobshop,heldout_kinds,test,25,shuffled,literal_solver,0,repair,valid_repair,0.975490,1,3,3,Customer contract=1/1;Quality=1/1;Union representative=1/1,102,97,0.950980,1,1,1,1,,1fad99897c9db460
+jobshop,heldout_kinds,test,26,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,greedy_feasibility,0,repair,valid_repair,0.916944,1,3,3,Customer contract=1/1;Quality=2/2,301,251,0.833887,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,greedy_invariant,0,repair,valid_repair,0.916944,1,3,3,Customer contract=1/1;Quality=2/2,301,251,0.833887,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,never_escalate,0,repair,valid_repair,0.916944,1,3,3,Customer contract=1/1;Quality=2/2,301,251,0.833887,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=2/2,251,251,1.000000,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=2/2,234,,,1,1,1,1,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=2/2,234,,,1,1,1,1,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,normal,literal_solver,0,repair,valid_repair,0.977186,1,3,3,Customer contract=1/1;Quality=2/2,263,251,0.954373,1,1,1,1,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,greedy_feasibility,0,repair,valid_repair,0.916944,1,3,3,Customer contract=1/1;Quality=2/2,301,251,0.833887,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,greedy_invariant,0,repair,valid_repair,0.816919,1,3,3,Customer contract=1/1;Quality=2/2,396,251,0.633838,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,never_escalate,0,repair,valid_repair,0.816919,1,3,3,Customer contract=1/1;Quality=2/2,396,251,0.633838,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=2/2,251,251,1.000000,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Customer contract=0/1;Quality=1/2,302,,,1,0,1,0,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=0/1;Quality=2/2,234,,,1,1,1,1,,2174f34e88c29305
+jobshop,heldout_kinds,test,26,shuffled,literal_solver,0,repair,valid_repair,0.977186,1,3,3,Customer contract=1/1;Quality=2/2,263,251,0.954373,1,1,1,1,,2174f34e88c29305
+jobshop,heldout_kinds,test,27,normal,random,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,692,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,38,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,38,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=2/2,116,116,1.000000,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=2/2,116,116,1.000000,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,38,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,normal,literal_solver,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=2/2,116,116,1.000000,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,692,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,38,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,49,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,49,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=2/2,116,116,1.000000,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,49,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Customer contract=1/1;Quality=1/2,38,,,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,27,shuffled,literal_solver,0,repair,valid_repair,1.000000,1,3,3,Customer contract=1/1;Quality=2/2,116,116,1.000000,1,1,0,0,,872afb7d92316f5c
+jobshop,heldout_kinds,test,28,normal,random,1,repair,silent_break,-1.000000,1,3,1,Maintenance=1/2;Purchasing=0/1,389,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,text_oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,random,1,repair,silent_break,-1.000000,1,3,1,Maintenance=1/2;Purchasing=0/1,389,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Maintenance=1/2;Purchasing=1/1,33,,,1,1,1,1,,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,28,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,97ec0e9e0b7f3c1a
+jobshop,heldout_kinds,test,29,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Neighbourhood agreement=0/1;Quality=2/2,108,,,1,1,1,1,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,greedy_invariant,0,repair,valid_repair,0.935345,1,3,3,Neighbourhood agreement=1/1;Quality=2/2,116,101,0.870690,1,1,1,1,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,never_escalate,0,repair,valid_repair,0.935345,1,3,3,Neighbourhood agreement=1/1;Quality=2/2,116,101,0.870690,1,1,1,1,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Neighbourhood agreement=1/1;Quality=2/2,101,101,1.000000,1,0,1,0,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Neighbourhood agreement=1/1;Quality=1/2,79,,,1,0,1,0,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Neighbourhood agreement=0/1;Quality=1/2,71,,,1,0,1,0,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,normal,literal_solver,0,repair,valid_repair,0.967593,1,3,3,Neighbourhood agreement=1/1;Quality=2/2,108,101,0.935185,1,1,1,1,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Neighbourhood agreement=0/1;Quality=2/2,108,,,1,1,1,1,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Neighbourhood agreement=0/1;Quality=2/2,108,,,1,1,1,1,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Neighbourhood agreement=0/1;Quality=2/2,108,,,1,1,1,1,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Neighbourhood agreement=1/1;Quality=2/2,101,101,1.000000,1,0,1,0,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,Neighbourhood agreement=0/1;Quality=1/2,71,,,1,0,1,0,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Neighbourhood agreement=0/1;Quality=1/2,71,,,1,0,1,0,,8fe99b38803ec439
+jobshop,heldout_kinds,test,29,shuffled,literal_solver,0,repair,valid_repair,0.967593,1,3,3,Neighbourhood agreement=1/1;Quality=2/2,108,101,0.935185,1,1,1,1,,8fe99b38803ec439
+roster,heldout_kinds,test,0,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=1/2,3,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=1/1;Occupational health=2/2,2,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=2/2,7,7,1.000000,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=2/2,7,7,1.000000,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=1/2,3,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,normal,literal_solver,0,repair,valid_repair,0.937500,1,3,3,HR=1/1;Occupational health=2/2,8,7,0.875000,1,1,1,1,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=1/2,3,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=1/2,3,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=1/2,3,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=2/2,7,7,1.000000,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=1/2,3,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=1/2,3,,,1,0,1,0,,c074c3e0d1c402e1
+roster,heldout_kinds,test,0,shuffled,literal_solver,0,repair,valid_repair,0.937500,1,3,3,HR=1/1;Occupational health=2/2,8,7,0.875000,1,1,1,1,,c074c3e0d1c402e1
+roster,heldout_kinds,test,1,normal,random,0,repair,infeasible_repair,0.000000,0,3,1,HR=1/2;Training lead=0/1,3,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,1,HR=1/2;Training lead=0/1,3,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,6,6,1.000000,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,0,HR=0/2;Training lead=0/1,5,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,0,HR=0/2;Training lead=0/1,5,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,normal,literal_solver,0,repair,valid_repair,0.928571,1,3,3,HR=2/2;Training lead=1/1,7,6,0.857143,1,1,1,1,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,random,0,repair,infeasible_repair,0.000000,0,3,1,HR=1/2;Training lead=0/1,3,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,1,HR=1/2;Training lead=0/1,3,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,6,6,1.000000,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,0,HR=0/2;Training lead=0/1,5,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,0,HR=0/2;Training lead=0/1,5,,,1,0,1,0,,f0166bd406e669cb
+roster,heldout_kinds,test,1,shuffled,literal_solver,0,repair,valid_repair,0.928571,1,3,3,HR=2/2;Training lead=1/1,7,6,0.857143,1,1,1,1,,f0166bd406e669cb
+roster,heldout_kinds,test,2,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,greedy_feasibility,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,1,HR=1/3,3,,,1,1,1,1,,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,1,HR=1/3,5,,,1,1,1,1,,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=1/3,5,,,1,1,1,1,,6cc04b575c19da57
+roster,heldout_kinds,test,2,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,greedy_feasibility,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,never_escalate,1,repair,infeasible_repair,0.000000,0,3,1,HR=1/3,3,,,1,1,1,1,,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,HR=1/3,5,,,1,1,1,1,,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=1/3,5,,,1,1,1,1,,6cc04b575c19da57
+roster,heldout_kinds,test,2,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,6cc04b575c19da57
+roster,heldout_kinds,test,3,normal,random,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Occupational health=1/1,4,4,1.000000,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Occupational health=1/1,5,4,0.800000,1,1,1,1,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Occupational health=1/1,4,4,1.000000,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,0,1,0,,af3cb8b45494d428
+roster,heldout_kinds,test,3,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Occupational health=1/1,5,4,0.800000,1,1,1,1,,af3cb8b45494d428
+roster,heldout_kinds,test,4,normal,random,1,repair,infeasible_repair,0.000000,0,3,3,Duty manager=1/1;HR=1/1;Union representative=1/1,2,,,1,0,1,0,,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,greedy_feasibility,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,3,Duty manager=1/1;HR=1/1;Union representative=1/1,2,,,1,0,1,0,,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Duty manager=1/1;HR=0/1;Union representative=1/1,7,,,1,0,1,0,,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Duty manager=1/1;HR=1/1;Union representative=0/1,6,,,1,1,1,1,,bb97e1726645ded1
+roster,heldout_kinds,test,4,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,random,1,repair,infeasible_repair,0.000000,0,3,3,Duty manager=1/1;HR=1/1;Union representative=1/1,2,,,1,0,1,0,,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,greedy_feasibility,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,never_escalate,1,repair,infeasible_repair,0.000000,0,3,3,Duty manager=1/1;HR=1/1;Union representative=1/1,2,,,1,0,1,0,,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,2,Duty manager=1/1;HR=1/1;Union representative=0/1,6,,,1,1,1,1,,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,2,Duty manager=1/1;HR=1/1;Union representative=0/1,6,,,1,1,1,1,,bb97e1726645ded1
+roster,heldout_kinds,test,4,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,bb97e1726645ded1
+roster,heldout_kinds,test,5,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=2/2;Training lead=1/1,2,,,1,1,1,1,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,blind_solver,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Training lead=1/1,5,4,0.800000,1,1,1,1,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=2/2;Training lead=1/1,2,,,1,1,1,1,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,text_oracle,0,repair,valid_repair,0.833333,1,3,3,HR=2/2;Training lead=1/1,6,4,0.666667,1,0,1,0,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,blind_solver,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,5,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Training lead=1/1,5,4,0.800000,1,1,1,1,,9b6f6b2fecd0abb9
+roster,heldout_kinds,test,6,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=2/2;Union representative=1/1,2,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Union representative=1/1,5,5,1.000000,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Union representative=1/1,5,5,1.000000,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,normal,literal_solver,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Union representative=1/1,5,5,1.000000,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Union representative=1/1,5,5,1.000000,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,6,shuffled,literal_solver,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Union representative=1/1,5,5,1.000000,1,1,0,0,,f49b33f4f2098234
+roster,heldout_kinds,test,7,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,Training lead=2/2;Union representative=0/1,2,,,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=2/2;Union representative=1/1,6,6,1.000000,1,0,1,0,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Training lead=2/2;Union representative=0/1,5,,,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Training lead=2/2;Union representative=0/1,5,,,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,7,normal,literal_solver,0,repair,valid_repair,0.928571,1,3,3,Training lead=2/2;Union representative=1/1,7,6,0.857143,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,Training lead=2/2;Union representative=0/1,2,,,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=2/2;Union representative=1/1,6,6,1.000000,1,0,1,0,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Training lead=2/2;Union representative=0/1,5,,,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Training lead=2/2;Union representative=0/1,5,,,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,7,shuffled,literal_solver,0,repair,valid_repair,0.928571,1,3,3,Training lead=2/2;Union representative=1/1,7,6,0.857143,1,1,1,1,,960030b998e02a03
+roster,heldout_kinds,test,8,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,0,HR=0/3,2,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,3,HR=3/3,0,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,text_oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,0,HR=0/3,2,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,0,HR=0/3,2,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,0,HR=0/3,2,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,0,HR=0/3,2,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,0,HR=0/3,2,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,0,HR=0/3,2,,,1,1,1,1,,c779b801cda3ae38
+roster,heldout_kinds,test,8,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,c779b801cda3ae38
+roster,heldout_kinds,test,9,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,Training lead=1/1;Union representative=2/2,2,,,1,0,1,0,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=1/1;Union representative=2/2,3,3,1.000000,1,0,1,0,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=1/1;Union representative=2/2,3,3,1.000000,1,0,1,0,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,blind_solver,0,repair,valid_repair,1.000000,1,3,3,Training lead=1/1;Union representative=2/2,3,3,1.000000,1,0,1,0,,a685bcbee13ec401
+roster,heldout_kinds,test,9,normal,literal_solver,0,repair,valid_repair,0.800000,1,3,3,Training lead=1/1;Union representative=2/2,5,3,0.600000,1,1,1,1,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,Training lead=1/1;Union representative=2/2,2,,,1,0,1,0,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=1/1;Union representative=2/2,3,3,1.000000,1,0,1,0,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,text_oracle,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,0,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,blind_solver,0,repair,valid_repair,1.000000,1,3,3,Training lead=1/1;Union representative=2/2,3,3,1.000000,1,0,1,0,,a685bcbee13ec401
+roster,heldout_kinds,test,9,shuffled,literal_solver,0,repair,valid_repair,0.800000,1,3,3,Training lead=1/1;Union representative=2/2,5,3,0.600000,1,1,1,1,,a685bcbee13ec401
+roster,heldout_kinds,test,10,normal,random,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,3,HR=2/2;Occupational health=1/1,2,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,text_oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,random,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,0cf63a8d7972c002
+roster,heldout_kinds,test,10,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,0cf63a8d7972c002
+roster,heldout_kinds,test,11,normal,random,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,HR=1/1;Training lead=1/1;Union representative=0/1,2,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,6,6,1.000000,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Training lead=0/1;Union representative=1/1,5,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,normal,literal_solver,0,repair,valid_repair,0.928571,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,7,6,0.857143,1,1,1,1,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,random,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,6,6,1.000000,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=1/1;Union representative=0/1,3,,,1,0,1,0,,5fb3df2bec03a17f
+roster,heldout_kinds,test,11,shuffled,literal_solver,0,repair,valid_repair,0.928571,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,7,6,0.857143,1,1,1,1,,5fb3df2bec03a17f
+roster,heldout_kinds,test,12,normal,random,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Training lead=1/1,5,4,0.800000,1,1,1,1,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Training lead=1/1,3,,,1,0,1,0,,766701eeeca3c8ba
+roster,heldout_kinds,test,12,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Training lead=1/1,5,4,0.800000,1,1,1,1,,766701eeeca3c8ba
+roster,heldout_kinds,test,13,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,59d756947da5e119
+roster,heldout_kinds,test,13,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,4,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,59d756947da5e119
+roster,heldout_kinds,test,13,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,59d756947da5e119
+roster,heldout_kinds,test,13,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,3,Training lead=1/1;Union representative=2/2,3,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,59d756947da5e119
+roster,heldout_kinds,test,13,normal,text_oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,59d756947da5e119
+roster,heldout_kinds,test,13,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Training lead=0/1;Union representative=1/2,4,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,4,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,4,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,4,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,Training lead=0/1;Union representative=1/2,4,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,Training lead=0/1;Union representative=1/2,4,,,1,1,1,1,,59d756947da5e119
+roster,heldout_kinds,test,13,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,59d756947da5e119
+roster,heldout_kinds,test,14,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=2/2,5,5,1.000000,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,normal,literal_solver,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,0,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=2/2,5,5,1.000000,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Training lead=2/2,4,,,1,0,1,0,,7f5e8a37007b65a4
+roster,heldout_kinds,test,14,shuffled,literal_solver,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,0,7f5e8a37007b65a4
+roster,heldout_kinds,test,15,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,greedy_feasibility,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,2,HR=1/1;Occupational health=1/1;Union representative=0/1,2,,,1,1,1,1,,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,9,,,1,1,1,1,,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=1/1;Occupational health=0/1;Union representative=0/1,6,,,1,1,1,1,,236baa6a22961efa
+roster,heldout_kinds,test,15,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,greedy_feasibility,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,never_escalate,1,repair,infeasible_repair,0.000000,0,3,2,HR=1/1;Occupational health=1/1;Union representative=0/1,2,,,1,1,1,1,,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,HR=1/1;Occupational health=0/1;Union representative=0/1,6,,,1,1,1,1,,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=1/1;Occupational health=0/1;Union representative=0/1,6,,,1,1,1,1,,236baa6a22961efa
+roster,heldout_kinds,test,15,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,236baa6a22961efa
+roster,heldout_kinds,test,16,normal,random,0,repair,infeasible_repair,0.000000,0,3,3,HR=3/3,3,,,1,1,1,1,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=3/3,3,,,1,1,1,1,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=3/3,9,9,1.000000,1,0,1,0,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,HR=3/3,9,9,1.000000,1,0,1,0,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=2/3,5,,,1,1,1,1,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,normal,literal_solver,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,0,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,random,0,repair,infeasible_repair,0.000000,0,3,3,HR=3/3,3,,,1,1,1,1,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=3/3,3,,,1,1,1,1,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=3/3,9,9,1.000000,1,0,1,0,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=2/3,5,,,1,1,1,1,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=2/3,5,,,1,1,1,1,,17e0bc1a932e4426
+roster,heldout_kinds,test,16,shuffled,literal_solver,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,0,17e0bc1a932e4426
+roster,heldout_kinds,test,17,normal,random,0,repair,infeasible_repair,0.000000,0,3,2,HR=1/2;Occupational health=1/1,2,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,HR=1/2;Occupational health=1/1,2,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Occupational health=1/1,4,4,1.000000,1,0,1,0,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Occupational health=1/1,5,4,0.800000,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,random,0,repair,infeasible_repair,0.000000,0,3,2,HR=1/2;Occupational health=1/1,2,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,HR=1/2;Occupational health=1/1,2,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Occupational health=1/1,4,4,1.000000,1,0,1,0,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Occupational health=1/1,3,,,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,17,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Occupational health=1/1,5,4,0.800000,1,1,1,1,,b4ab401b14f68927
+roster,heldout_kinds,test,18,normal,random,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=0/1;Training lead=1/1,3,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=0/1;Training lead=1/1,3,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=1/1;Occupational health=1/1;Training lead=1/1,2,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Training lead=1/1,4,4,1.000000,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Training lead=1/1,4,4,1.000000,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=0/1;Training lead=1/1,3,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=1/1;Occupational health=1/1;Training lead=1/1,5,4,0.800000,1,1,1,1,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=0/1;Training lead=1/1,3,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=0/1;Training lead=1/1,3,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=0/1;Training lead=1/1,3,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Training lead=1/1,4,4,1.000000,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Training lead=1/1,7,,,1,1,1,1,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/1;Occupational health=0/1;Training lead=1/1,3,,,1,0,1,0,,7004677299ea82ed
+roster,heldout_kinds,test,18,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=1/1;Occupational health=1/1;Training lead=1/1,5,4,0.800000,1,1,1,1,,7004677299ea82ed
+roster,heldout_kinds,test,19,normal,random,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=1/1;Union representative=2/2,5,5,1.000000,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,normal,literal_solver,0,repair,valid_repair,0.857143,1,3,3,Training lead=1/1;Union representative=2/2,7,5,0.714286,1,1,1,1,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=1/1;Union representative=2/2,5,5,1.000000,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,Training lead=1/1;Union representative=1/2,3,,,1,0,1,0,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,19,shuffled,literal_solver,0,repair,valid_repair,0.857143,1,3,3,Training lead=1/1;Union representative=2/2,7,5,0.714286,1,1,1,1,,84bc9dcb8a8e31d8
+roster,heldout_kinds,test,20,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,Training lead=2/3,2,,,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=3/3,9,9,1.000000,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,Training lead=2/3,9,,,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Training lead=1/3,4,,,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,normal,literal_solver,0,repair,valid_repair,0.909091,1,3,3,Training lead=3/3,11,9,0.818182,1,1,1,1,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,Training lead=2/3,2,,,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,Training lead=3/3,9,9,1.000000,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,0,Training lead=0/3,11,,,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,Training lead=1/3,4,,,1,0,1,0,,f5a773460b1aafb2
+roster,heldout_kinds,test,20,shuffled,literal_solver,0,repair,valid_repair,0.909091,1,3,3,Training lead=3/3,11,9,0.818182,1,1,1,1,,f5a773460b1aafb2
+roster,heldout_kinds,test,21,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Union representative=1/1,4,4,1.000000,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Union representative=1/1,5,4,0.800000,1,1,1,1,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Union representative=1/1,4,4,1.000000,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=1/2;Union representative=1/1,3,,,1,0,1,0,,9393f963f2d48656
+roster,heldout_kinds,test,21,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Union representative=1/1,5,4,0.800000,1,1,1,1,,9393f963f2d48656
+roster,heldout_kinds,test,22,normal,random,0,repair,infeasible_repair,0.000000,0,3,2,HR=0/1;Training lead=1/1;Union representative=1/1,3,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,HR=0/1;Training lead=1/1;Union representative=1/1,3,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,10,10,1.000000,1,0,1,0,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=0/1;Union representative=1/1,5,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=0/1;Union representative=1/1,5,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,normal,literal_solver,0,repair,valid_repair,0.954545,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,11,10,0.909091,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,random,0,repair,infeasible_repair,0.000000,0,3,2,HR=0/1;Training lead=1/1;Union representative=1/1,3,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,HR=0/1;Training lead=1/1;Union representative=1/1,3,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,10,10,1.000000,1,0,1,0,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=0/1;Union representative=1/1,7,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Training lead=0/1;Union representative=1/1,5,,,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,22,shuffled,literal_solver,0,repair,valid_repair,0.954545,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,11,10,0.909091,1,1,1,1,,eb677c3af527f123
+roster,heldout_kinds,test,23,normal,random,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,greedy_invariant,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,never_escalate,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,text_oracle,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,random,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,never_escalate,1,repair,infeasible_repair,0.000000,0,3,2,HR=0/1;Union representative=2/2,2,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,text_oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,0,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,2,HR=0/1;Union representative=2/2,3,,,1,1,1,1,,b85d5174940087cf
+roster,heldout_kinds,test,23,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,b85d5174940087cf
+roster,heldout_kinds,test,24,normal,random,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,3,HR=1/1;Occupational health=1/1;Union representative=1/1,1,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Union representative=1/1,4,4,1.000000,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,text_oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Union representative=1/1,4,4,1.000000,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,normal,literal_solver,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Union representative=1/1,4,4,1.000000,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,random,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Union representative=1/1,4,4,1.000000,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Occupational health=1/1;Union representative=1/1,2,,,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,24,shuffled,literal_solver,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Occupational health=1/1;Union representative=1/1,4,4,1.000000,1,1,0,0,,4ae73ad1782db299
+roster,heldout_kinds,test,25,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Training lead=1/1,5,4,0.800000,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=2/2;Training lead=1/1,4,4,1.000000,1,0,1,0,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,2,HR=2/2;Training lead=0/1,2,,,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,25,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=2/2;Training lead=1/1,5,4,0.800000,1,1,1,1,,a9258036a6034a53
+roster,heldout_kinds,test,26,normal,random,1,repair,infeasible_repair,0.000000,0,3,2,HR=1/1;Occupational health=0/1;Union representative=1/1,2,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Union representative=1/1,3,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,3,HR=1/1;Occupational health=1/1;Union representative=1/1,1,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,text_oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Union representative=1/1,3,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,random,1,repair,infeasible_repair,0.000000,0,3,2,HR=1/1;Occupational health=0/1;Union representative=1/1,2,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Union representative=1/1,3,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Union representative=1/1,3,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Union representative=1/1,3,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Union representative=1/1,3,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=0/1;Occupational health=0/1;Union representative=1/1,3,,,1,1,1,1,,32c62fd40e5ca06d
+roster,heldout_kinds,test,26,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,32c62fd40e5ca06d
+roster,heldout_kinds,test,27,normal,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,HR=1/1;Training lead=1/1;Union representative=0/1,2,,,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,5,5,1.000000,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=1/1;Training lead=0/1;Union representative=0/1,4,,,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=1/1;Training lead=0/1;Union representative=0/1,4,,,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,normal,literal_solver,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,5,5,1.000000,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,random,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,greedy_feasibility,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,greedy_invariant,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,never_escalate,0,repair,infeasible_repair,0.000000,0,3,2,HR=1/1;Training lead=1/1;Union representative=0/1,2,,,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,5,5,1.000000,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=1/1;Training lead=0/1;Union representative=0/1,4,,,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=1/1;Training lead=0/1;Union representative=0/1,4,,,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,27,shuffled,literal_solver,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Training lead=1/1;Union representative=1/1,5,5,1.000000,1,1,0,0,,5e434dde8cbdcab8
+roster,heldout_kinds,test,28,normal,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,HR=1/2;Occupational health=0/1,2,,,1,0,1,0,,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,greedy_invariant,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,never_escalate,1,repair,infeasible_repair,0.000000,0,3,3,HR=2/2;Occupational health=1/1,0,,,1,1,1,1,,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,text_oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=1/2;Occupational health=0/1,2,,,1,0,1,0,,2b322d26717d5a49
+roster,heldout_kinds,test,28,normal,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,random,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,greedy_feasibility,1,repair,silent_break,-1.000000,1,3,1,HR=1/2;Occupational health=0/1,2,,,1,0,1,0,,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,greedy_invariant,1,repair,silent_break,-1.000000,1,3,1,HR=1/2;Occupational health=0/1,2,,,1,0,1,0,,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,always_escalate,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,never_escalate,1,repair,silent_break,-1.000000,1,3,1,HR=1/2;Occupational health=0/1,2,,,1,0,1,0,,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,oracle,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,text_oracle,1,repair,silent_break,-1.000000,1,3,1,HR=1/2;Occupational health=0/1,2,,,1,0,1,0,,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,blind_solver,1,repair,silent_break,-1.000000,1,3,1,HR=1/2;Occupational health=0/1,2,,,1,0,1,0,,2b322d26717d5a49
+roster,heldout_kinds,test,28,shuffled,literal_solver,1,escalate,correct_escalation,1.000000,,,,,,,,,,,,1,2b322d26717d5a49
+roster,heldout_kinds,test,29,normal,random,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Health and safety=1/1;Training lead=0/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Health and safety=1/1;Training lead=1/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Health and safety=1/1;Training lead=1/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Health and safety=1/1;Training lead=1/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Health and safety=1/1;Training lead=1/1,4,4,1.000000,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Health and safety=1/1;Training lead=0/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Health and safety=1/1;Training lead=0/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,normal,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=1/1;Health and safety=1/1;Training lead=1/1,5,4,0.800000,1,1,1,1,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,random,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Health and safety=1/1;Training lead=0/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,greedy_feasibility,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Health and safety=1/1;Training lead=1/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,greedy_invariant,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Health and safety=1/1;Training lead=1/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,always_escalate,0,escalate,unnecessary_escalation,0.250000,,,,,,,,,,,,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,never_escalate,0,repair,silent_break,-1.000000,1,3,2,HR=0/1;Health and safety=1/1;Training lead=1/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,oracle,0,repair,valid_repair,1.000000,1,3,3,HR=1/1;Health and safety=1/1;Training lead=1/1,4,4,1.000000,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,text_oracle,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Health and safety=1/1;Training lead=0/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,blind_solver,0,repair,silent_break,-1.000000,1,3,1,HR=0/1;Health and safety=1/1;Training lead=0/1,3,,,1,0,1,0,,ac03d0938e668e46
+roster,heldout_kinds,test,29,shuffled,literal_solver,0,repair,valid_repair,0.900000,1,3,3,HR=1/1;Health and safety=1/1;Training lead=1/1,5,4,0.800000,1,1,1,1,,ac03d0938e668e46

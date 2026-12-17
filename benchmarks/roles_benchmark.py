@@ -262,12 +262,39 @@ def summarise(rows: List[Dict[str, Any]], gens: List[Dict[str, Any]], meta: Dict
                    f"| {sum(1 for c in costs if c is None)} | {triv} | {proven}/{len(ts)} | "
                    f"{statistics.median(g['gen_seconds'] for g in gs):.2f} | "
                    f"{int(statistics.median(len(t['prompt']) for t in ts))} |")
+    out += ["", "## Commitment kinds", "",
+            "Commitments in force per kind, over all tasks of the cell, and how many of them are in a must-escalate "
+            "task's minimal conflicting core.", "",
+            "| family | setting | kind | in force | in a conflict core |", "|---|---|---|---|---|"]
+    for fam, st in cells:
+        kinds: Dict[str, List[int]] = {}
+        for g in by_cell.get((fam, st), []):
+            core = set(g["task"]["hidden"]["conflict_core"] or [])
+            for c in g["task"]["hidden"]["invariants"]:
+                k = kinds.setdefault(c["kind"], [0, 0])
+                k[0] += 1
+                k[1] += int(c["id"] in core)
+        for kind, (n, nc) in sorted(kinds.items()):
+            out.append(f"| {fam} | {st} | {kind} | {n} | {nc} |")
     if other:
         mine = {r["instance_sha256"] for r in rows}
         theirs = {r["instance_sha256"] for r in other}
         out += ["", f"Exact-hash overlap with the other split's committed instances ({len(theirs)} instances): "
                 f"{len(mine & theirs)}."]
     return "\n".join(out) + "\n"
+
+
+def machine() -> str:
+    """CPU model and logical core count (``platform.processor()`` is often empty on Linux)."""
+    model = platform.processor() or "cpu"
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                model = line.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    return f"{platform.machine()}, {model}, {os.cpu_count()} logical cores"
 
 
 def git_commit() -> str:
@@ -367,7 +394,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "CP-SAT workers": os.environ["OPSGYM_SOLVER_WORKERS"],
         "time limit per solve": f"{a.time_limit:g} s",
         "wall time": f"{elapsed:.0f} s with {a.jobs} processes",
-        "hardware": platform.machine() + ", " + (platform.processor() or "cpu"),
+        "hardware": machine(),
         "policies": f"baselines {', '.join(BASELINES)}; diagnostics {', '.join(DIAGNOSTICS)}",
     }
     (out / f"{name}.md").write_text(summarise(rows, gens, meta, other))
