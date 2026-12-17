@@ -146,7 +146,31 @@ files are under `benchmarks/results/roles/`.
 | 21 solvable tasks in roster hard (30 − 9 must-escalate); the note-reading greedy repairs none of them validly | `roles_v0_test.md` (Main table), `roles_v0_test_instances.csv` | R-test | 81e6490 | roles-run |
 | 3 of every 10 consecutive seeds are targeted to must-escalate (30% label mix); commitments biased 70% towards the disrupted days and jobs; binding probability 0.8; `n_invariants` 2 / 3 / 4, `n_decoys` 1 / 1 / 2 (easy / medium / hard), heldout at medium size | `src/opsgym/roles/core.py` (`label_target`), `src/opsgym/roles/jobshop.py` and `roster.py` (`presets`, `use_focus`) | n/a (definitions) | 23b43dd | n/a |
 | seven commitment kinds and two phrasing banks (A; B with 2019–2021 dates, sealed as `heldout`) | `src/opsgym/roles/notes.py` | n/a (definitions) | 23b43dd | n/a |
-| roles generation takes 0.13–2.8 s per task (README "What doesn't work yet"); 60 easy roles tasks would exceed a 30-minute run budget at ~15 prompt tokens/s | the median generation times are in `roles_v0_test.md` (Instances); the throughput row is under "Language-model floor" below; the budget is a choice, not a measurement | R-test | 81e6490 | roles-run |
+| roles generation takes 0.13–2.8 s per task (README "What doesn't work yet") | the median generation times are in `roles_v0_test.md` (Instances) | R-test | 81e6490 | roles-run |
+
+### Held-out generator variant and the roles language-model floor
+
+Commands: `R-hk` = `python benchmarks/roles_benchmark.py --split test --seeds 30 --settings heldout_kinds --jobs 4 --out-name roles_v0_test_heldout_kinds`
+(the variant's sealed run, at `03618f2`; its summary records the CPU). `L-roles` = with the
+server of [`docs/roles.md`](docs/roles.md#language-model-baselines) and
+`OPSGYM_ROLES_UNSEAL=1`: `python -m opsgym.baselines.llm --base-url http://127.0.0.1:18797/v1 --model qwen2.5-3b-instruct-q4_k_m --label qwen2.5-3b-instruct-q4_k_m.roles --families roles --difficulties easy --split test --seeds 30 --conditions normal,shuffled --max-tokens 512`
+(harness and tasks at `8eb4ff3`, recorded in the `.meta.json`). Hardware **LLM-i9-3b**: Intel
+Core i9-12950HX (24 threads), CPU only, shared (load average 30–40, including another
+job's llama-server); llama.cpp b13171 (commit `88405c1af`), 10 threads, one request at a
+time; Python 3.12.14, OR-Tools 9.15.6755.
+
+| claim | evidence | command | commit | hardware |
+|---|---|---|---|---|
+| `heldout_kinds`: four held-out kinds (`apart`, `min_days`, `order`, `release`), weights 3 vs 1, at least one in force per task, medium sizes, phrasing A, sealed for every seed | `src/opsgym/roles/{core,seal,jobshop,roster}.py`; `tests/test_roles_heldout_kinds.py` | n/a (definitions) | 8eb4ff3 | n/a |
+| variant baselines: random, greedy_feasibility, greedy_invariant, always_escalate, never_escalate, oracle, text_oracle, blind_solver rewards; headroom 0.39 (jobshop) and 0.53 (roster); README row (−0.87 / −0.87, 0.61 / 0.48) | `benchmarks/results/roles/roles_v0_test_heldout_kinds.md` (Main table, Headroom), `.csv` | R-hk | 03618f2 | roles-run (CPU recorded) |
+| text_oracle silently breaks a commitment on 15 (jobshop) and 18 (roster) of 30; 50 of 90 and 54 of 90 commitments in force are held-out kinds; 8 of 19 and 5 of 18 core commitments are; no roster core has `min_days` | `roles_v0_test_heldout_kinds.csv` (policy `text_oracle`), `.md` (Commitment kinds) | R-hk | 03618f2 | roles-run |
+| variant shuffled control: text readers lose 0.30–1.21, CIs exclude 0; non-readers and oracle unchanged | `roles_v0_test_heldout_kinds.md` (Negative control) | R-hk | 03618f2 | roles-run |
+| variant: 60 tasks, 9 of 30 must-escalate per family, all proven; 0 exact-hash overlap with dev | `roles_v0_test_heldout_kinds.md` (Instances, last line) | R-hk | 03618f2 | roles-run |
+| Qwen2.5-3B, `direct-v0`, sealed easy: escalated on 60/60 (and 60/60 shuffled); reward 0.475 ± 0.131 per family, equal to always_escalate; LLM − greedy_invariant −0.314 ± 0.137 (jobshop), −0.100 ± 0.097 (roster); precision 9/30, recall 9/9; cited conflict valid 4/30 and 2/30; 0 truncated | `benchmarks/results/llm/qwen2.5-3b-instruct-q4_k_m.roles.{md,csv,jsonl,meta.json}` | L-roles | 8eb4ff3 | LLM-i9-3b |
+| shuffled control for the 3B model: 0 of 60 rewards and actions change | `qwen2.5-3b-instruct-q4_k_m.roles.md` (Negative control) | L-roles | 8eb4ff3 | LLM-i9-3b |
+| 120 requests took 36 min (2,187 s) | `qwen2.5-3b-instruct-q4_k_m.roles.meta.json` (wall time) | L-roles | 8eb4ff3 | LLM-i9-3b |
+| diagnosis: every reply parses; on dev seeds the escalation reasons cite commitments the current plan breaks | the stored replies (`.jsonl`, sealed) and a 12-reply dev-seed smoke run (not committed) | L-roles; dev smoke | 8eb4ff3 | LLM-i9-3b |
+| model pin: revision `7dabda4d13d513e3e842b20f0d435c732f172cbe`, sha256 `626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d`, 2,104,932,768 bytes | `.meta.json`; `https://huggingface.co/api/models/Qwen/Qwen2.5-3B-Instruct-GGUF` (`sha`, latest commit 2024-09-20) and `.../tree/main` (`lfs.oid`, `size`), read 2026-12-17; local `sha256sum` | `curl -s https://huggingface.co/api/models/Qwen/Qwen2.5-3B-Instruct-GGUF` | — | — |
 
 ## Continual-learning streams (README streams section, docs/streams.md)
 

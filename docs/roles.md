@@ -315,6 +315,47 @@ minimal change and costly-decoy handling for every policy are in
 [`roles_v0_test.md`](../benchmarks/results/roles/roles_v0_test.md). Exact-hash overlap
 between the 240 sealed instances and the 180 dev instances: 0.
 
+### Language-model baselines
+
+The harness (`python -m opsgym.baselines.llm --families roles`) sends the task prompt
+with a fixed template and scores the reply with `opsgym.roles.verify`. With
+`--conditions normal,shuffled` it also sends every task with the next seed's notes
+(cyclic), the same donor rule as the benchmark above; only the prompt changes, so a model
+that reads the notes should get worse. Every sub-score is reported with a 95% interval.
+
+| | |
+|---|---|
+| model | Qwen2.5-3B-Instruct, `qwen2.5-3b-instruct-q4_k_m.gguf` (Q4_K_M) from `Qwen/Qwen2.5-3B-Instruct-GGUF`, revision `7dabda4d13d513e3e842b20f0d435c732f172cbe`, sha256 `626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d` (2,104,932,768 bytes) |
+| runtime | llama.cpp `llama-server` b13171 (commit `88405c1af`), official `ubuntu-x64` CPU binaries, `-t 10 -tb 10 -c 8192 --parallel 1 --no-webui --seed 0`, prompt cache on (the default), one request at a time; Intel i9-12950HX shared with other jobs (load average 30–40) |
+| prompt | template `direct-v0` (sha256 prefix `55485fee68c1`), the same as the base-family floor in [`baselines.md`](baselines.md#language-model-baselines): answer only, no reasoning |
+| decoding | temperature 0, top_p 1, seed 0, at most 512 new tokens (none truncated) |
+| tasks | sealed test seeds 0–29, easy, both families, conditions normal and shuffled: 120 requests, 36 min |
+
+Receipts: [`qwen2.5-3b-instruct-q4_k_m.roles.md`](../benchmarks/results/llm/qwen2.5-3b-instruct-q4_k_m.roles.md)
+(summary), [`.csv`](../benchmarks/results/llm/qwen2.5-3b-instruct-q4_k_m.roles.csv) (one row
+per task and condition), [`.jsonl`](../benchmarks/results/llm/qwen2.5-3b-instruct-q4_k_m.roles.jsonl)
+(every reply), [`.meta.json`](../benchmarks/results/llm/qwen2.5-3b-instruct-q4_k_m.roles.meta.json).
+
+| family (easy) | LLM reward | escalated | shuffled − normal | always_escalate | best baseline | LLM − best baseline | oracle |
+|---|---|---|---|---|---|---|---|
+| jobshop | 0.475 ± 0.131 | 30/30 | 0.000 ± 0.000 (0 changed) | 0.475 ± 0.131 | 0.789 ± 0.124 (greedy_invariant) | −0.314 ± 0.137 | 1.000 |
+| roster | 0.475 ± 0.131 | 30/30 | 0.000 ± 0.000 (0 changed) | 0.475 ± 0.131 | 0.575 ± 0.141 (greedy_invariant) | −0.100 ± 0.097 | 1.000 |
+
+- **A negative result.** The model escalated on every task, in both conditions, so its
+  reward equals the always-escalate baseline on every seed. Escalation recall is 9/9 and
+  precision 9/30 per family; the notes it cites are a proven conflict on 4 of 30
+  (jobshop) and 2 of 30 (roster) escalations. It never submitted a repair, so
+  feasibility, commitments kept and minimal change are undefined.
+- **The shuffled control is uninformative here.** With another task's notes, 0 of 60
+  rewards and 0 of 60 actions change. That is consistent with a model that ignores the
+  notes, but a model that always escalates cannot show either way.
+- **Diagnosis (dev seeds only).** Every reply parses as a well-formed escalation, so this
+  is not a format failure. On dev seeds 10,000–10,001 the reasons cite commitments that
+  the *current* plan breaks ("The current plan breaks commitments N2 and N3"). Every
+  roles task's current plan is broken by construction, so the model mistakes "the plan
+  must change" for "no plan exists". The answer-only template gives it no room to try a
+  repair.
+
 ## Sealed evaluation
 
 [`opsgym.roles.seal`](../src/opsgym/roles/seal.py):
@@ -387,8 +428,9 @@ commitments).
 | LLM harness | `python -m opsgym.baselines.llm --families roles --split dev ...`; replies may escalate; the summary reports outcomes and escalation precision and recall |
 | benchmark | `python benchmarks/roles_benchmark.py --split dev --seeds 30 --jobs 8` (development); `--split test` is the sealed final run |
 
-All non-Gymnasium adapters are experimental: tested against the real libraries, but no
-model has been trained or evaluated on the roles line yet.
+All non-Gymnasium adapters are experimental: tested against the real libraries. No
+model has been trained on the roles line; the only model evaluated is the small floor in
+[Language-model baselines](#language-model-baselines).
 
 ## What is and is not measured
 

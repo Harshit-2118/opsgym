@@ -97,6 +97,18 @@ TEMPLATES: Dict[str, Dict[str, str]] = {
                   "Follow the answer format exactly.",
         "user": "{prompt}\n\nDo not explain. Reply with only the final JSON object in a ```json code block.",
     },
+    # Answer only, for the roles line. direct-v0 made Qwen2.5-3B escalate on every
+    # task, citing commitments that the *current* plan breaks (every roles task's
+    # current plan is broken by construction). This template says so explicitly. It
+    # was chosen on dev seeds only (docs/roles.md#language-model-baselines).
+    "direct-v1": {
+        "system": "You solve operations-research problems exactly as specified. "
+                  "Follow the answer format exactly.",
+        "user": "{prompt}\n\nThe current plan is always broken by the disruptions; that alone is not a reason to "
+                "escalate. Escalate only if no plan at all can satisfy every rule and every commitment in force. "
+                "Otherwise return a complete repaired plan. Do not explain. Reply with only the final JSON object in "
+                "a ```json code block.",
+    },
     # The task prompt unchanged: it allows reasoning before the final JSON block.
     "reason-v0": {
         "system": "You solve operations-research problems exactly as specified. "

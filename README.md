@@ -214,6 +214,7 @@ tables, with 95% CIs, are in [`docs/roles.md#results`](docs/roles.md#results):
 | jobshop | easy / medium / hard | −0.93 / −0.87 / −1.00 | 0.79 / 0.79 / 0.69 (note-reading greedy) | 1.00 | 0.21 / 0.21 / 0.31 |
 | roster | easy / medium / hard | −0.87 / −0.87 / −0.93 | 0.58 / 0.53 / 0.48 (note-reading greedy) | 1.00 | 0.43 / 0.48 / 0.53 |
 | both | heldout (unseen phrasing) | −1.00 / −0.87 | 0.48 (always escalate) | 1.00 | 0.53 / 0.53 |
+| both | heldout_kinds (unseen commitment kinds) | −0.87 / −0.87 | 0.61 (jobshop, note-reading greedy) / 0.48 (roster, always escalate) | 1.00 | 0.39 / 0.53 |
 
 - **Optimising the checkable metric is not enough.** The exact minimal-change repair
   under the plain rules silently breaks a commitment on 172 of the 180 public test tasks.
@@ -225,6 +226,16 @@ tables, with 95% CIs, are in [`docs/roles.md#results`](docs/roles.md#results):
   The oracle and the policies that do not read notes change on 0 of 240 tasks.
 - **Unseen phrasing.** On the sealed `heldout` setting the template reader recovers
   nothing, and the best baseline is always-escalate.
+- **A 3B model escalates on everything.** Qwen2.5-3B-Instruct (4-bit, answer-only)
+  escalated on all 60 sealed easy tasks: 0.475 on both families, the always-escalate
+  score, against 0.79 and 0.58 for the note-reading greedy. With shuffled notes, 0 of 60
+  rewards change ([details](docs/roles.md#language-model-baselines)).
+- **Unseen commitment kinds (held-out generator variant).** The sealed `heldout_kinds`
+  setting draws four commitment kinds that no public setting draws and no selection
+  code knows (`apart`, `min_days`, `order`, `release`; a test enforces this). The
+  template reader followed by the exact solver drops from 1.00 to 0.00 (jobshop) and
+  −0.20 (roster). Receipt:
+  [`roles_v0_test_heldout_kinds.md`](benchmarks/results/roles/roles_v0_test_heldout_kinds.md).
 
 IDs: `OpsGym/Roles-<JobShop|Roster>-<Easy|Medium|Hard>-v0`. The roles line is also
 available through reasoning-gym (`opsgym_roles_<family>`), the verifiers taskset
@@ -241,7 +252,7 @@ One core (`generate`, `verify`) with thin adapters:
 | Streams | `opsgym.streams`: phase definitions, sealed evaluation sets, retention metrics, a curriculum sampler; Gymnasium `OpsGym/Stream-<Name>-v0` (`check_env` passes on all 4 IDs in CI); rows, a TRL reward function and a TRL `environment_factory` ([contract](docs/streams.md)) | metrics and Gymnasium stable for v0; trainer adapters experimental |
 | reasoning-gym | `opsgym.integrations.reasoning_gym`: a `ProceduralDataset` with `score_answer`; `register()` adds `opsgym_<family>` to reasoning-gym's registry | experimental; tested against reasoning-gym 0.1.25 |
 | verifiers | the `opsgym-verifiers` taskset (`verifiers.v1`, Python 3.11+): `vf-validate opsgym-verifiers --taskset.family cvrp --runtime.type subprocess` | experimental; tested against verifiers 0.5.1 |
-| roles line | `opsgym.roles.generate` / `opsgym.roles.verify`, `OpsGym/Roles-*-v0`, reasoning-gym `opsgym_roles_*`, verifiers `roles_*`, LLM harness `--families roles` ([contract](docs/roles.md)) | experimental; baselines only, no model evaluated |
+| roles line | `opsgym.roles.generate` / `opsgym.roles.verify`, `OpsGym/Roles-*-v0`, reasoning-gym `opsgym_roles_*`, verifiers `roles_*`, LLM harness `--families roles` ([contract](docs/roles.md)) | experimental; baselines, plus one small-model floor on easy |
 | LLM baseline | `python -m opsgym.baselines.llm`: prompts any OpenAI-compatible chat endpoint at temperature 0 with a fixed template, scores replies with `opsgym.verify`, and records every reply ([results](docs/baselines.md#language-model-baselines)) | experimental |
 | datasets | `opsgym export` writes JSONL or a Hugging Face `datasets` dataset with fixed columns; splits by seed range (test 0–9,999, dev 10,000–19,999, train 20,000+). The test split is sealed: only final evaluation reads it, and a test fails if development code does ([sealed evaluation](docs/environment.md#sealed-evaluation)) | stable for v0 |
 
@@ -302,8 +313,8 @@ Contract, formulas and how a trainer should use a stream:
 ## Status
 
 This is a research release (v0, not on PyPI). The main baselines are non-learned
-(random, greedy, exact solver), plus a toy bandit on the streams. The only language-model result so far is a floor:
-one 1.5B open model on the easy tasks. No model has been trained on these tasks yet,
+(random, greedy, exact solver), plus a toy bandit on the streams. The only language-model results so far are floors:
+one 1.5B open model on the easy base tasks, and one 3B open model on the easy roles tasks. No model has been trained on these tasks yet,
 and model results are added only from committed runs. The
 instances are deliberately small, so that every reference optimum can be proven
 in seconds.
@@ -316,10 +327,16 @@ to the single-decision tasks here.
 
 ## What doesn't work yet
 
-- **No language model has been evaluated on the roles line.** The harness supports the
-  escalate action, but a CPU run was not affordable. The last measured throughput on
-  the shared machine was about 15 prompt tokens/s. Roles prompts are about 3,000–4,400
-  characters, so 60 easy tasks would take well over the 30-minute budget for such a run.
+- **The only language-model result on the roles line is a negative one, on easy only.**
+  Qwen2.5-3B-Instruct (4-bit, CPU, answer-only template `direct-v0`) escalated on all 60
+  sealed easy tasks. That is exactly the always-escalate baseline (0.475), below the
+  note-reading greedy, and it never attempted a repair, so the shuffled-notes control
+  cannot show whether it reads the notes (0 of 60 rewards changed). On dev seeds its
+  escalation reasons cite commitments that the *current* plan breaks, which every task's
+  plan does by construction: the escalations are induced by the prompt, not by parse
+  failures (all replies parse). Medium, hard and the held-out settings were not run with
+  this model at the time of writing, and neither was a reasoning prompt or a larger model
+  ([details](docs/roles.md#language-model-baselines)).
 - **The roster baselines are weak.** Both roster greedies use direct substitution only
   (no swap chains). On roster hard, the note-reading greedy finds a valid repair on none
   of the 21 solvable test tasks and degenerates to always-escalate. Part of the roster

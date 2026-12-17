@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5-3b-instruct-q4_k_m",
+  "template": "direct-v0 (sha256 55485fee68c1, text in src/opsgym/baselines/llm.py)",
+  "decoding": "temperature 0, top_p 1, max_tokens 512, seed 0",
+  "tasks": "families roles_jobshop,roles_roster; difficulties easy; test-split seeds 0..29; conditions normal,shuffled",
+  "opsgym": "0.1.0 (commit 8eb4ff3)",
+  "python": "3.12.14",
+  "ortools": "9.15.6755",
+  "reference": "CP-SAT / exact DP, 60 s limit, 1 CP-SAT worker",
+  "model file": "qwen2.5-3b-instruct-q4_k_m.gguf, Qwen/Qwen2.5-3B-Instruct-GGUF revision 7dabda4d13d513e3e842b20f0d435c732f172cbe, sha256 626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d (2,104,932,768 bytes)",
+  "runtime": "llama.cpp llama-server build b13171 (commit 88405c1af), official ubuntu-x64 CPU binaries; -t 10 -tb 10 -c 8192 --parallel 1 --no-webui --seed 0; prompt cache on (default); one request at a time",
+  "hardware": "Intel Core i9-12950HX (24 threads), CPU only, shared with another job running its own llama-server (10 threads)",
+  "unseal": "OPSGYM_ROLES_UNSEAL=1 (evaluation harness; docs/roles.md#sealed-evaluation)",
+  "wall time (this invocation)": "2187 s"
+}

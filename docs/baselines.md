@@ -198,6 +198,11 @@ What the numbers say:
   rank models of this size. It does confirm that the verifiers give no reward to
   well-formed JSON that looks plausible but is wrong.
 
+**Roles line.** The same harness also runs the roles tasks, with a shuffled-notes
+control. Qwen2.5-3B-Instruct (Q4_K_M, `direct-v0`) escalated on all 60 sealed easy roles
+tasks, which is exactly the always-escalate baseline; see
+[`roles.md`](roles.md#language-model-baselines).
+
 **Reasoning diagnostic (10 tasks, not a baseline).** The `reason-v0` template sends
 the task prompt unchanged. That prompt allows reasoning before the final JSON block.
 We ran it on `knapsack` easy, seeds 0–9, with at most 1024 new tokens. Seven of the 10
