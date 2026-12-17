@@ -1,0 +1,48 @@
+# The GRPO training recipe for opsgym (docs/training.md). A separate uv project, so
+# that the opsgym package and its CI stay free of torch. Every version is locked in
+# uv.lock; install with exactly one accelerator extra:
+#
+#   uv sync --locked --extra cu128   # any Linux box with an NVIDIA driver >= 570 (CUDA 12.8)
+#   uv sync --locked --extra cpu     # CPU only (the smoke test)
+[project]
+name = "opsgym-train"
+version = "0.1.0"
+description = "GRPO recipe and checkpoint evaluation for opsgym roles tasks (TRL GRPOTrainer)."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "opsgym[hf]",
+  "trl==1.20.0",
+  "transformers==5.27.1",
+  "accelerate==1.16.0",
+  "peft==0.22.0",
+  "datasets==5.2.0",
+]
+
+[project.optional-dependencies]
+cpu = ["torch==2.11.0"]
+cu128 = ["torch==2.11.0"]
+
+[tool.uv]
+package = false
+# Training runs on Linux (x86_64 or aarch64); the lock covers only that.
+environments = ["sys_platform == 'linux'"]
+conflicts = [[{ extra = "cpu" }, { extra = "cu128" }]]
+# Without an extra, torch would float to the newest PyPI build; pin it to the same release.
+constraint-dependencies = ["torch==2.11.0"]
+
+[tool.uv.sources]
+opsgym = { path = "..", editable = true }
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu128", extra = "cu128" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

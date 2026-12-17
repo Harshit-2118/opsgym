@@ -1,0 +1,62 @@
+# CPU SMOKE TEST of the recipe's plumbing (docs/training.md#cpu-smoke-test).
+# Not a result: a handful of steps on a 0.5B model, to show that the pool, the
+# reward, both samplers, the trainer, checkpointing and the evaluation run end to end.
+#
+#   uv sync --locked --extra cpu
+#   uv run python grpo.py --config configs/smoke_cpu_qwen2.5-0.5b.toml --arm uniform
+
+[run]
+name = "smoke-cpu-qwen2.5-0.5b"
+seed = 0
+output_dir = "runs/{name}-{arm}"
+smoke = true
+
+[model]
+id = "Qwen/Qwen2.5-0.5B-Instruct"
+revision = "7ae557604adf67be50417f59c2c2f167def9a775"
+dtype = "float32"
+
+[lora]
+enabled = false
+r = 8
+alpha = 16
+dropout = 0.0
+target_modules = "all-linear"
+
+[data]
+families = ["jobshop", "roster"]
+settings = ["easy", "medium"]
+split = "train"
+seed_offset = 0
+pool_per_cell = 4
+template = "direct-v0"
+time_limit = 60.0
+jobs = 4
+
+[sampler]
+arm = "uniform"
+pass_threshold = 0.5
+ema = 0.05
+
+[grpo]
+max_steps = 4
+learning_rate = 1.0e-6
+beta = 0.04
+loss_type = "grpo"
+scale_rewards = "group"
+num_generations = 4
+per_device_train_batch_size = 4
+gradient_accumulation_steps = 2    # 8 completions = 2 prompts x 4 per optimizer step
+max_completion_length = 128
+temperature = 1.0
+save_steps = 2
+save_total_limit = 1
+
+[eval]
+split = "test"
+seeds = 5
+settings = ["easy", "medium", "heldout_kinds"]
+conditions = ["normal", "shuffled"]
+template = "direct-v0"
+max_new_tokens = 256
+batch_size = 8

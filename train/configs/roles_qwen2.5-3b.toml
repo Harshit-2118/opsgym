@@ -1,0 +1,81 @@
+# The pre-registered GRPO run on the roles line (docs/training.md). Written before
+# any real run; change it only with a new file name, never in place after a run.
+#
+#   uv run python grpo.py --config configs/roles_qwen2.5-3b.toml --arm uniform      # arm (a)
+#   uv run python grpo.py --config configs/roles_qwen2.5-3b.toml --arm prioritized  # arm (b)
+
+[run]
+name = "roles-qwen2.5-3b"
+seed = 0
+output_dir = "runs/{name}-{arm}"
+
+[model]
+id = "Qwen/Qwen2.5-3B-Instruct"
+revision = "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+dtype = "auto"            # bfloat16 on a GPU that supports it, float32 otherwise
+
+[lora]
+# Off for the reference run (full fine-tuning on one 80 GB GPU). On a 24-48 GB GPU
+# use --lora on; that is a different run and must be labelled as such.
+enabled = false
+r = 16
+alpha = 32
+dropout = 0.05
+target_modules = "all-linear"
+
+[data]
+families = ["jobshop", "roster"]
+settings = ["easy", "medium"]      # public settings only; the seal check refuses anything else
+split = "train"                    # seeds 20,000+; dev is for selection, test is sealed
+seed_offset = 0
+pool_per_cell = 1000               # 4 cells x 1,000 = 4,000 training tasks
+template = "direct-v0"             # the template of the 3B floor (answer only)
+time_limit = 60.0                  # CP-SAT limit per reference solve (s)
+jobs = 0                           # processes for pool generation; 0 = all cores but one
+
+[sampler]
+# arm = "uniform" (a) or "prioritized" (b); set with --arm.
+arm = "uniform"
+# PrioritizedConfig (opsgym.streams.sampler); ignored by the uniform arm.
+pass_threshold = 0.5               # a pass = valid repair or correct escalation (reward > 0.5)
+ema = 0.05                         # per completion (8 per prompt)
+low_cut = 0.3333333333333333
+high_cut = 0.6666666666666666
+staleness_boost = 1.0
+staleness_horizon = 50             # prompts
+uncertainty_boost = 1.0
+floor = 0.1
+
+[grpo]
+# Passed to trl.GRPOConfig unchanged.
+max_steps = 400
+learning_rate = 1.0e-6
+lr_scheduler_type = "constant_with_warmup"
+warmup_steps = 10
+beta = 0.04                        # KL to the reference model, as in Shao et al. (2024)
+loss_type = "grpo"                 # the original GRPO objective (sequence-mean token loss)
+scale_rewards = "group"
+epsilon = 0.2
+num_iterations = 1
+num_generations = 8                # group size G
+per_device_train_batch_size = 16   # completions per micro-batch
+gradient_accumulation_steps = 8    # 16 x 8 = 128 completions = 16 prompts x 8 per optimizer step
+max_completion_length = 512        # as the floor's max_tokens
+temperature = 1.0
+top_p = 1.0
+max_grad_norm = 1.0
+gradient_checkpointing = true
+save_steps = 100
+save_total_limit = 5
+log_completions = false
+
+[eval]
+# Final evaluation (eval_checkpoint.py): sealed test seeds 0-29, the public cells
+# trained on plus the held-out generator variant, normal and shuffled notes.
+split = "test"
+seeds = 30
+settings = ["easy", "medium", "heldout_kinds"]
+conditions = ["normal", "shuffled"]
+template = "direct-v0"
+max_new_tokens = 512
+batch_size = 16

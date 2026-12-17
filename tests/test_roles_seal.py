@@ -5,7 +5,8 @@
 * The generator and the selection code (the dev path of the benchmark, which was
   used to choose the presets and the label mix, and every adapter's default) do
   not touch a sealed task: a tripwire records every sealed request.
-* Only the final benchmark may call ``unseal`` or set the unseal variable: a
+* Only the final benchmark (and the final evaluation of a trained checkpoint,
+  ``train/eval_checkpoint.py``) may call ``unseal`` or set the unseal variable: a
   scan of every tracked Python file fails on any other call site.
 """
 
@@ -20,8 +21,10 @@ from opsgym import roles
 from opsgym.roles import seal
 
 ROOT = Path(__file__).resolve().parents[1]
-#: Files allowed to unseal: the seal itself and the final benchmark.
-ALLOWED = {"src/opsgym/roles/seal.py", "benchmarks/roles_benchmark.py"}
+#: Files allowed to unseal: the seal itself, the final benchmark and the final
+#: evaluation of a trained checkpoint (the training code itself may not: see
+#: tests/test_train_seal.py).
+ALLOWED = {"src/opsgym/roles/seal.py", "benchmarks/roles_benchmark.py", "train/eval_checkpoint.py"}
 
 
 def test_sealed_tasks_are_refused(monkeypatch):
