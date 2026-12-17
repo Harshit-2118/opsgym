@@ -342,6 +342,12 @@ to the single-decision tasks here.
   failures (all replies parse). Medium, hard and the held-out settings were not run with
   this model at the time of writing, and neither was a reasoning prompt or a larger model
   ([details](docs/roles.md#language-model-baselines)).
+- **Committed roles rows reproduce exactly on Linux only.** When several repairs tie at
+  the optimum, CP-SAT (one worker, seed 0) can return a different one on Windows than
+  on Linux. Rewards of the exact policies are unaffected; rewards of policies that
+  solve under the wrong commitments (blind solver, shuffled notes) can flip between
+  `silent_break` and `valid_repair` on such ties (2 of 216 dev rows on Windows). CI
+  checks the committed rows on Linux and runs the test suite on macOS and Windows.
 - **The roster baselines are weak.** Both roster greedies use direct substitution only
   (no swap chains). On roster hard, the note-reading greedy finds a valid repair on none
   of the 21 solvable test tasks and degenerates to always-escalate. Part of the roster

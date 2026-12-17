@@ -58,6 +58,11 @@ jobs:
       - name: Benchmark smoke (reproduces the committed baseline rows for seeds 0-1)
         run: python benchmarks/benchmark.py --seeds 2 --jobs 2 --check-committed
       - name: Roles benchmark smoke (reproduces the committed dev rows for seeds 10000-10001)
+        # Linux only: when several repairs tie at the optimum, CP-SAT (one worker,
+        # seed 0) can return a different one on macOS/Windows. That changes the
+        # reward only for policies that solve under the wrong commitments (blind,
+        # shuffled notes). The committed rows were produced on Linux.
+        if: runner.os == 'Linux'
         run: python benchmarks/roles_benchmark.py --split dev --seeds 2 --jobs 2 --check-committed
       - name: Streams benchmark smoke (reproduces the committed R and metric rows for stream seed 0)
         run: python benchmarks/streams_benchmark.py --seeds 1 --streams Recurring,ConstraintDrift --jobs 2 --check-committed
