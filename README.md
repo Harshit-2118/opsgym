@@ -315,7 +315,9 @@ Contract, formulas and how a trainer should use a stream:
 This is a research release (v0, not on PyPI). The main baselines are non-learned
 (random, greedy, exact solver), plus a toy bandit on the streams. The only language-model results so far are floors:
 one 1.5B open model on the easy base tasks, and one 3B open model on the easy roles tasks. No model has been trained on these tasks yet,
-and model results are added only from committed runs. The
+and model results are added only from committed runs. A GRPO training recipe for the roles line is ready to run on any
+CUDA machine with one command, with its hypotheses and analysis plan registered in advance
+([`docs/training.md`](docs/training.md)); so far it has run only as a CPU smoke test. The
 instances are deliberately small, so that every reference optimum can be proven
 in seconds.
 
@@ -357,6 +359,9 @@ to the single-decision tasks here.
 - **Roles sizes differ from the base families.** Hard `roles/jobshop` is 6 × 6, not the
   base 8 × 6, because the minimal-deviation objective is slow to prove. The `heldout`
   setting exists at medium size only.
+- **No model has been trained yet.** The GRPO recipe in [`train/`](train)
+  ([`docs/training.md`](docs/training.md)) has run only as a CPU smoke test of its
+  plumbing (a 0.5B model, a few steps); its GPU path and its cost estimate are untested.
 - **No model has been trained on a stream.** The only learning result on the
   streams is a toy bandit, and the curriculum sampler showed no reliable advantage
   over uniform replay with it.
@@ -405,8 +410,9 @@ to the single-decision tasks here.
 |---|---|
 | [`src/opsgym/`](src/opsgym) | the package: `api.py` (`generate`, `verify`), `families/` (generators, checkers, exact references, greedy and random baselines), `envs.py` (Gymnasium), `splits.py` (seed table and the test-split seal), `roles/`, `streams/`, `integrations/` (reasoning-gym), `baselines/llm.py` (language-model harness), `export.py`, `cli.py` |
 | [`src/opsgym_verifiers/`](src/opsgym_verifiers) | the `opsgym-verifiers` taskset for the verifiers library |
+| [`train/`](train) | the GRPO recipe (a separate, locked uv project): `recipe.py`, `grpo.py`, `eval_checkpoint.py`, `run.sh`, `configs/` ([`docs/training.md`](docs/training.md)) |
 | [`benchmarks/`](benchmarks) | `benchmark.py`, `roles_benchmark.py`, `streams_benchmark.py`; their committed outputs are in `benchmarks/results/` (`baselines_v0.*`, `llm/`, `roles/`, `streams/`) |
-| [`docs/`](docs) | the contracts: [`tasks.md`](docs/tasks.md), [`environment.md`](docs/environment.md), [`baselines.md`](docs/baselines.md), [`roles.md`](docs/roles.md), [`streams.md`](docs/streams.md) |
+| [`docs/`](docs) | the contracts: [`tasks.md`](docs/tasks.md), [`environment.md`](docs/environment.md), [`baselines.md`](docs/baselines.md), [`roles.md`](docs/roles.md), [`streams.md`](docs/streams.md); the training recipe: [`training.md`](docs/training.md) |
 | [`examples/`](examples) | `python/quickstart.py`, which CI runs and checks against this README |
 | [`tests/`](tests) | pytest suite: verifiers, generators, every Gymnasium ID, seals, integrations |
 | [`requirements/`](requirements) | `ci-constraints.txt`, the locked dependency versions CI installs with |

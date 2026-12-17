@@ -1,0 +1,15 @@
+{
+  "label": "smoke-cpu-qwen2.5-0.5b-uniform  (SMOKE TEST: plumbing only, not a result)",
+  "model": "runs/smoke-cpu-qwen2.5-0.5b-uniform/final (trained: {'base_model': 'Qwen/Qwen2.5-0.5B-Instruct', 'base_revision': '7ae557604adf67be50417f59c2c2f167def9a775', 'lora': False, 'arm': 'uniform', 'config_sha256': 'f3564286e590'})",
+  "template": "direct-v0 (sha256 55485fee68c1, text in src/opsgym/baselines/llm.py)",
+  "decoding": "greedy (do_sample=False), max_new_tokens 128, batch 8, left padding, dtype float32, device cpu",
+  "tasks": "families roles_jobshop,roles_roster; settings easy,medium,heldout_kinds; test-split seeds 0..4; conditions normal,shuffled",
+  "config": "smoke_cpu_qwen2.5-0.5b.toml (sha256 f3564286e590)",
+  "opsgym": "0.1.0 (commit e733fde)",
+  "python": "3.12.14",
+  "torch": "2.11.0+cpu",
+  "transformers": "5.27.1",
+  "ortools": "9.15.6755",
+  "machine": "x86_64, CPU only, 24 logical CPUs, torch threads 16, load average at end 26/27/32",
+  "timings": "model load 3 s, task generation 5 s, generation and scoring 284 s"
+}

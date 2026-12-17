@@ -2,7 +2,7 @@
 
 Every number in [`README.md`](README.md) and in `docs/` ([`tasks.md`](docs/tasks.md),
 [`environment.md`](docs/environment.md), [`baselines.md`](docs/baselines.md),
-[`roles.md`](docs/roles.md), [`streams.md`](docs/streams.md)) has a row here: the
+[`roles.md`](docs/roles.md), [`streams.md`](docs/streams.md), [`training.md`](docs/training.md)) has a row here: the
 claim, the file that proves it, the command that produced the file, the commit the
 command ran at, and the hardware. Several numbers in one sentence or one table share
 a row. Version numbers of opsgym itself (v0, 0.1.0), citation years and the dates in
@@ -194,3 +194,23 @@ All stream numbers come from one run of the code at `8304306` (recorded in `stre
 | toy bandit settings: α 0.1, ε 0.2, 150 steps per phase, pool of 32 training seeds, arms random / greedy / `sample32` (best of 32 random constructions) | `src/opsgym/streams/baselines.py` (`HeuristicBandit`, `run_learner`); recorded in `streams_v0.md` header | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | streams-run |
 | time-to-decay takes values 1–4 and is censored at the end of a four-phase stream | `src/opsgym/streams/metrics.py`; per-seed values in `streams_metrics_v0.csv` | `python benchmarks/streams_benchmark.py --seeds 30 --jobs 8` | `8304306` | streams-run |
 | TRL reward function and `environment_factory` follow TRL 1.20's documented contract (no TRL run) | `src/opsgym/streams/llm.py`, `tests/test_streams_llm.py` (TRL not installed in CI) | `python -m pytest -q tests/test_streams_llm.py` | CI on main | CI |
+
+## Training recipe (README "Status" and "What doesn't work yet", docs/training.md)
+
+No training result exists. The rows below are the recipe's definitions, the CPU smoke
+test of its plumbing (labelled as such in every receipt) and an arithmetic estimate.
+Command `T-smoke` = `OPSGYM_TORCH=cpu bash train/run.sh configs/smoke_cpu_qwen2.5-0.5b.toml`,
+run once at `e733fde` (its step-0 evaluation started at `d36989f`; `train/eval_checkpoint.py`
+is identical at both) on hardware **smoke-i9**: Intel i9-12950HX, 24 threads, 62 GB, CPU
+only, shared (load average 24–40, recorded per step in the training logs).
+
+| claim | evidence | command | commit | hardware |
+|---|---|---|---|---|
+| the pre-registered config: Qwen2.5-3B-Instruct at `aa8e725…`, train seeds 20,000–20,999 × 4 cells, G 8, 128 completions per step, β 0.04, lr 1e-6, 400 steps, 512 new tokens, arms uniform and prioritized; hypotheses H1–H5 and the analysis plan | [`train/configs/roles_qwen2.5-3b.toml`](train/configs/roles_qwen2.5-3b.toml), [`docs/training.md`](docs/training.md) | n/a (definitions, written before any run) | 847538e, e733fde (config); hypotheses with docs/training.md | n/a |
+| locked versions: TRL 1.20.0, transformers 5.27.1, torch 2.11.0 (cpu, cu128), accelerate 1.16.0, peft 0.22.0, datasets 5.2.0 | [`train/pyproject.toml`](train/pyproject.toml), [`train/uv.lock`](train/uv.lock) | `cd train && uv lock` | 847538e | n/a |
+| training touches no sealed task; only `train/eval_checkpoint.py` unseals | `tests/test_train_seal.py`, `tests/test_roles_seal.py`, `tests/test_splits_seal.py` | `python -m pytest -q` | every push to main | CI |
+| smoke test: 2 steps per arm; 203–250 s per step; 8,207–10,474 tokens per step (8 completions); peak resident memory 14.5 and 15.5 GB; 526 and 450 s of training; one non-zero-advantage group (arm b, step 2, gradient norm 7.8); sampler probabilities 0.27 / 0.23 / 0.24 / 0.26 after step 1 | [`benchmarks/results/train/smoke-cpu-qwen2.5-0.5b/`](benchmarks/results/train/smoke-cpu-qwen2.5-0.5b) (`*.train_log.jsonl`, `*.run.meta.json`) | T-smoke | e733fde | smoke-i9 |
+| smoke evaluations: 60 sealed replies per checkpoint (5 seeds), 0 hash mismatches; step 0 and arm (a) identical (58 rule-breaking repairs, 2 unparsed); arm (b) escalates on 16 of 60 jobshop prompts (6 correct, 10 unnecessary); the whole command took 36 min, peak 16.2 GB | same directory (`*-step0`, `*-uniform`, `*-prioritized` `.{csv,jsonl,md,meta.json}`); wall time and peak memory from `/usr/bin/time -v` around the command (not committed) | T-smoke | d36989f, e733fde | smoke-i9 |
+| an earlier, aborted attempt of the first step took 777 s under load average 55–67 | its log was not committed (the run was stopped after step 1 and repeated by T-smoke) | — | 47dab9e + uncommitted recipe | smoke-i9 (reported) |
+| real-run prompts average 1,024 tokens (895 / 1,237 / 859 / 1,106 per cell); oracle repairs 44–137 tokens | recomputed from the deterministic generators (train seeds 20,000–20,019 per cell; repairs on seeds 20,000–20,009) with the Qwen2.5 tokenizer | D (ad hoc; recompute with the generator and tokenizer) | e733fde | any (deterministic) |
+| cost estimate: 4.4–13 H100-hours (£7–£39) or 10–32 A100-hours (£8–£51) for the pre-registered run; three seeds per arm 12–37 H100-hours (£18–£112) | arithmetic in [`docs/training.md`](docs/training.md#expected-cost-of-the-real-run) from the token counts above; throughputs and prices are assumptions, not measurements | n/a | — | — |

@@ -437,6 +437,7 @@ commitments).
 | verifiers | taskset `opsgym-verifiers` with `--taskset.family roles_jobshop` or `roles_roster` (use `--taskset.split dev` or `train`); the reward is the roles reward; metrics: parsed, escalated, must_escalate, silent_break, valid_repair, minimal_change |
 | LLM harness | `python -m opsgym.baselines.llm --families roles --split dev ...`; replies may escalate; the summary reports outcomes and escalation precision and recall |
 | benchmark | `python benchmarks/roles_benchmark.py --split dev --seeds 30 --jobs 8` (development); `--split test` is the sealed final run |
+| training | the GRPO recipe in [`train/`](../train) (TRL `GRPOTrainer`, train seeds only) and its sealed evaluation script; [`training.md`](training.md). Not yet run beyond a CPU smoke test |
 
 All non-Gymnasium adapters are experimental: tested against the real libraries. No
 model has been trained on the roles line; the only model evaluated is the small floor in

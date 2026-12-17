@@ -1,0 +1,149 @@
+{
+  "label": "SMOKE TEST (plumbing only, not a result)",
+  "config": {
+    "run": {
+      "seed": 0,
+      "output_dir": "runs/smoke-cpu-qwen2.5-0.5b-prioritized",
+      "name": "smoke-cpu-qwen2.5-0.5b",
+      "smoke": true
+    },
+    "model": {
+      "dtype": "float32",
+      "id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    },
+    "lora": {
+      "enabled": false,
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.0,
+      "target_modules": "all-linear"
+    },
+    "data": {
+      "families": [
+        "jobshop",
+        "roster"
+      ],
+      "settings": [
+        "easy",
+        "medium"
+      ],
+      "split": "train",
+      "seed_offset": 0,
+      "pool_per_cell": 4,
+      "template": "direct-v0",
+      "time_limit": 60.0,
+      "jobs": 4
+    },
+    "sampler": {
+      "arm": "prioritized",
+      "pass_threshold": 0.5,
+      "ema": 0.05
+    },
+    "grpo": {
+      "max_steps": 2,
+      "learning_rate": 1e-06,
+      "beta": 0.04,
+      "loss_type": "grpo",
+      "scale_rewards": "group",
+      "num_generations": 4,
+      "per_device_train_batch_size": 4,
+      "gradient_accumulation_steps": 2,
+      "max_completion_length": 128,
+      "temperature": 1.0,
+      "save_steps": 1,
+      "save_total_limit": 1
+    },
+    "eval": {
+      "split": "test",
+      "seeds": 5,
+      "settings": [
+        "easy",
+        "medium",
+        "heldout_kinds"
+      ],
+      "conditions": [
+        "normal",
+        "shuffled"
+      ],
+      "template": "direct-v0",
+      "max_new_tokens": 128,
+      "batch_size": 8
+    }
+  },
+  "config_file": "configs/smoke_cpu_qwen2.5-0.5b.toml",
+  "config_sha256": "f3564286e590",
+  "arm": "prioritized",
+  "versions": {
+    "python": "3.12.14",
+    "opsgym": "0.1.0 (commit e733fde)",
+    "trl": "1.20.0",
+    "transformers": "5.27.1",
+    "torch": "2.11.0+cpu",
+    "accelerate": "1.16.0",
+    "peft": "0.22.0"
+  },
+  "hardware": {
+    "machine": "x86_64",
+    "cpu_count": 24,
+    "torch_threads": 16,
+    "cpu": "12th Gen Intel(R) Core(TM) i9-12950HX",
+    "ram_gb": 62.5,
+    "load_average_1_5_15": [
+      24.5,
+      26.3,
+      31.7
+    ],
+    "gpus": []
+  },
+  "weights_dtype": "float32",
+  "bf16_autocast": false,
+  "pool": {
+    "tasks": 16,
+    "sha256": "f7e1e3ae7a05282e",
+    "per_cell": {
+      "roles_jobshop:easy": 4,
+      "roles_jobshop:medium": 4,
+      "roles_roster:easy": 4,
+      "roles_roster:medium": 4
+    },
+    "seconds": 0.7
+  },
+  "grpo_effective": {
+    "num_generations": 4,
+    "generation_batch_size": 8,
+    "steps_per_generation": 2,
+    "per_device_train_batch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "beta": 0.04,
+    "loss_type": "grpo",
+    "reference_model": "Qwen/Qwen2.5-0.5B-Instruct@7ae557604adf67be50417f59c2c2f167def9a775 (torch.float32)",
+    "learning_rate": 1e-06,
+    "max_steps": 2
+  },
+  "train_seconds": 449.8,
+  "final": "runs/smoke-cpu-qwen2.5-0.5b-prioritized/final",
+  "peak_rss_gb": 15.45,
+  "load_average_at_end_1_5_15": [
+    23.2,
+    25.6,
+    29.4
+  ],
+  "outcomes": {
+    "infeasible_repair": 13,
+    "unparsed": 2,
+    "unnecessary_escalation": 1
+  },
+  "sampler_final_p": {
+    "roles_jobshop:easy": 0.2616197183098592,
+    "roles_jobshop:medium": 0.2447183098591549,
+    "roles_roster:easy": 0.25316901408450704,
+    "roles_roster:medium": 0.24049295774647886
+  },
+  "sampler_drawn": {
+    "roles_jobshop:easy": 1,
+    "roles_jobshop:medium": 2,
+    "roles_roster:easy": 1,
+    "roles_roster:medium": 2
+  }
+}
