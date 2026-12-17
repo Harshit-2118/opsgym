@@ -355,6 +355,16 @@ per task and condition), [`.jsonl`](../benchmarks/results/llm/qwen2.5-3b-instruc
   roles task's current plan is broken by construction, so the model mistakes "the plan
   must change" for "no plan exists". The answer-only template gives it no room to try a
   repair.
+- **A revised template did not help (selection on dev seeds only).** `direct-v1` adds
+  "The current plan is always broken by the disruptions; that alone is not a reason to
+  escalate. Escalate only if no plan at all can satisfy every rule and every commitment
+  in force. Otherwise return a complete repaired plan." On dev seeds 10,000–10,009, easy,
+  both families (20 tasks), the model still escalated on 20 of 20 with either template
+  (reward 0.475 each), so `direct-v1` was not selected and was never run on sealed
+  tasks. Selection receipts, labelled as such:
+  [`selection/`](../benchmarks/results/llm/selection) (the server was sent the model name
+  `q`; it serves the one loaded model, the same file and flags as above; the template text
+  was in the working tree at `03618f2` and committed unchanged in `23b2a47`).
 
 ## Sealed evaluation
 

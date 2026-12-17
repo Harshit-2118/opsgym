@@ -1,0 +1,11 @@
+{
+  "model": "q",
+  "template": "direct-v1 (sha256 197675a84e86, text in src/opsgym/baselines/llm.py)",
+  "decoding": "temperature 0, top_p 1, max_tokens 512, seed 0",
+  "tasks": "families roles_jobshop,roles_roster; difficulties easy; dev-split seeds 10000..10009",
+  "opsgym": "0.1.0 (commit 03618f2)",
+  "python": "3.12.14",
+  "ortools": "9.15.6755",
+  "reference": "CP-SAT / exact DP, 60 s limit, 1 CP-SAT worker",
+  "wall time (this invocation)": "452 s"
+}
