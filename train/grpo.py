@@ -129,9 +129,13 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     m = cfg["model"]
     cuda = torch.cuda.is_available()
+    bf16_ok = cuda and torch.cuda.is_bf16_supported()
     dtype = m["dtype"]
     if dtype == "auto":
-        dtype = "bfloat16" if cuda and torch.cuda.is_bf16_supported() else "float32"
+        # Full fine-tuning keeps float32 master weights (bf16 weights would round away
+        # updates of lr 1e-6) and computes in bf16 through autocast; LoRA trains float32
+        # adapters, so its frozen base can be stored in bf16.
+        dtype = "bfloat16" if cfg["lora"]["enabled"] and bf16_ok else "float32"
     tok = AutoTokenizer.from_pretrained(m["id"], revision=m["revision"])
     model = AutoModelForCausalLM.from_pretrained(m["id"], revision=m["revision"], dtype=getattr(torch, dtype))
     peft_config = None
@@ -146,8 +150,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     gkw.setdefault("logging_steps", 1)
     gkw.setdefault("report_to", "none")
     gkw.setdefault("save_strategy", "steps")
-    args = GRPOConfig(output_dir=str(out), seed=int(cfg["run"]["seed"]), use_cpu=not cuda,
-                      bf16=dtype == "bfloat16", **gkw)
+    gkw.setdefault("bf16", bf16_ok)
+    args = GRPOConfig(output_dir=str(out), seed=int(cfg["run"]["seed"]), use_cpu=not cuda, **gkw)
     if arm == "prioritized" and int(os.environ.get("WORLD_SIZE", "1")) > 1:
         raise SystemExit("the prioritized arm feeds rewards back on one process only; run it on one GPU "
                          "(see docs/training.md#what-doesnt-work-yet)")
@@ -208,7 +212,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "label": "SMOKE TEST (plumbing only, not a result)" if cfg["run"].get("smoke") else "training run",
         "config": {k: v for k, v in cfg.items() if not k.startswith("_")},
         "config_file": os.path.relpath(cfg["_path"], HERE), "config_sha256": recipe.config_sha256(cfg["_path"]),
-        "arm": arm, "versions": versions(), "hardware": hardware(), "dtype": dtype,
+        "arm": arm, "versions": versions(), "hardware": hardware(), "weights_dtype": dtype, "bf16_autocast": args.bf16,
         "pool": {"tasks": len(pool), "sha256": recipe.pool_sha256(pool), "per_cell": by_dom, "seconds": round(t_pool, 1)},
         "grpo_effective": {"num_generations": trainer.num_generations,
                            "generation_batch_size": trainer.args.generation_batch_size,

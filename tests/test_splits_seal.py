@@ -41,6 +41,7 @@ EVALUATION_READERS = {
     "benchmarks/benchmark.py",  # the committed baselines
     "benchmarks/roles_benchmark.py",
     "benchmarks/streams_benchmark.py",
+    "train/eval_checkpoint.py",  # final evaluation of a trained checkpoint (training code: tests/test_train_seal.py)
 }
 
 
