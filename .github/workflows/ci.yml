@@ -32,6 +32,8 @@ jobs:
         run: python examples/python/quickstart.py
       - name: Benchmark smoke (reproduces the committed baseline rows for seeds 0-1)
         run: python benchmarks/benchmark.py --seeds 2 --jobs 2 --check-committed
+      - name: Roles benchmark smoke (reproduces the committed dev rows for seeds 10000-10001)
+        run: python benchmarks/roles_benchmark.py --split dev --seeds 2 --jobs 2 --check-committed
 
   verifiers:
     name: verifiers taskset (Python 3.13)
