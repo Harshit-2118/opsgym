@@ -327,7 +327,7 @@ committed-baseline check on Linux (Python 3.10 and 3.13), macOS (3.13) and Windo
 opsgym is built by [Skelf Labs](https://github.com/skelf-labs), an open-research AI
 lab based in Scotland, as part of its work on environments whose rewards are
 computed by the world rather than judged. Its warehouse simulator,
-[WareMax](https://github.com/governor-labs/waremax), is the long-horizon counterpart
+[WareMax](https://github.com/darg-labs/waremax), is the long-horizon counterpart
 to the single-decision tasks here.
 
 ## What doesn't work yet
