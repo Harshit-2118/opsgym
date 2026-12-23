@@ -321,8 +321,10 @@ CUDA machine with one command, with its hypotheses and analysis plan registered 
 instances are deliberately small, so that every reference optimum can be proven
 in seconds.
 
-CI runs the tests (including the golden task hashes), the quickstart and the
-committed-baseline check on Linux (Python 3.10 and 3.13), macOS (3.13) and Windows (3.13).
+CI runs the tests (including the golden task hashes), the quickstart and the base and
+streams committed-baseline checks on Linux (Python 3.10 and 3.13), macOS (3.13) and Windows
+(3.13). The committed roles rows are checked on Linux only (see below), and the verifiers
+integration tests run on Linux with Python 3.13.
 
 opsgym is built by [Skelf Labs](https://github.com/skelf-labs), an open-research AI
 lab based in Scotland, as part of its work on environments whose rewards are
@@ -407,8 +409,10 @@ to the single-decision tasks here.
   ([sealed evaluation](docs/environment.md#sealed-evaluation)).
 - **The v0 baseline run did not record its machine** (only Python, OR-Tools and the
   process count), so its solve times are indicative only. New runs record the CPU.
-- **CI runs on Linux only** (Python 3.10 and 3.13). Other platforms are expected to
-  work, because the generators are pure Python, but are not tested.
+- **CI covers macOS and Windows with one Python version.** The tests, the quickstart and
+  the base and streams baseline checks run on Linux (Python 3.10 and 3.13) and on macOS
+  and Windows (Python 3.13 only). The committed roles rows are checked on Linux only, and
+  the verifiers integration tests run only on Linux with Python 3.13.
 
 ## Repository map
 

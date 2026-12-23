@@ -23,4 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A GRPO training recipe for the roles line (TRL `GRPOTrainer`).
 - `CLAIMS.md`, a ledger of every number in the README and docs.
 
+### Fixed
+
+- The README and CLAIMS.md no longer say CI is Linux-only; tests run on Linux, macOS and Windows (#23).
+
 [Unreleased]: https://github.com/skelf-labs/opsgym/commits/main
