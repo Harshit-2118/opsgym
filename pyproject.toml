@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "opsgym"
-version = "0.1.0"
+version = "0.2.0"
 description = "Procedural operations-research tasks (scheduling, routing, packing, rostering, batching, repair) with exact, solver-checked verifiers for RL and evaluation of reasoning and agentic models."
 readme = "README.md"
 license = "Apache-2.0"

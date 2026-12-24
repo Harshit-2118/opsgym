@@ -15,7 +15,7 @@ from .families import FAMILIES
 from .parsing import extract_answer
 from .splits import SPLITS, split_of, split_seeds
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "DIFFICULTIES",

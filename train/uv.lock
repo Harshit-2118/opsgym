@@ -911,7 +911,7 @@ wheels = [
 
 [[package]]
 name = "opsgym"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "../" }
 dependencies = [
     { name = "gymnasium" },
@@ -928,12 +928,15 @@ requires-dist = [
     { name = "datasets", marker = "extra == 'hf'", specifier = ">=2.18" },
     { name = "gymnasium", specifier = ">=1.0" },
     { name = "hypothesis", marker = "extra == 'test'", specifier = ">=6" },
+    { name = "inspect-ai", marker = "python_full_version >= '3.11' and extra == 'inspect'", specifier = ">=0.3.298" },
+    { name = "openenv", marker = "extra == 'openenv'", specifier = ">=1.1,<2" },
     { name = "ortools", specifier = ">=9.10" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=7" },
     { name = "reasoning-gym", marker = "extra == 'reasoning-gym'", specifier = ">=0.1.25" },
+    { name = "uvicorn", marker = "extra == 'openenv'", specifier = ">=0.24" },
     { name = "verifiers", marker = "python_full_version >= '3.11' and extra == 'verifiers'", specifier = ">=0.5.1" },
 ]
-provides-extras = ["test", "hf", "reasoning-gym", "verifiers"]
+provides-extras = ["test", "hf", "reasoning-gym", "verifiers", "inspect", "openenv"]
 
 [[package]]
 name = "opsgym-train"

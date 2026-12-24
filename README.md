@@ -461,7 +461,7 @@ privately ([`SECURITY.md`](SECURITY.md)).
   author  = {{Skelf Labs}},
   title   = {opsgym: procedural operations tasks with exact, solver-checked verifiers},
   url     = {https://github.com/skelf-labs/opsgym},
-  version = {0.1.0},
+  version = {0.2.0},
   year    = {2026}
 }
 ```
