@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A property test that every family's checker, and the roles verifier, returns violations instead of raising on arbitrary malformed answers (#24).
+- Inspect AI: `opsgym` (single turn) and `opsgym_repair` (ReAct agent with a `check_solution` tool) tasks scored by `opsgym.verify` against the stored reference, roles families on the roles reward, extra `inspect` (#12).
 
 ### Fixed
 

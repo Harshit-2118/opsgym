@@ -225,6 +225,35 @@ them through the library's `Task.score`, and they run
 check and the no-op check on each task. In verifiers 0.5 an environment is loaded
 from its taskset id; there is no separate `load_environment` function to export.
 
+**Inspect AI** ([`src/opsgym_inspect/`](../src/opsgym_inspect)): Inspect tasks
+(extra `inspect`, Python 3.11+, tested against `inspect_ai` 0.3.298). `opsgym` is
+single turn: the model answers the task prompt and the reply is scored by
+`opsgym.verify` against the reference stored in the sample (`Score.value` is the
+reward; `metadata` has parsed, feasible, optimal, gap, objective and violations).
+Roles families (`family=roles_jobshop`, `roles_roster`) use `opsgym_roles_scorer`,
+the roles reward in [-1, 1]. `opsgym_repair` is the agentic variant for the base
+families: a ReAct agent with a `check_solution` tool, which returns the checker's
+feasibility feedback but never the reward or the reference (at most `max_checks`
+calls), and a `submit` tool. Its scorer is named `opsgym_repair`, so its scores
+are reported separately. Task options: `family` (or `all`), `difficulty`,
+`split` (default `test`, since this is an evaluation harness; use `dev` while
+developing), `num_tasks`, `offset`, `reward_mode`, `time_limit`. The roles test
+split stays sealed unless `OPSGYM_ROLES_UNSEAL=1` is set for a final evaluation.
+
+```bash
+pip install -e ".[inspect]"
+inspect eval opsgym_inspect/opsgym --model <provider/model> -T family=knapsack -T split=dev -T num_tasks=20
+inspect eval opsgym_inspect/opsgym_repair --model <provider/model> -T family=cvrp -T split=dev
+inspect eval src/opsgym_inspect/tasks.py@opsgym --model mockllm/model   # from a checkout, offline
+```
+
+(`opsgym_inspect/<task>` resolves through the package's `inspect_ai` entry point
+in a regular install; from an editable install, use the file path.) CI runs the
+tasks end to end with Inspect's offline `mockllm/model`: reference answers score 1,
+an unreadable reply scores 0, the repair agent's tool output never contains the
+reward, and the roles test split refuses to generate. No real model has been
+evaluated through this interface yet.
+
 **Export** ([`export.py`](../src/opsgym/export.py)): `opsgym export --split test
 --n 100 --out test.jsonl` (or `--format hf` for `datasets.save_to_disk`). Rows have
 fixed columns for every family, and `row_to_task(row)` plus `opsgym.verify` score

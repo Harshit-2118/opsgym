@@ -254,13 +254,14 @@ One core (`generate`, `verify`) with thin adapters:
 | TRL | `opsgym.integrations.trl`: training rows (`grpo_rows`, `grpo_dataset`; train split by default, test split refused), a `GRPOTrainer` reward function scored by `opsgym.verify` against the reference stored in each row, and an `environment_factory` with `check` and `submit` tools ([example](examples/python/trl_grpo.py), [docs](docs/training.md#trl-on-the-base-families)) | experimental; the contract is tested in CI (TRL not installed); a CPU plumbing smoke with a random-weight model is the only TRL run ([receipt](benchmarks/results/train/trl-base-smoke)) |
 | reasoning-gym | `opsgym.integrations.reasoning_gym`: a `ProceduralDataset` with `score_answer`; `register()` adds `opsgym_<family>` to reasoning-gym's registry | experimental; tested against reasoning-gym 0.1.25 |
 | verifiers | the `opsgym-verifiers` taskset (`verifiers.v1`, Python 3.11+): `vf-validate opsgym-verifiers --taskset.family cvrp --runtime.type subprocess` | experimental; tested against verifiers 0.5.1 |
+| Inspect AI | `opsgym_inspect` (Python 3.11+): `inspect eval opsgym_inspect/opsgym -T family=knapsack` (single turn) and `opsgym_repair` (a ReAct agent with a `check_solution` tool that never reveals the reward), scored by `opsgym.verify` against the stored reference, no judge model ([docs](docs/environment.md#other-interfaces)) | experimental; tested end to end with Inspect's offline `mockllm/model` against inspect_ai 0.3.298; no real model evaluated through it yet |
 | roles line | `opsgym.roles.generate` / `opsgym.roles.verify`, `OpsGym/Roles-*-v0`, reasoning-gym `opsgym_roles_*`, verifiers `roles_*`, LLM harness `--families roles` ([contract](docs/roles.md)) | experimental; baselines, plus one small-model floor on easy |
 | LLM baseline | `python -m opsgym.baselines.llm`: prompts any OpenAI-compatible chat endpoint at temperature 0 with a fixed template, scores replies with `opsgym.verify`, and records every reply ([results](docs/baselines.md#language-model-baselines)) | experimental |
 | datasets | `opsgym export` writes JSONL or a Hugging Face `datasets` dataset with fixed columns; splits by seed range (test 0–9,999, dev 10,000–19,999, train 20,000+). The test split is sealed: only final evaluation reads it, and a test fails if development code does ([sealed evaluation](docs/environment.md#sealed-evaluation)) | stable for v0 |
 
 The environment contract (spaces, episodes, seeding, `info` keys) is in
 [`docs/environment.md`](docs/environment.md). Install extras with
-`pip install -e ".[hf,reasoning-gym,verifiers]"`.
+`pip install -e ".[hf,reasoning-gym,verifiers,inspect]"`.
 
 ## Continual-learning streams
 
@@ -422,10 +423,11 @@ to the single-decision tasks here.
 |---|---|
 | [`src/opsgym/`](src/opsgym) | the package: `api.py` (`generate`, `verify`), `families/` (generators, checkers, exact references, greedy and random baselines), `envs.py` (Gymnasium), `splits.py` (seed table and the test-split seal), `roles/`, `streams/`, `integrations/` (reasoning-gym), `baselines/llm.py` (language-model harness), `export.py`, `cli.py` |
 | [`src/opsgym_verifiers/`](src/opsgym_verifiers) | the `opsgym-verifiers` taskset for the verifiers library |
+| [`src/opsgym_inspect/`](src/opsgym_inspect) | Inspect AI tasks (`opsgym`, `opsgym_repair`) and their scorers |
 | [`train/`](train) | the GRPO recipe (a separate, locked uv project): `recipe.py`, `grpo.py`, `eval_checkpoint.py`, `run.sh`, `configs/` ([`docs/training.md`](docs/training.md)) |
 | [`benchmarks/`](benchmarks) | `benchmark.py`, `roles_benchmark.py`, `streams_benchmark.py`; their committed outputs are in `benchmarks/results/` (`baselines_v0.*`, `llm/`, `roles/`, `streams/`) |
 | [`docs/`](docs) | the contracts: [`tasks.md`](docs/tasks.md), [`environment.md`](docs/environment.md), [`baselines.md`](docs/baselines.md), [`roles.md`](docs/roles.md), [`streams.md`](docs/streams.md); the training recipe: [`training.md`](docs/training.md) |
-| [`examples/`](examples) | `python/quickstart.py`, which CI runs and checks against this README; `python/trl_grpo.py`, GRPO with TRL on the base families |
+| [`examples/`](examples) | `python/quickstart.py`, which CI runs and checks against this README; `python/trl_grpo.py`, GRPO with TRL on the base families; `python/inspect_eval.py`, an Inspect AI evaluation (offline by default) |
 | [`tests/`](tests) | pytest suite: verifiers, generators, every Gymnasium ID, seals, integrations |
 | [`requirements/`](requirements) | `ci-constraints.txt`, the locked dependency versions CI installs with |
 | [`.github/`](.github) | `workflows/ci.yml` (lint, tests, quickstart, benchmark reproduction) and `workflows/release.yml` (manual or tag-triggered build) |
