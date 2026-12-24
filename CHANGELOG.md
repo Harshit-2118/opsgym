@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - OpenEnv server (`opsgym[openenv]`): the base families as MCP tools (`get_task`, `check`, `submit`), with an `openenv.yaml` manifest, a Dockerfile and a scripted client example (#44).
 - Gymnasium environments accept generator knobs through `gym.make(..., params=...)` and `reset(options={"params": ...})` (#30).
 - Documentation site at https://skelf-labs.github.io/opsgym/ (MkDocs Material, built with `--strict` and deployed by `.github/workflows/docs.yml`): the README, `docs/`, claims, changelog and contributing guide, plus an API reference generated from the docstrings.
+- README: a "More from Skelf Labs" section linking related projects and their docs.
 
 ### Changed
 

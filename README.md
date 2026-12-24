@@ -462,3 +462,11 @@ privately ([`SECURITY.md`](SECURITY.md)).
 ```
 
 See also [`CITATION.cff`](CITATION.cff). Licensed under [Apache-2.0](LICENSE).
+
+## More from Skelf Labs
+
+- [gpuemu](https://github.com/skelf-labs/gpuemu) ([docs](https://skelf-labs.github.io/gpuemu/)): a GPU-less correctness oracle that catches silently-wrong deep-learning kernels before production.
+- [gpuemu-corpus](https://github.com/skelf-labs/gpuemu-corpus) ([docs](https://skelf-labs.github.io/gpuemu-corpus/)): the 26-op GPU-kernel correctness corpus behind the gpuemu papers: correct controls, buggy variants, fp64 references.
+- [waremax](https://github.com/darg-labs/waremax) ([docs](https://darg-labs.github.io/waremax/)) (from our sister lab Darg Labs): a deterministic warehouse robot simulator and RL benchmark with Gymnasium environments.
+- [popgen](https://github.com/darg-labs/popgen) ([docs](https://darg-labs.github.io/popgen/)) (from our sister lab Darg Labs): an agent-based population simulator with Gymnasium and PettingZoo environments.
+- Questions, ideas and show-and-tell: [Skelf Labs discussions](https://github.com/orgs/skelf-labs/discussions)
