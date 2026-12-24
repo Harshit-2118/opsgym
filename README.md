@@ -11,6 +11,7 @@ test seeds: random 0.20, greedy 0.23, optimum 1.00). Receipt:
 
 [![CI](https://github.com/skelf-labs/opsgym/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/skelf-labs/opsgym/actions/workflows/ci.yml)
 [![docs](https://github.com/skelf-labs/opsgym/actions/workflows/docs.yml/badge.svg)](https://skelf-labs.github.io/opsgym/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skelf-labs/opsgym/blob/main/examples/notebooks/quickstart.ipynb)
 [![Release](https://img.shields.io/github/v/release/skelf-labs/opsgym?style=flat-square)](https://github.com/skelf-labs/opsgym/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square)](LICENSE)
 [![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%E2%80%933.13-3776ab.svg?style=flat-square)](pyproject.toml)
@@ -112,6 +113,10 @@ cd opsgym
 python -m venv .venv && . .venv/bin/activate     # Python 3.11–3.13
 pip install -e .                                  # installs gymnasium and ortools
 ```
+
+Or run the [quickstart notebook](examples/notebooks/quickstart.ipynb) in Colab, no local
+install needed:
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/skelf-labs/opsgym/blob/main/examples/notebooks/quickstart.ipynb)
 
 Generate a task, score answers against the exact optimum, then run the same kind of
 task as a Gymnasium episode ([`examples/python/quickstart.py`](examples/python/quickstart.py);
@@ -433,10 +438,10 @@ to the single-decision tasks here.
 | [`benchmarks/`](benchmarks) | `benchmark.py`, `roles_benchmark.py`, `streams_benchmark.py`; their committed outputs are in `benchmarks/results/` (`baselines_v0.*`, `llm/`, `roles/`, `streams/`) |
 | [`docs/`](docs) | the contracts: [`tasks.md`](docs/tasks.md), [`environment.md`](docs/environment.md), [`baselines.md`](docs/baselines.md), [`roles.md`](docs/roles.md), [`streams.md`](docs/streams.md); the training recipe: [`training.md`](docs/training.md) |
 | [`documentation/`](documentation) | the MkDocs site published at <https://skelf-labs.github.io/opsgym/>: `mkdocs.yml`, the API reference pages, and `hooks.py`, which serves this README, `docs/`, `CLAIMS.md`, `CHANGELOG.md` and `CONTRIBUTING.md` as site pages |
-| [`examples/`](examples) | `python/quickstart.py`, which CI runs and checks against this README; `python/trl_grpo.py`, GRPO with TRL on the base families; `python/inspect_eval.py`, an Inspect AI evaluation (offline by default) |
+| [`examples/`](examples) | `python/quickstart.py`, which CI runs and checks against this README; `python/trl_grpo.py`, GRPO with TRL on the base families; `python/inspect_eval.py`, an Inspect AI evaluation (offline by default); `notebooks/quickstart.ipynb`, the Colab quickstart (CI executes it) |
 | [`tests/`](tests) | pytest suite: verifiers, generators, every Gymnasium ID, seals, integrations |
 | [`requirements/`](requirements) | `ci-constraints.txt`, the locked dependency versions CI installs with |
-| [`.github/`](.github) | `workflows/ci.yml` (lint, tests, quickstart, benchmark reproduction), `workflows/release.yml` (manual or tag-triggered build) and `workflows/docs.yml` (builds and deploys the docs site) |
+| [`.github/`](.github) | `workflows/ci.yml` (lint, tests, quickstart, benchmark reproduction), `workflows/release.yml` (manual or tag-triggered build), `workflows/docs.yml` (builds and deploys the docs site) and `workflows/notebook.yml` (executes the quickstart notebook) |
 | [`CLAIMS.md`](CLAIMS.md) | the claim ledger: every number in this README and `docs/`, with its evidence file, command, commit and hardware |
 | [`pyproject.toml`](pyproject.toml) | package metadata, extras, pytest and ruff settings |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | how to cite; Apache-2.0 |
