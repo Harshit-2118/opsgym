@@ -1,11 +1,12 @@
 """MkDocs hook: serve the repository's own Markdown (README, docs/, CLAIMS, ...) as site pages.
 
-Several pages in documentation/docs/ are symlinks to files elsewhere in the repository, so
-their relative links are written for GitHub. This hook rewrites each relative link against
-the file's real location: a link to another file that is also a site page becomes a link to
-that page, and a link to anything else (code, benchmark results, LICENSE) becomes an
-absolute GitHub link. It also drops the README's centred <div> wrapper (Markdown inside raw
-HTML is not rendered) and points "Edit this page" at the real file.
+The pages in PAGES are read straight from the repository, not copied into
+documentation/docs/, so there is one source for each. Their relative links are written
+for GitHub, so this hook rewrites each one against the file's real location: a link to
+another file that is also a site page becomes a link to that page, and a link to
+anything else (code, benchmark results, LICENSE) becomes an absolute GitHub link. It also
+drops the README's centred <div> wrapper (Markdown inside raw HTML is not rendered) and
+points "Edit this page" at the real file.
 """
 
 from __future__ import annotations
@@ -14,13 +15,35 @@ import os
 import posixpath
 import re
 
+from mkdocs.structure.files import File
+
 REPO = "https://github.com/skelf-labs/opsgym"
 ROOT = os.path.realpath(os.path.join(os.path.dirname(__file__), ".."))
+
+# site page (inside docs_dir) -> repository file it is read from
+PAGES = {
+    "index.md": "README.md",
+    "tasks.md": "docs/tasks.md",
+    "environment.md": "docs/environment.md",
+    "baselines.md": "docs/baselines.md",
+    "roles.md": "docs/roles.md",
+    "streams.md": "docs/streams.md",
+    "training.md": "docs/training.md",
+    "claims.md": "CLAIMS.md",
+    "changelog.md": "CHANGELOG.md",
+    "contributing.md": "CONTRIBUTING.md",
+}
 
 # The target of a Markdown inline link or image, `](target)`, without spaces (this also
 # catches the outer link of a badge, `[![alt](image)](target)`).
 LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 IMAGE = re.compile(r"\.(png|jpe?g|gif|svg|webp)$", re.I)
+
+
+def on_files(files, config):
+    for src_uri, repo_path in PAGES.items():
+        files.append(File.generated(config, src_uri, abs_src_path=os.path.join(ROOT, repo_path)))
+    return files
 
 
 def _repo_path(file) -> str:

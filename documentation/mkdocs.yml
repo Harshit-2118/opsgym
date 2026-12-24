@@ -5,7 +5,7 @@ copyright: A Skelf Labs project · Scotland, UK
 
 repo_name: skelf-labs/opsgym
 repo_url: https://github.com/skelf-labs/opsgym
-# Several pages are symlinks to the repository's own Markdown; hooks.py points
+# hooks.py serves the README, docs/ and other repository Markdown as pages, and points
 # "Edit this page" at the real file.
 edit_uri: edit/main/documentation/docs/
 

@@ -15,4 +15,4 @@ while the site is built).
 | [Integrations](integrations.md) | `opsgym.integrations` | TRL and reasoning-gym adapters |
 
 The task, environment and reward contracts themselves are specified in prose under
-*Contracts* ([tasks](../tasks.md), [environment](../environment.md)).
+*Contracts* ([tasks](../../../docs/tasks.md), [environment](../../../docs/environment.md)).

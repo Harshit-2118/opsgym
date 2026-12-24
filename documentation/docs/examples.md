@@ -19,7 +19,7 @@ python -m venv .venv && . .venv/bin/activate     # Python 3.11–3.13
 pip install -e .                                  # installs gymnasium and ortools
 ```
 
-The README's [Quickstart](index.md#quickstart) walks through the same API with its
+The README's [Quickstart](../../README.md#quickstart) walks through the same API with its
 expected output.
 
 ## Scripts
@@ -35,4 +35,4 @@ All in [`examples/python/`](https://github.com/skelf-labs/opsgym/tree/main/examp
 
 The GRPO recipe for the roles line lives in
 [`train/`](https://github.com/skelf-labs/opsgym/tree/main/train) and is described under
-[Training](training.md).
+[Training](../../docs/training.md).
