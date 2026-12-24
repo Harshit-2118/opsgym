@@ -15,9 +15,10 @@ abstract: >-
 authors:
   - name: "Skelf Labs"
 repository-code: "https://github.com/skelf-labs/opsgym"
-url: "https://github.com/skelf-labs/opsgym"
+url: "https://skelf-labs.github.io/opsgym/"
 license: Apache-2.0
 version: 0.1.0
+date-released: "2026-12-24"
 keywords:
   - reinforcement learning
   - reasoning

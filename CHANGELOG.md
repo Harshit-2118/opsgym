@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Gymnasium environments accept generator knobs through `gym.make(..., params=...)` and `reset(options={"params": ...})` (#30).
 - Documentation site at https://skelf-labs.github.io/opsgym/ (MkDocs Material, built with `--strict` and deployed by `.github/workflows/docs.yml`): the README, `docs/`, claims, changelog and contributing guide, plus an API reference generated from the docstrings.
 
+### Changed
+
+- `CITATION.cff` records the v0.1.0 release date and points `url` at the documentation site.
+
 ### Removed
 
 - Python 3.10 is no longer supported (end of life). opsgym now requires Python 3.11–3.13,
