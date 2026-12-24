@@ -31,6 +31,8 @@ test seeds: random 0.20, greedy 0.23, optimum 1.00). Receipt:
 [Repo map](#repository-map) ·
 [Cite](#citation)
 
+**Integrations:** [TRL](docs/training.md#trl-on-the-base-families) (GRPO reward function and `environment_factory`) · OpenEnv · reasoning-gym · verifiers · Gymnasium; details under [Interfaces](#interfaces). **Contribute:** [RL environments engineer track](https://github.com/orgs/skelf-labs/discussions/22) · [good first issues](https://github.com/skelf-labs/opsgym/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) · [all tracks](https://github.com/orgs/skelf-labs/discussions/26)
+
 </div>
 
 ---
