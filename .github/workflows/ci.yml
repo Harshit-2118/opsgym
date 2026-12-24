@@ -108,3 +108,29 @@ jobs:
         run: |
           python examples/python/inspect_eval.py
           inspect eval src/opsgym_inspect/tasks.py@opsgym_repair --model mockllm/model -T family=knapsack -T split=dev -T num_tasks=1 --display plain
+
+  openenv:
+    name: OpenEnv server (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        # Not under requirements/ci-constraints.txt: openenv pulls gradio and a
+        # huggingface-hub the main constraint set does not resolve with.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test,openenv]" "openenv==1.2.0"
+      - name: Scripted episode per family over WebSocket
+        run: python -m pytest -q tests/test_openenv_server.py tests/test_trl_integration.py
+      - name: openenv validate (runtime) and the client example against a running server
+        run: |
+          PORT=8765 python -m opsgym.integrations.openenv > server.log 2>&1 &
+          for _ in $(seq 60); do curl -sf http://127.0.0.1:8765/health > /dev/null && break; sleep 1; done
+          openenv validate --url http://127.0.0.1:8765 --level runtime
+          python examples/python/openenv_client.py --url http://127.0.0.1:8765
+          openenv validate integrations/openenv --level static

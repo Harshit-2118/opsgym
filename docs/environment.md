@@ -254,6 +254,29 @@ an unreadable reply scores 0, the repair agent's tool output never contains the
 reward, and the roles test split refuses to generate. No real model has been
 evaluated through this interface yet.
 
+**OpenEnv server** ([`src/opsgym/integrations/openenv/`](../src/opsgym/integrations/openenv), extra
+`openenv`): an OpenEnv `MCPEnvironment` serving one task per episode over HTTP,
+WebSocket and MCP, for trainers and hubs that load OpenEnv environments. Start it
+with `python -m opsgym.integrations.openenv` (or
+`uvicorn opsgym.integrations.openenv.app:app`). `reset` takes `family`,
+`difficulty`, `seed` and `split`; without a seed it takes the next unused seed of
+the train split (or `dev`), and a seed in the sealed test split is refused. The
+MCP tools are `get_task` (the prompt and the tool protocol), `check` (feasibility,
+violations and objective, without the reference; at most 8 per episode) and
+`submit` (scored by `opsgym.verify`; ends the episode). The terminal observation
+has `done=True` and `reward` equal to the verifier's reward, and `state()` carries
+the full `Score`. Tool calls count toward the episode, and return `done` and
+`reward`, when sent as `step(CallToolAction(...))`; OpenEnv's `call_tool` is the
+plain MCP path and does not. An episode that reaches `max_tool_calls` (default 32) without a
+submission ends with reward 0. Defaults come from `OPSGYM_FAMILY`,
+`OPSGYM_DIFFICULTY`, `OPSGYM_SPLIT` and `OPSGYM_MAX_TOOL_CALLS`.
+[`integrations/openenv/`](../integrations/openenv) has the `openenv.yaml` manifest and a
+Dockerfile; [`examples/python/openenv_client.py`](../examples/python/openenv_client.py) is a
+scripted client. Its tests run a scripted episode per family over WebSocket and check
+the reward equals `opsgym.verify`'s; CI also runs `openenv validate --url` against
+the running server. Tested against openenv 1.2.0. The server has no authentication;
+bind it to localhost or a private network.
+
 **Export** ([`export.py`](../src/opsgym/export.py)): `opsgym export --split test
 --n 100 --out test.jsonl` (or `--format hf` for `datasets.save_to_disk`). Rows have
 fixed columns for every family, and `row_to_task(row)` plus `opsgym.verify` score
