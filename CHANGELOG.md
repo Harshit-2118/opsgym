@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Interactive environments end the episode with reward 0 when a `submit` command has no `answer`, instead of raising `KeyError` (#20).
+- The CLI reports missing files, malformed task JSON and invalid seeds without tracebacks (#17).
 
 ### Added
 
