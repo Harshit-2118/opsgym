@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `opsgym.verify` rejects an unknown `reward_mode` even when the answer does not parse (#21).
+
 ## [0.1.0] - 2026-12-24
 
 First release.
