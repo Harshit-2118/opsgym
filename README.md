@@ -12,7 +12,7 @@ test seeds: random 0.20, greedy 0.23, optimum 1.00). Receipt:
 [![CI](https://github.com/skelf-labs/opsgym/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/skelf-labs/opsgym/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/skelf-labs/opsgym?style=flat-square)](https://github.com/skelf-labs/opsgym/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat-square)](LICENSE)
-[![Python 3.10–3.13](https://img.shields.io/badge/python-3.10%E2%80%933.13-3776ab.svg?style=flat-square)](pyproject.toml)
+[![Python 3.11–3.13](https://img.shields.io/badge/python-3.11%E2%80%933.13-3776ab.svg?style=flat-square)](pyproject.toml)
 [![Gymnasium](https://img.shields.io/badge/gymnasium-OpsGym%2F*--v0-9cf.svg?style=flat-square)](docs/environment.md)
 [![Status](https://img.shields.io/badge/status-research-yellow.svg?style=flat-square)](#status)
 
@@ -105,7 +105,7 @@ and paired comparisons in [`docs/baselines.md`](docs/baselines.md).
 ```bash
 git clone https://github.com/skelf-labs/opsgym.git
 cd opsgym
-python -m venv .venv && . .venv/bin/activate     # Python 3.10–3.13
+python -m venv .venv && . .venv/bin/activate     # Python 3.11–3.13
 pip install -e .                                  # installs gymnasium and ortools
 ```
 
@@ -326,7 +326,7 @@ instances are deliberately small, so that every reference optimum can be proven
 in seconds.
 
 CI runs the tests (including the golden task hashes), the quickstart and the base and
-streams committed-baseline checks on Linux (Python 3.10 and 3.13), macOS (3.13) and Windows
+streams committed-baseline checks on Linux (Python 3.11 and 3.13), macOS (3.13) and Windows
 (3.13). The committed roles rows are checked on Linux only (see below), and the verifiers
 integration tests run on Linux with Python 3.13.
 
@@ -414,7 +414,7 @@ to the single-decision tasks here.
 - **The v0 baseline run did not record its machine** (only Python, OR-Tools and the
   process count), so its solve times are indicative only. New runs record the CPU.
 - **CI covers macOS and Windows with one Python version.** The tests, the quickstart and
-  the base and streams baseline checks run on Linux (Python 3.10 and 3.13) and on macOS
+  the base and streams baseline checks run on Linux (Python 3.11 and 3.13) and on macOS
   and Windows (Python 3.13 only). The committed roles rows are checked on Linux only, and
   the verifiers integration tests run only on Linux with Python 3.13.
 

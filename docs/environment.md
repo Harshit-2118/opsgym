@@ -114,7 +114,7 @@ Episodes are short, so no discounting is applied or needed.
 - `reset(seed=s)` seeds the env's `np_random`. The task seed is then drawn uniformly
   from the configured split's range. The same `seed` gives the same task.
   `options={"task_seed": k}` selects task `k` directly, whatever the split.
-- The task for `(family, difficulty, task_seed)` is identical across Python 3.10–3.13
+- The task for `(family, difficulty, task_seed)` is identical across Python 3.11–3.13
   and platforms (pure-Python generators; golden hashes are checked in CI).
 - The reward for a given answer is deterministic whenever the reference is proven
   optimal, which held on every benchmark seed. Wall-clock time limits on the
